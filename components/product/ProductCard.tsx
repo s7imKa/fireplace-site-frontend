@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Product } from "@/lib/data/products";
 import { useCart } from "@/lib/cart";
 import { formatPrice, cn } from "@/lib/format";
+import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { StockStatus } from "@/components/ui/Primitives";
 
@@ -26,7 +27,7 @@ export function ProductCard({ product, priority, className }: { product: Product
           fill
           loading={priority ? "eager" : "lazy"}
           sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         {(product.badge || product.oldPrice) && (
           <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 font-display text-[11px] font-semibold text-text-primary shadow-sm">
@@ -35,7 +36,7 @@ export function ProductCard({ product, priority, className }: { product: Product
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="card-pad-sm flex flex-1 flex-col">
         <StockStatus inStock={product.inStock} className="mb-2 text-[12px]" />
         <h3 className="font-display text-[15px] leading-snug font-semibold sm:text-base">
           <Link href={href} className="after:absolute after:inset-0 after:content-[''] hover:text-accent">
@@ -57,14 +58,16 @@ export function ProductCard({ product, priority, className }: { product: Product
             {product.oldPrice && <p className="text-xs text-text-secondary line-through">{formatPrice(product.oldPrice)}</p>}
             <p className="font-display text-[17px] font-bold sm:text-lg">{formatPrice(product.price)}</p>
           </div>
-          <button
+          <Button
             type="button"
+            size="icon"
             onClick={() => add(product.slug)}
             aria-label={`Додати ${product.name} до кошика`}
-            className="relative z-10 grid size-10 shrink-0 place-items-center rounded-md bg-accent text-white transition-colors hover:bg-accent-hover sm:size-11"
+            title="Додати до кошика"
+            className="relative z-10"
           >
             <Icon name="cart" size={20} />
-          </button>
+          </Button>
         </div>
       </div>
     </article>

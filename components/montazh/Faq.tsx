@@ -30,7 +30,7 @@ export function Faq() {
                     isOpen ? "border-accent bg-accent text-white" : "border-border bg-white",
                   )}
                 >
-                  <Icon name="plus" size={18} className={cn("transition-transform duration-300", isOpen && "rotate-45")} />
+                  <Icon name="plus" size={20} className={cn("transition-transform duration-300", isOpen && "rotate-45")} />
                 </span>
               </button>
             </h3>

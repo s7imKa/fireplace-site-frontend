@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
 import { cn } from "@/lib/format";
+import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
 type CallbackRequest = { id: string; name: string; phone: string; createdAt: string };
@@ -29,9 +30,12 @@ export function CallbackForm({
   const [phone, setPhone] = useState("+380");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<string[]>([]);
+  const sendingRef = useRef(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setStatus("sending");
     setErrors([]);
     try {
@@ -44,13 +48,15 @@ export function CallbackForm({
       const message = err instanceof ApiError ? (err.body as { message?: unknown })?.message : null;
       setErrors(Array.isArray(message) ? message : ["Не вдалося надіслати заявку. Спробуйте пізніше."]);
       setStatus("idle");
+    } finally {
+      sendingRef.current = false;
     }
   }
 
   if (status === "done") {
     return (
       <div role="status" className={cn("flex items-start gap-4 rounded-lg p-5", dark ? "bg-white/5" : "bg-warm-bg")}>
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white">
+        <span className="grid size-11 shrink-0 place-items-center rounded-md bg-accent text-white">
           <Icon name="check" size={20} strokeWidth={2.2} />
         </span>
         <div>
@@ -111,17 +117,9 @@ export function CallbackForm({
           ))}
         </ul>
       )}
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        aria-busy={status === "sending"}
-        className={cn(
-          "h-12 rounded-md bg-accent px-6 font-display font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 active:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
-          dark ? "focus-visible:outline-accent" : "focus-visible:outline-graphite",
-        )}
-      >
+      <Button type="submit" size="lg" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : submitLabel}
-      </button>
+      </Button>
       <p className={cn("text-xs leading-relaxed", dark ? "text-text-secondary-dark" : "text-text-secondary")}>
         Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.
       </p>

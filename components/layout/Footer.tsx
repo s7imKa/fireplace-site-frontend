@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categories } from "@/lib/data/categories";
 import { mainNav, site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
+import { FooterCta } from "./FooterCta";
 import { Logo } from "./Logo";
 
 const year = new Date().getFullYear();
@@ -9,21 +10,7 @@ const year = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="bg-graphite text-white/70">
-      {/* Смуга-заклик до монтажу */}
-      <div className="border-b border-white/10">
-        <div className="container-x flex flex-col items-start justify-between gap-5 py-9 md:flex-row md:items-center">
-          <p className="max-w-xl font-display text-xl leading-snug font-semibold text-white sm:text-2xl">
-            Підберемо камін і змонтуємо його <span className="text-accent">під ключ</span>
-          </p>
-          <Link
-            href="/montazh#order"
-            className="group inline-flex h-12 items-center gap-2 rounded-md bg-accent px-6 font-display text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-          >
-            Замовити монтаж
-            <Icon name="arrowRight" size={18} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </div>
+      <FooterCta />
 
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
@@ -66,20 +53,20 @@ export function Footer() {
         <FooterCol title="Контакти">
           <li>
             <a href={site.phoneHref} className="flex items-center gap-2.5 font-display font-semibold text-white hover:text-accent">
-              <Icon name="phone" size={17} className="text-accent" />
+              <Icon name="phone" size={20} className="text-accent" />
               {site.phone}
             </a>
           </li>
           <li className="flex items-center gap-2.5 text-sm">
-            <Icon name="mail" size={17} className="text-accent" />
+            <Icon name="mail" size={20} className="text-accent" />
             <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
           </li>
           <li className="flex items-start gap-2.5 text-sm">
-            <Icon name="pin" size={17} className="mt-0.5 shrink-0 text-accent" />
+            <Icon name="pin" size={20} className="mt-0.5 shrink-0 text-accent" />
             {site.address}
           </li>
           <li className="flex items-center gap-2.5 text-sm">
-            <Icon name="clock" size={17} className="text-accent" />
+            <Icon name="clock" size={20} className="text-accent" />
             {site.hours}
           </li>
         </FooterCol>

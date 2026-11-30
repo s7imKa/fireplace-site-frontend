@@ -16,7 +16,7 @@ export function CatalogPage({ category }: { category?: string }) {
     <>
       {/* Шапка категорії — світла */}
       <section className="border-b border-border bg-white">
-        <div className="container-x grid items-end gap-8 pt-8 pb-8 lg:grid-cols-[1fr_auto] lg:pt-12 lg:pb-10">
+        <div className="container-x grid items-end gap-8 pt-8 pb-6 lg:grid-cols-[1fr_auto] lg:pt-10">
           <div>
             <Breadcrumbs
               items={[
@@ -25,7 +25,7 @@ export function CatalogPage({ category }: { category?: string }) {
               ]}
             />
             <h1 className="mt-5 text-[32px] leading-tight font-bold sm:text-[44px]">{title}</h1>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-text-secondary">{description}</p>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-text-secondary">{description}</p>
           </div>
           {cat && (
             <div className="relative hidden aspect-[16/10] w-[300px] overflow-hidden rounded-lg lg:block">
@@ -36,7 +36,7 @@ export function CatalogPage({ category }: { category?: string }) {
 
         {/* Швидкий перехід між категоріями */}
         <div className="container-x">
-          <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-5 sm:mx-0 sm:px-0">
+          <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-6 sm:mx-0 sm:px-0">
             {[{ slug: undefined, title: "Усі" }, ...categories].map((c) => {
               const active = c.slug === (cat?.slug as CategorySlug | undefined);
               return (

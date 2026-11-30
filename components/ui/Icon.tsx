@@ -35,6 +35,7 @@ const paths = {
   chimney: <><path d="M9 3h6v4H9zM10 7v6h4V7" /><path d="M5 21v-6h14v6M5 15l7-3 7 3" /></>,
   compass: <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
   user: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
+  loader: <path d="M21 12a9 9 0 1 1-6.2-8.55" />,
   trash: <path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" />,
 } as const;
 

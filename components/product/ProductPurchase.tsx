@@ -29,10 +29,17 @@ export function ProductPurchase({ product }: { product: Product }) {
         {product.oldPrice && <p className="pb-1 text-text-secondary line-through">{formatPrice(product.oldPrice)}</p>}
       </div>
 
+      <div className="mt-6 flex gap-3">
+        <QtyControl value={qty} onChange={setQty} size="lg" />
+        <Button size="lg" className="flex-1" onClick={() => add(product.slug, qty, install || undefined)}>
+          <Icon name="cart" size={20} />
+          Купити
+        </Button>
+      </div>
       {/* Опція монтажу */}
       <label
         className={cn(
-          "mt-7 flex cursor-pointer items-start gap-4 rounded-lg border p-4 transition-colors",
+          "mt-4 flex cursor-pointer items-start gap-4 rounded-lg border p-4 transition-colors",
           install ? "border-accent bg-accent/10" : "border-border bg-white hover:border-text-primary/30",
         )}
       >
@@ -40,14 +47,14 @@ export function ProductPurchase({ product }: { product: Product }) {
         <span
           className={cn(
             "mt-0.5 grid size-5 shrink-0 place-items-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40",
-            install ? "border-accent bg-accent text-white" : "border-border bg-white",
+            install ? "border-accent bg-accent text-white" : "border-input-border bg-white",
           )}
         >
           {install && <Icon name="check" size={13} strokeWidth={2.6} />}
         </span>
         <span className="flex-1">
           <span className="flex items-center gap-2 font-display text-[15px] font-semibold">
-            <Icon name="tools" size={18} className="text-accent" />
+            <Icon name="tools" size={16} className="text-accent" />
             Додати професійний монтаж
           </span>
           <span className="mt-1 block text-[13px] leading-relaxed text-text-secondary">
@@ -56,13 +63,6 @@ export function ProductPurchase({ product }: { product: Product }) {
         </span>
       </label>
 
-      <div className="mt-5 flex gap-3">
-        <QtyControl value={qty} onChange={setQty} size="lg" />
-        <Button size="lg" className="flex-1" onClick={() => add(product.slug, qty, install || undefined)}>
-          <Icon name="cart" size={20} />
-          Купити
-        </Button>
-      </div>
       <Button variant="outline" size="lg" className="mt-3 w-full" onClick={() => setConsult(true)}>
         Проконсультуватися
       </Button>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { reviews } from "@/lib/data/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { SectionHeading } from "@/components/ui/Primitives";
 
 /**
  * Відгуки. Показує лише реальні відгуки з `reviews`.
@@ -12,12 +13,9 @@ export function Reviews() {
   return (
     <section aria-labelledby="reviews-title" className="section-y bg-white">
       <div className="container-x">
-        <div className="grid overflow-hidden rounded-lg border border-border lg:grid-cols-[1.35fr_1fr]">
-          <div className="p-6 sm:p-10 lg:p-14">
-            <p className="eyebrow mb-3 text-accent">Відгуки клієнтів</p>
-            <h2 id="reviews-title" className="text-[26px] leading-tight font-bold sm:text-[34px]">
-              Що кажуть про FireHome
-            </h2>
+        <div className="grid overflow-hidden rounded-lg lg:grid-cols-[1.35fr_1fr]">
+          <div className="card-pad-lg">
+            <SectionHeading eyebrow="Відгуки клієнтів" title="Що кажуть про FireHome" id="reviews-title" />
 
             {hasReviews ? (
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -44,7 +42,7 @@ export function Reviews() {
               </ul>
             ) : (
               <div className="mt-8 rounded-lg bg-warm-bg p-6 sm:p-8">
-                <Icon name="quote" size={34} className="text-accent" />
+                <Icon name="quote" size={28} className="text-accent" />
                 <p className="mt-4 max-w-md font-display text-lg leading-snug font-semibold sm:text-xl">
                   Тут з’являться історії наших клієнтів — з реальними фото їхніх камінів.
                 </p>
@@ -52,7 +50,7 @@ export function Reviews() {
                   Купували у нас або замовляли монтаж? Поділіться враженнями — ваш досвід допоможе іншим зробити вибір.
                 </p>
                 <ButtonLink href="/#contacts" variant="outline" className="mt-6" arrow>
-                  Залишити відгук
+                  Зв’язатися з нами
                 </ButtonLink>
               </div>
             )}

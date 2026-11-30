@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { SectionHeading } from "@/components/ui/Primitives";
 
 const pillars: { icon: IconName; title: string; text: string }[] = [
   { icon: "stove", title: "Обладнання", text: "Каміни, печі, топки, біокаміни та димоходи" },
@@ -13,10 +14,7 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="section-y scroll-mt-20 bg-white">
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <p className="eyebrow mb-3 text-accent">Про нас</p>
-          <h2 id="about-title" className="text-[28px] leading-[1.15] font-bold sm:text-4xl lg:text-[40px]">
-            Наша місія — тепло у кожен дім
-          </h2>
+          <SectionHeading size="lg" eyebrow="Про нас" title="Наша місія — тепло у кожен дім" id="about-title" className="max-w-none" />
           <p className="mt-6 text-[15px] leading-relaxed text-text-secondary sm:text-base">
             Ми спеціалізуємося на продажу камінів, печей, камінних топок та димохідних систем, а також на їх професійному
             монтажі. Допомагаємо пройти весь шлях: від вибору моделі до моменту, коли у вашій вітальні вперше запалає вогонь.
@@ -26,7 +24,7 @@ export function About() {
             {pillars.map((p) => (
               <li key={p.title} className="flex items-center gap-4 py-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-md bg-accent/10 text-accent">
-                  <Icon name={p.icon} size={21} />
+                  <Icon name={p.icon} size={24} />
                 </span>
                 <span>
                   <span className="block font-display text-[15px] font-semibold">{p.title}</span>

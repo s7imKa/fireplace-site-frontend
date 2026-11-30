@@ -30,7 +30,10 @@ export function Header() {
   const pathname = usePathname() ?? '/'
   const overlay = OVERLAY_ROUTES.includes(pathname)
   const scrolled = useScrolled()
-  const [menuOpen, setMenuOpen] = useState(false)
+  // Меню відкрите лише на маршруті, де його відкрили: перехід на інший маршрут закриває його
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  const menuOpen = menuPath === pathname
+  const setMenuOpen = (open: boolean) => setMenuPath(open ? pathname : null)
   const [searchOpen, setSearchOpen] = useState(false)
   const cart = useCart()
 
@@ -53,6 +56,8 @@ export function Header() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300',
+          // Темний хедер (над Hero та після скролу на / і /montazh): focus-контур Accent Orange, а не Graphite
+          overlay && '[--focus-color:var(--color-accent)]',
           transparent
             ? ' bg-linear-to-b from-black/40 to-transparent'
             : overlay
@@ -72,7 +77,7 @@ export function Header() {
                       'relative py-2 font-display text-[13.5px] font-medium transition-colors',
                       'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100',
                       overlay
-                        ? 'text-white/80 hover:text-white'
+                        ? 'text-white/85 hover:text-white'
                         : 'text-text-primary/75 hover:text-text-primary',
                       isActive(item.href) &&
                         (overlay
@@ -95,8 +100,17 @@ export function Header() {
               )}>
               {site.phone}
             </a>
+            <a
+              href={site.phoneHref}
+              aria-label={`Зателефонувати: ${site.phone}`}
+              className={cn(
+                'hidden size-10 place-items-center rounded-md transition-colors lg:grid xl:hidden',
+                overlay ? 'text-white hover:bg-white/10' : 'text-text-primary hover:bg-warm-bg',
+              )}>
+              <Icon name='phone' size={22} />
+            </a>
             <IconBtn label='Пошук' dark={!overlay} onClick={() => setSearchOpen(true)}>
-              <Icon name='search' size={21} />
+              <Icon name='search' size={22} />
             </IconBtn>
             <IconBtn label={`Кошик, товарів: ${cart.count}`} dark={!overlay} onClick={cart.open}>
               <Icon name='cart' size={22} />
@@ -115,10 +129,10 @@ export function Header() {
               label={menuOpen ? 'Закрити меню' : 'Відкрити меню'}
               dark={!overlay}
               className='lg:hidden'
-              onClick={() => setMenuOpen(v => !v)}
+              onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-controls='mobile-menu'>
-              <Icon name={menuOpen ? 'close' : 'menu'} size={23} />
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
             </IconBtn>
           </div>
         </div>
@@ -146,7 +160,10 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <div className='mt-8 space-y-3'>
+          {/* CTA-посилання на тій самій сторінці (#order) не змінюють pathname — закриваємо меню за кліком */}
+          <div
+            className='mt-8 space-y-3'
+            onClick={e => (e.target as HTMLElement).closest('a') && setMenuOpen(false)}>
             <ButtonLink href='/catalog' size='lg' className='w-full' arrow>
               Перейти до каталогу
             </ButtonLink>
@@ -187,7 +204,7 @@ function IconBtn({
       type='button'
       aria-label={label}
       className={cn(
-        'relative grid size-10 place-items-center rounded-md transition-colors',
+        'relative grid size-11 place-items-center rounded-md transition-colors',
         dark ? 'text-text-primary hover:bg-warm-bg' : 'text-white hover:bg-white/10',
         className,
       )}

@@ -3,11 +3,20 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { Icon } from "./Icon";
 
+/** sm — компактний H2 для вузьких смуг (28 → 32px); md — стандартний H2 (26 → 32 → 38px); lg — акцентний H2 (28 → 36 → 42px) */
+const headingSizes = {
+  sm: "text-[28px] leading-[1.15] sm:text-[32px]",
+  md: "text-[26px] leading-[1.18] sm:text-[32px] lg:text-[38px]",
+  lg: "text-[28px] leading-[1.15] sm:text-4xl lg:text-[42px]",
+} as const;
+
 export function SectionHeading({
   eyebrow,
   title,
   text,
   dark,
+  size = "md",
+  id,
   className,
   as: Tag = "h2",
 }: {
@@ -15,21 +24,21 @@ export function SectionHeading({
   title: ReactNode;
   text?: ReactNode;
   dark?: boolean;
+  size?: keyof typeof headingSizes;
+  id?: string;
   className?: string;
   as?: "h1" | "h2";
 }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      {eyebrow && <p className={cn("eyebrow mb-3", dark ? "text-accent" : "text-accent")}>{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow mb-3 text-accent">{eyebrow}</p>}
       <Tag
-        className={cn(
-          "text-[26px] leading-[1.18] font-bold sm:text-[32px] lg:text-[38px]",
-          dark ? "text-white" : "text-text-primary",
-        )}
+        id={id}
+        className={cn(headingSizes[size], "font-bold", dark ? "text-white" : "text-text-primary")}
       >
         {title}
       </Tag>
-      {text && <p className={cn("mt-4 text-[15px] leading-relaxed sm:text-base", dark ? "text-white/65" : "text-text-secondary")}>{text}</p>}
+      {text && <p className={cn("mt-4 text-[15px] leading-relaxed sm:text-base", dark ? "text-white/70" : "text-text-secondary")}>{text}</p>}
     </div>
   );
 }
@@ -60,7 +69,7 @@ export function Breadcrumbs({ items, dark }: { items: { label: string; href?: st
                 {it.label}
               </span>
             )}
-            {i < items.length - 1 && <Icon name="chevronRight" size={14} className={dark ? "text-white/30" : "text-text-secondary/50"} />}
+            {i < items.length - 1 && <Icon name="chevronRight" size={16} className={dark ? "text-white/55" : "text-text-secondary/50"} />}
           </li>
         ))}
       </ol>

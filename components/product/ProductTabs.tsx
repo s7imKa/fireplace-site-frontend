@@ -62,7 +62,7 @@ export function ProductTabs({ product }: { product: Product }) {
             <ul className="space-y-2.5">
               {product.package.map((p) => (
                 <li key={p} className="flex items-center gap-3">
-                  <Icon name="check" size={18} className="text-accent" />
+                  <Icon name="check" size={20} className="text-accent" />
                   {p}
                 </li>
               ))}
@@ -85,9 +85,8 @@ export function ProductTabs({ product }: { product: Product }) {
         {tab === "warranty" && (
           <div className="space-y-4">
             <p>
-              {product.warrantyMonths
-                ? `Гарантія виробника — ${product.warrantyMonths} міс. Умови гарантійного обслуговування надаються разом із товаром.`
-                : "Умови гарантії на цю модель уточнюйте у менеджера."}
+              {/* Строки гарантії в демо-даних не підтверджені — повертайте warrantyMonths, коли з'являться реальні умови */}
+              Умови гарантії на цю модель уточнюйте у менеджера.
             </p>
             <p className="text-text-secondary">
               Правильний монтаж — важлива умова довговічної роботи каміна.{" "}

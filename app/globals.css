@@ -108,6 +108,37 @@
   }
 }
 
+/* Вертикальні відступи тісно пов'язаних секцій: 48–64px */
+@utility section-y-sm {
+  padding-block: 3rem;
+  @media (width >= 64rem) {
+    padding-block: 4rem;
+  }
+}
+
+/* Внутрішні відступи карток: sm (товар), md (послуги, форми), lg (великі блоки) */
+@utility card-pad-sm {
+  padding: 1rem;
+  @media (width >= 40rem) {
+    padding: 1.25rem;
+  }
+}
+@utility card-pad-md {
+  padding: 1.5rem;
+  @media (width >= 40rem) {
+    padding: 2rem;
+  }
+}
+@utility card-pad-lg {
+  padding: 1.5rem;
+  @media (width >= 40rem) {
+    padding: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    padding: 3.5rem;
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-display);
   font-size: 0.75rem;

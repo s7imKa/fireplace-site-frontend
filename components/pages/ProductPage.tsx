@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getCategory } from "@/lib/data/categories";
 import { getProduct, getSimilarProducts } from "@/lib/data/products";
-import { Breadcrumbs, StockStatus } from "@/components/ui/Primitives";
+import { Breadcrumbs, SectionHeading, StockStatus } from "@/components/ui/Primitives";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ProductGallery } from "@/components/product/ProductGallery";
@@ -16,9 +16,10 @@ export function ProductPage({ slug }: { slug: string }) {
   const similar = getSimilarProducts(product);
 
   const trust: { icon: IconName; title: string; text: string }[] = [
-    { icon: "truck", title: "Доставка", text: "по всій Україні" },
-    { icon: "shield", title: "Гарантія", text: product.warrantyMonths ? `${product.warrantyMonths} міс. від виробника` : "умови уточнюйте" },
-    { icon: "tools", title: "Монтаж", text: "професійне встановлення" },
+    { icon: "truck", title: "Доставка", text: "по Україні" },
+    // Строки гарантії в демо-даних не підтверджені — не показуємо їх, доки немає реальних умов продавця
+    { icon: "shield", title: "Гарантія", text: "уточнюйте у менеджера" },
+    { icon: "tools", title: "Монтаж", text: "під ключ" },
   ];
 
   return (
@@ -50,7 +51,11 @@ export function ProductPage({ slug }: { slug: string }) {
                 </span>
               </div>
 
-              <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
+              <div className="mt-6">
+                <ProductPurchase product={product} />
+              </div>
+
+              <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
                 {product.specs.slice(0, 4).map((s) => (
                   <li key={s.label} className="bg-white px-4 py-3">
                     <span className="block text-xs text-text-secondary">{s.label}</span>
@@ -59,15 +64,11 @@ export function ProductPage({ slug }: { slug: string }) {
                 ))}
               </ul>
 
-              <div className="mt-8">
-                <ProductPurchase product={product} />
-              </div>
-
               <ul className="mt-8 grid grid-cols-3 gap-3 border-t border-border pt-6">
                 {trust.map((t) => (
-                  <li key={t.title} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                    <Icon name={t.icon} size={22} className="shrink-0 text-text-primary/70" />
-                    <span className="text-[12.5px] leading-tight">
+                  <li key={t.title} className="flex flex-col items-start gap-3 sm:flex-row">
+                    <Icon name={t.icon} size={20} className="shrink-0 text-text-primary/70" />
+                    <span className="text-[13px] leading-tight">
                       <span className="block font-semibold">{t.title}</span>
                       <span className="text-text-secondary">{t.text}</span>
                     </span>
@@ -96,7 +97,7 @@ export function ProductPage({ slug }: { slug: string }) {
             <div className="relative max-w-xl p-7 sm:p-10 lg:p-12">
               <p className="eyebrow text-accent">Монтаж під ключ</p>
               <h2 className="mt-3 text-2xl leading-tight font-bold sm:text-3xl">Встановимо {cat.short.toLowerCase()} з дотриманням вимог безпеки</h2>
-              <p className="mt-3 text-[15px] text-white/65">Виїзд на об’єкт, підбір димоходу, монтаж і перший розпал — однією командою.</p>
+              <p className="mt-3 text-[15px] text-white/70">Виїзд на об’єкт, підбір димоходу, монтаж і перший розпал — однією командою.</p>
               <ButtonLink href="/montazh#order" className="mt-7" arrow>
                 Замовити монтаж
               </ButtonLink>
@@ -108,9 +109,7 @@ export function ProductPage({ slug }: { slug: string }) {
       <section aria-labelledby="similar-title" className="border-t border-border bg-white py-14 lg:py-20">
         <div className="container-x">
           <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 id="similar-title" className="text-2xl font-bold sm:text-[30px]">
-              Схожі товари
-            </h2>
+            <SectionHeading id="similar-title" title="Схожі товари" />
             <div className="hidden sm:block">
               <ArrowLink href={`/catalog/${cat.slug}`}>Усі {cat.title.toLowerCase()}</ArrowLink>
             </div>

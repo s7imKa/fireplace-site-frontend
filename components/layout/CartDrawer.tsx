@@ -59,7 +59,7 @@ export function CartDrawer() {
             <ul className="flex-1 divide-y divide-border overflow-y-auto px-6">
               {cart.lines.map((l) => (
                 <li key={l.slug} className="flex gap-4 py-5">
-                  <Link href={`/product/${l.slug}`} onClick={cart.close} className="relative size-20 shrink-0 overflow-hidden rounded-md bg-warm-bg">
+                  <Link href={`/product/${l.slug}`} onClick={cart.close} tabIndex={-1} aria-hidden="true" className="relative size-20 shrink-0 overflow-hidden rounded-md bg-warm-bg">
                     <Image src={l.product.images[0]} alt="" fill sizes="80px" className="object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ export function CartDrawer() {
                     </Link>
                     {l.withInstallation && (
                       <span className="mt-1 inline-flex items-center gap-1 text-xs text-accent">
-                        <Icon name="tools" size={13} /> + консультація щодо монтажу
+                        <Icon name="tools" size={16} /> + консультація щодо монтажу
                       </span>
                     )}
                     <div className="mt-3 flex items-center justify-between">
@@ -77,7 +77,7 @@ export function CartDrawer() {
                     </div>
                   </div>
                   <button onClick={() => cart.remove(l.slug)} aria-label={`Видалити ${l.product.name}`} className="self-start text-text-secondary transition-colors hover:text-text-primary">
-                    <Icon name="trash" size={18} />
+                    <Icon name="trash" size={20} />
                   </button>
                 </li>
               ))}
@@ -109,7 +109,7 @@ export function CartDrawer() {
 }
 
 export function QtyControl({ value, onChange, size = "sm" }: { value: number; onChange: (v: number) => void; size?: "sm" | "lg" }) {
-  const h = size === "lg" ? "h-[52px]" : "h-9";
+  const h = size === "lg" ? "h-12" : "h-9";
   const w = size === "lg" ? "w-11" : "w-8";
   return (
     <div className={cn("inline-flex items-center rounded-md border border-border bg-white", h)}>

@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 export function PopularProducts() {
   const items = getPopularProducts();
   return (
-    <section aria-labelledby="popular-title" className="section-y border-t border-border bg-white">
+    <section aria-labelledby="popular-title" className="bg-warm-bg pt-12 pb-16 lg:pt-16 lg:pb-26">
       <div className="container-x">
         <div className="mb-9 flex items-end justify-between gap-6 lg:mb-12">
           <SectionHeading

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { categories, type CategorySlug } from "@/lib/data/categories";
+import type { CategorySlug } from "@/lib/data/categories";
 import { getProductsByCategory, type Product } from "@/lib/data/products";
 import { cn } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
@@ -80,7 +80,6 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
 
   const panel = (
     <FilterPanel
-      category={category}
       filters={filters}
       setFilters={setFilters}
       counts={{ total: base.length }}
@@ -98,28 +97,28 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
 
       <div className="min-w-0">
         {/* Панель керування */}
-        <div className="mb-6 flex items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <p className="text-sm text-text-secondary">
             <span className="font-semibold text-text-primary">{list.length}</span> {plural(list.length, ["товар", "товари", "товарів"])}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex max-w-full items-center gap-2">
             <button
               type="button"
               onClick={() => setDrawer(true)}
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-white px-3.5 text-sm font-medium lg:hidden"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-md border border-border bg-white px-3.5 text-sm font-medium lg:hidden"
             >
-              <Icon name="filter" size={18} />
+              <Icon name="filter" size={20} />
               Фільтри
               {activeCount > 0 && (
                 <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-white">{activeCount}</span>
               )}
             </button>
-            <label className="relative">
+            <label className="relative min-w-0 flex-1 sm:flex-none">
               <span className="sr-only">Сортування</span>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as Sort)}
-                className="h-11 appearance-none rounded-md border border-input-border bg-white pr-9 pl-3.5 text-sm font-medium outline-none focus:border-accent"
+                className="h-12 w-full appearance-none rounded-md border border-input-border bg-white pr-9 pl-3.5 text-sm font-medium outline-none focus:border-accent"
               >
                 {SORTS.map((s) => (
                   <option key={s.value} value={s.value}>
@@ -196,13 +195,11 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
 }
 
 function FilterPanel({
-  category,
   filters,
   setFilters,
   onReset,
   activeCount,
 }: {
-  category?: CategorySlug;
   filters: Filters;
   setFilters: (f: Filters | ((f: Filters) => Filters)) => void;
   counts: { total: number };
@@ -214,23 +211,6 @@ function FilterPanel({
 
   return (
     <div className="space-y-7">
-      <FilterGroup title="Категорія">
-        <ul className="space-y-1">
-          <li>
-            <CatLink href="/catalog" active={!category}>
-              Усі товари
-            </CatLink>
-          </li>
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <CatLink href={`/catalog/${c.slug}`} active={category === c.slug}>
-                {c.title}
-              </CatLink>
-            </li>
-          ))}
-        </ul>
-      </FilterGroup>
-
       <FilterGroup title="Ціна, грн">
         <div className="flex items-center gap-2">
           <input
@@ -239,7 +219,7 @@ function FilterPanel({
             aria-label="Ціна від"
             value={filters.priceFrom}
             onChange={(e) => setFilters((f) => ({ ...f, priceFrom: e.target.value.replace(/\D/g, "") }))}
-            className="h-11 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
+            className="h-12 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
           />
           <span className="text-text-secondary">—</span>
           <input
@@ -248,7 +228,7 @@ function FilterPanel({
             aria-label="Ціна до"
             value={filters.priceTo}
             onChange={(e) => setFilters((f) => ({ ...f, priceTo: e.target.value.replace(/\D/g, "") }))}
-            className="h-11 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
+            className="h-12 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
           />
         </div>
       </FilterGroup>
@@ -296,22 +276,6 @@ function FilterGroup({ title, children }: { title: string; children: React.React
   );
 }
 
-function CatLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "flex items-center justify-between rounded-md px-3 py-2 text-[14.5px] transition-colors",
-        active ? "bg-white font-semibold text-text-primary shadow-card" : "text-text-primary/75 hover:bg-white hover:text-text-primary",
-      )}
-    >
-      {children}
-      {active && <span className="size-1.5 rounded-full bg-accent" />}
-    </Link>
-  );
-}
-
 function Check({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: React.ReactNode }) {
   return (
     <label className="flex cursor-pointer items-center gap-3 text-[14.5px] text-text-primary/85 select-none">
@@ -319,7 +283,7 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: ()
       <span
         className={cn(
           "grid size-5 place-items-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40",
-          checked ? "border-accent bg-accent text-white" : "border-border bg-white",
+          checked ? "border-accent bg-accent text-white" : "border-input-border bg-white",
         )}
       >
         {checked && <Icon name="check" size={13} strokeWidth={2.6} />}

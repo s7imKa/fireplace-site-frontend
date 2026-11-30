@@ -50,7 +50,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto sm:aspect-[5/4.4]"
+          className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto sm:aspect-[5/4.4] lg:aspect-square"
         >
           {images.map((src, i) => (
             <div key={src + i} className="relative h-full w-full shrink-0 snap-center">
@@ -82,7 +82,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                   aria-label={k ? "Наступне фото" : "Попереднє фото"}
                   className="grid size-10 place-items-center rounded-md bg-white/90 text-text-primary shadow-card backdrop-blur transition-colors hover:bg-white"
                 >
-                  <Icon name={n} size={18} />
+                  <Icon name={n} size={20} />
                 </button>
               ))}
             </div>

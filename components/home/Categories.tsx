@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/Primitives";
 
 export function Categories() {
   return (
-    <section aria-labelledby="cats-title" className="section-y bg-warm-bg">
+    <section aria-labelledby="cats-title" className="bg-warm-bg pt-16 pb-12 lg:pt-26 lg:pb-16">
       <div className="container-x">
         <div className="mb-9 flex items-end justify-between gap-6 lg:mb-12">
           <SectionHeading eyebrow="Каталог" title={<span id="cats-title">Популярні категорії</span>} />
@@ -34,8 +34,8 @@ export function Categories() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    <span className="absolute right-3 bottom-3 grid size-10 translate-y-2 place-items-center rounded-md bg-white text-text-primary opacity-0 shadow-card transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <Icon name="arrowRight" size={18} />
+                    <span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-md bg-white text-text-primary shadow-card transition-all duration-300 pointer-fine:translate-y-2 pointer-fine:opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                      <Icon name="arrowRight" size={20} />
                     </span>
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-2">
