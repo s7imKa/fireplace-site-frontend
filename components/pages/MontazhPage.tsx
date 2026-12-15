@@ -37,7 +37,7 @@ export function MontazhPage() {
       {/* HERO */}
       <section aria-labelledby="mz-title" className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <Image src="/images/montage-master.jpg" alt="Майстер FireHome монтує димохід" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover object-[25%_35%] -scale-x-100 brightness-110 lg:object-[40%_35%]" />
+          <Image src="/images/montage-master-stove.jpg" alt="Майстер FireHome монтує димохід" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover object-[25%_35%] -scale-x-100 brightness-110 lg:object-[40%_35%]" />
           <div className="absolute inset-0 bg-gradient-to-r from-graphite/85 via-graphite/65 to-graphite/35 lg:from-graphite lg:via-graphite/70 lg:to-graphite/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-black/40" />
         </div>

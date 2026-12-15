@@ -95,10 +95,19 @@ export function Header() {
             <a
               href={site.phoneHref}
               className={cn(
-                'mr-3 hidden font-display text-[13.5px] font-semibold xl:block',
+                'mr-3 hidden text-right xl:block',
                 overlay ? 'text-white' : 'text-text-primary',
               )}>
-              {site.phone}
+              <span className='block font-display text-[15px] leading-tight font-semibold'>
+                {site.phone}
+              </span>
+              <span
+                className={cn(
+                  'block text-xs leading-tight lowercase',
+                  overlay ? 'text-white/65' : 'text-text-secondary',
+                )}>
+                {site.hours}
+              </span>
             </a>
             <a
               href={site.phoneHref}

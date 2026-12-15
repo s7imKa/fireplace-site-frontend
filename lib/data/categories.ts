@@ -1,4 +1,4 @@
-export type CategorySlug = "kaminy" | "pechi" | "topky" | "biokaminy";
+export type CategorySlug = "komplektuyuchi" | "pechi" | "topky" | "biokaminy";
 
 export interface Category {
   slug: CategorySlug;
@@ -11,12 +11,12 @@ export interface Category {
 
 export const categories: Category[] = [
   {
-    slug: "kaminy",
-    title: "Каміни",
-    short: "Камін",
+    slug: "topky",
+    title: "Камінні топки",
+    short: "Камінна топка",
     description:
-      "Пристінні, кутові та острівні каміни для вітальні й заміського будинку. Допоможемо підібрати модель під площу приміщення та стиль інтер’єру.",
-    image: "/images/category-kaminy.jpg",
+      "Топки для вбудовування в облицювання — основа сучасного каміна. Різні формати скла та способи монтажу.",
+    image: "/images/category-topky-v2.jpg",
   },
   {
     slug: "pechi",
@@ -24,15 +24,7 @@ export const categories: Category[] = [
     short: "Піч",
     description:
       "Окремо стоячі печі для опалення будинку, дачі чи студії. Компактні рішення з видимим полум’ям.",
-    image: "/images/category-pechi.jpg",
-  },
-  {
-    slug: "topky",
-    title: "Камінні топки",
-    short: "Камінна топка",
-    description:
-      "Топки для вбудовування в облицювання — основа сучасного каміна. Різні формати скла та способи монтажу.",
-    image: "/images/category-topky.jpg",
+    image: "/images/category-pechi-v3.jpg",
   },
   {
     slug: "biokaminy",
@@ -40,7 +32,15 @@ export const categories: Category[] = [
     short: "Біокамін",
     description:
       "Живе полум’я без димоходу: для квартир, терас і комерційних просторів.",
-    image: "/images/category-biokaminy.jpg",
+    image: "/images/category-biokaminy-bio.jpg",
+  },
+  {
+    slug: "komplektuyuchi",
+    title: "Комплектуючі",
+    short: "Комплектуючі",
+    description:
+      "Димохідні труби, коліна, хомути, ревізії та теплоізоляційні плити для монтажу каміна чи печі.",
+    image: "/images/category-komplektuyuchi.jpg",
   },
 ];
 

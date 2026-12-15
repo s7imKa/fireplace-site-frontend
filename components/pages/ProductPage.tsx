@@ -91,7 +91,7 @@ export function ProductPage({ slug }: { slug: string }) {
         <div className="container-x">
           <div className="relative overflow-hidden rounded-lg bg-graphite text-white">
             <div className="absolute inset-y-0 right-0 hidden w-1/2 md:block">
-              <Image src="/images/montage-master.jpg" alt="" fill sizes="50vw" className="object-cover" />
+              <Image src="/images/montage-master-stove.jpg" alt="" fill sizes="50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/40 to-transparent" />
             </div>
             <div className="relative max-w-xl p-7 sm:p-10 lg:p-12">

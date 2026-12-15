@@ -77,10 +77,15 @@ export function Breadcrumbs({ items, dark }: { items: { label: string; href?: st
   );
 }
 
-export function CheckItem({ children, dark }: { children: ReactNode; dark?: boolean }) {
+export function CheckItem({ children, dark, outline }: { children: ReactNode; dark?: boolean; outline?: boolean }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-white">
+      <span
+        className={cn(
+          "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
+          outline ? "border border-accent text-accent" : "bg-accent text-white",
+        )}
+      >
         <Icon name="check" size={13} strokeWidth={2.4} />
       </span>
       <span className={cn("text-[15px] leading-snug", dark ? "text-white/85" : "text-text-primary")}>{children}</span>

@@ -28,6 +28,91 @@
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 
+  --animate-ember: ember 12s linear infinite;
+
+  @keyframes ember {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    15% {
+      opacity: 0.7;
+    }
+    40% {
+      opacity: 0.35;
+    }
+    60% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift), var(--rise), 0) scale(0.4);
+    }
+  }
+
+  /* Кроки монтажу: «імпульс» проходить один раз, пройдені кроки повертаються до контуру. scale — та сама властивість, що й у scale-x-0 */
+  --animate-step-dot: step-dot 1.3s ease-in-out;
+  --animate-step-line-x: step-line-x 1.2s ease-in-out;
+  --animate-step-line-y: step-line-y 1.2s ease-in-out;
+
+  @keyframes step-dot {
+    30%,
+    65% {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-white);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 18%, transparent);
+    }
+  }
+
+  @keyframes step-line-x {
+    0% {
+      scale: 0 1;
+      opacity: 1;
+    }
+    55% {
+      scale: 1 1;
+      opacity: 1;
+    }
+    100% {
+      scale: 1 1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes step-line-y {
+    0% {
+      scale: 1 0;
+      opacity: 1;
+    }
+    55% {
+      scale: 1 1;
+      opacity: 1;
+    }
+    100% {
+      scale: 1 1;
+      opacity: 0;
+    }
+  }
+
+  --animate-flicker: flicker 0.8s ease-in-out infinite;
+
+  @keyframes flicker {
+    0%,
+    100% {
+      transform: scale(1) skewX(0deg);
+    }
+    25% {
+      transform: scale(0.9, 1.18) skewX(5deg);
+    }
+    50% {
+      transform: scale(1.08, 0.9) skewX(-3deg);
+    }
+    75% {
+      transform: scale(0.94, 1.1) skewX(-6deg);
+    }
+  }
+
   @keyframes fade-up {
     from {
       opacity: 0;

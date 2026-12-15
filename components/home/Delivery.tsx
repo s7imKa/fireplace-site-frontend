@@ -1,28 +1,33 @@
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/Primitives";
 
-const items: { icon: IconName; title: string; text: string }[] = [
-  { icon: "truck", title: "Доставка по Україні", text: "Відправляємо службами доставки. Вартість і терміни менеджер розрахує під ваше замовлення." },
-  { icon: "card", title: "Зручна оплата", text: "Спосіб оплати узгоджуємо під час підтвердження замовлення." },
-  { icon: "tools", title: "Монтаж разом із товаром", text: "Оформіть товар і монтаж одним замовленням — узгодимо зручний час виїзду." },
+const steps: { icon: IconName; title: string; text: string }[] = [
+  { icon: "cart", title: "Ви оформлюєте замовлення", text: "Додаєте товар у кошик або залишаєте заявку на дзвінок." },
+  { icon: "consult", title: "Менеджер підтверджує", text: "Розраховує вартість доставки та узгоджує з вами спосіб оплати." },
+  { icon: "truck", title: "Доставка за 2–3 дні", text: "Відправляємо службами доставки по всій Україні." },
 ];
 
 export function Delivery() {
   return (
-    <section id="delivery" aria-labelledby="delivery-title" className="section-y scroll-mt-20 bg-warm-bg">
-      <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_2fr] lg:items-center lg:gap-16">
-        <div>
-          <SectionHeading size="sm" eyebrow="Доставка та оплата" title="Привеземо та встановимо" id="delivery-title" />
-        </div>
-        <ul className="grid gap-6 sm:grid-cols-3 sm:gap-8">
-          {items.map((it) => (
-            <li key={it.title}>
-              <Icon name={it.icon} size={28} className="text-accent" />
-              <h3 className="mt-3 font-display text-[15px] font-semibold">{it.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{it.text}</p>
+    <section id="delivery" aria-labelledby="delivery-title" className="scroll-mt-20 bg-warm-bg pb-16 lg:pb-26">
+      <div className="container-x">
+        <SectionHeading eyebrow="Як це працює" title="Доставка та оплата" id="delivery-title" />
+
+        <ol className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-3 lg:gap-6">
+          {steps.map((s, i) => (
+            <li key={s.title} className="card-pad-md group relative overflow-hidden rounded-lg bg-white transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift">
+              {/* Великий номер — декоративний, порядок і так передає <ol> */}
+              <span aria-hidden="true" className="pointer-events-none absolute -top-3 right-1 -rotate-12 font-display text-[120px] leading-none font-bold text-warm-bg transition-[color,rotate,scale] duration-500 ease-out select-none group-hover:scale-105 group-hover:-rotate-6 group-hover:text-warm-beige">
+                0{i + 1}
+              </span>
+              <span className="relative grid size-12 place-items-center rounded-md bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                <Icon name={s.icon} size={24} />
+              </span>
+              <h3 className="relative mt-8 font-display text-[17px] font-semibold">{s.title}</h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-text-secondary">{s.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

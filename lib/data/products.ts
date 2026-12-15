@@ -32,17 +32,7 @@ export interface Product {
   badge?: string;
 }
 
-const IMG = {
-  kaminy: "/images/category-kaminy.jpg",
-  pechi: "/images/category-pechi.jpg",
-  topky: "/images/category-topky.jpg",
-  insert: "/images/product-insert.jpg",
-  bio: "/images/category-biokaminy.jpg",
-  living: "/images/interior-living.jpg",
-  about: "/images/about-interior.jpg",
-  corner: "/images/interior-corner.jpg",
-  wood: "/images/interior-wood.jpg",
-};
+const PLACEHOLDER = "/images/product-placeholder.jpg";
 
 const s = (power: number, eff: number, flue: string | null, weight: number): Spec[] =>
   [
@@ -59,7 +49,7 @@ export const products: Product[] = [
     category: "topky",
     price: 82500,
     inStock: true,
-    images: [IMG.insert, IMG.topky, IMG.living, IMG.about],
+    images: [PLACEHOLDER],
     specs: [...s(12, 78, "200 мм", 180), { label: "Скло", value: "Пряме" }],
     powerKw: 12,
     description:
@@ -69,25 +59,12 @@ export const products: Product[] = [
     badge: "Хіт продажу",
   },
   {
-    slug: "kamin-arco-90",
-    name: "Камін Arco 90",
-    category: "kaminy",
-    price: 118000,
-    inStock: true,
-    images: [IMG.kaminy, IMG.about, IMG.living],
-    specs: [...s(14, 80, "200 мм", 240)],
-    powerKw: 14,
-    description:
-      "Пристінний камін у мінімалістичному облицюванні під камінь. Широке скло та глибока камера згоряння створюють виразне полум’я.",
-    warrantyMonths: 24,
-  },
-  {
     slug: "pich-tondo-8",
     name: "Піч Tondo 8",
     category: "pechi",
     price: 34900,
     inStock: true,
-    images: [IMG.pechi, IMG.wood],
+    images: [PLACEHOLDER],
     specs: [...s(8, 77, "150 мм", 115)],
     powerKw: 8,
     description:
@@ -101,7 +78,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 21400,
     inStock: false,
-    images: [IMG.bio, IMG.corner],
+    images: [PLACEHOLDER],
     specs: [...s(3, 95, null, 38)],
     powerKw: 3,
     description:
@@ -115,23 +92,10 @@ export const products: Product[] = [
     category: "topky",
     price: 64800,
     inStock: true,
-    images: [IMG.topky, IMG.insert, IMG.corner],
+    images: [PLACEHOLDER],
     specs: [...s(9, 79, "180 мм", 140), { label: "Скло", value: "Пряме" }],
     powerKw: 9,
     description: "Компактна топка для невеликих вітальнь та кутових порталів.",
-    warrantyMonths: 24,
-  },
-  {
-    slug: "kamin-quadro-120",
-    name: "Камін Quadro 120",
-    category: "kaminy",
-    price: 156000,
-    oldPrice: 168000,
-    inStock: false,
-    images: [IMG.about, IMG.kaminy, IMG.living],
-    specs: [...s(16, 81, "250 мм", 310)],
-    powerKw: 16,
-    description: "Широкоформатний камін для просторих вітальнь із високою стелею.",
     warrantyMonths: 24,
   },
   {
@@ -140,7 +104,7 @@ export const products: Product[] = [
     category: "pechi",
     price: 47500,
     inStock: true,
-    images: [IMG.wood, IMG.pechi],
+    images: [PLACEHOLDER],
     specs: [...s(11, 78, "150 мм", 160)],
     powerKw: 11,
     description: "Піч із вбудованою нішею для дров та великим склом.",
@@ -152,7 +116,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 18000,
     inStock: true,
-    images: [IMG.corner, IMG.bio],
+    images: [PLACEHOLDER],
     specs: [...s(2, 95, null, 22)],
     powerKw: 2,
     description: "Вбудований біокамін-пальник для меблевих стінок і порталів.",
@@ -164,22 +128,10 @@ export const products: Product[] = [
     category: "topky",
     price: 91200,
     inStock: false,
-    images: [IMG.corner, IMG.insert],
+    images: [PLACEHOLDER],
     specs: [...s(13, 78, "200 мм", 195), { label: "Скло", value: "Кутове" }],
     powerKw: 13,
     description: "Кутова топка з Г-подібним склом для кутових та пристінних порталів.",
-    warrantyMonths: 24,
-  },
-  {
-    slug: "kamin-stone-80",
-    name: "Камін Stone 80",
-    category: "kaminy",
-    price: 45000,
-    inStock: true,
-    images: [IMG.living, IMG.kaminy],
-    specs: [...s(10, 76, "180 мм", 205)],
-    powerKw: 10,
-    description: "Класичний пристінний камін у кам’яному облицюванні.",
     warrantyMonths: 24,
   },
   {
@@ -188,7 +140,7 @@ export const products: Product[] = [
     category: "pechi",
     price: 28000,
     inStock: undefined,
-    images: [IMG.pechi],
+    images: [PLACEHOLDER],
     specs: [...s(6, 75, "120 мм", 90)],
     powerKw: 6,
     description: "Невелика піч для приміщень до 60 м².",
@@ -199,7 +151,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 39600,
     inStock: true,
-    images: [IMG.bio],
+    images: [PLACEHOLDER],
     specs: [...s(4, 95, null, 64)],
     powerKw: 4,
     description: "Вуличний біокамін-лава для тераси та саду.",
@@ -213,7 +165,7 @@ export const getProductsByCategory = (cat?: string) =>
   cat ? products.filter((p) => p.category === cat) : products;
 
 export const getPopularProducts = () =>
-  ["kaminna-topka-linea-70", "kamin-arco-90", "pich-tondo-8", "biokamin-terra-100"]
+  ["kaminna-topka-linea-70", "pich-tondo-8", "kaminna-topka-prisma-60", "biokamin-terra-100"]
     .map((slug) => getProduct(slug))
     .filter(Boolean) as Product[];
 

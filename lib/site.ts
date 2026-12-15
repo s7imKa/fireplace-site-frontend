@@ -9,7 +9,7 @@ export const site = {
   phoneHref: "tel:+380501234567",
   email: "info@firehome.ua",
   address: "м. Київ, вул. Промислова, 12",
-  hours: "Пн–Пт: 9:00–18:00",
+  hours: "Щодня 9:00–20:00",
   /** Посилання на соцмережі. Порожній масив — блок не показується. */
   socials: [] as { label: string; href: string }[],
 };
@@ -17,7 +17,6 @@ export const site = {
 export const mainNav = [
   { label: "Каталог", href: "/catalog" },
   { label: "Монтаж", href: "/montazh" },
-  { label: "Про нас", href: "/#about" },
   { label: "Доставка", href: "/#delivery" },
   { label: "Контакти", href: "/#contacts" },
 ];
