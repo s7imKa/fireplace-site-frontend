@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { reviews } from "@/lib/data/content";
 import { site } from "@/lib/site";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/Primitives";
 import { cn } from "@/lib/format";
+import { useScrollStrip } from "@/components/ui/useScrollStrip";
 
 // Бекенд поки не приймає відгуки, тому надсилаємо їх листом
 const reviewHref = `mailto:${site.email}?subject=${encodeURIComponent("Відгук про FireHome")}&body=${encodeURIComponent(
@@ -18,30 +18,7 @@ const reviewHref = `mailto:${site.email}?subject=${encodeURIComponent("Відг�
  * Якщо відгуків ще немає — стан-запрошення.
  */
 export function Reviews() {
-  const track = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: true });
-
-  const update = () => {
-    const el = track.current;
-    if (!el) return;
-    setEdge({ start: el.scrollLeft <= 1, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 });
-  };
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const go = (direction: 1 | -1) => {
-    const el = track.current;
-    const card = el?.firstElementChild;
-    if (el && card) el.scrollBy({ left: direction * (card.clientWidth + 16) });
-  };
-
-  const scrollable = !(edge.start && edge.end);
+  const { ref: track, onScroll, go, start, end, scrollable } = useScrollStrip<HTMLUListElement>();
 
   return (
     <section aria-labelledby="reviews-title" className="section-y bg-white">
@@ -51,10 +28,10 @@ export function Reviews() {
           <div className="flex shrink-0 items-center gap-3">
             {scrollable && (
               <>
-                <Button variant="outline" size="icon" aria-label="Попередні відгуки" disabled={edge.start} onClick={() => go(-1)}>
+                <Button variant="outline" size="icon" aria-label="Попередні відгуки" disabled={start} onClick={() => go(-1)}>
                   <Icon name="arrowLeft" size={20} />
                 </Button>
-                <Button variant="outline" size="icon" aria-label="Наступні відгуки" disabled={edge.end} onClick={() => go(1)}>
+                <Button variant="outline" size="icon" aria-label="Наступні відгуки" disabled={end} onClick={() => go(1)}>
                   <Icon name="arrowRight" size={20} />
                 </Button>
               </>
@@ -66,10 +43,10 @@ export function Reviews() {
         {reviews.length > 0 ? (
           <ul
             ref={track}
-            onScroll={update}
+            onScroll={onScroll}
             tabIndex={0}
             aria-label="Відгуки клієнтів"
-            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth motion-reduce:scroll-auto"
+            className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth motion-reduce:scroll-auto"
           >
             {reviews.map((r, idx) => (
               <li

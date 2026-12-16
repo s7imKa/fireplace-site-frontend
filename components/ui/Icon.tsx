@@ -41,6 +41,7 @@ const paths = {
   user: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
   loader: <path d="M21 12a9 9 0 1 1-6.2-8.55" />,
   trash: <path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" />,
+  expand: <path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" />,
 } as const;
 
 export type IconName = keyof typeof paths;
