@@ -9,8 +9,11 @@ import { Contacts } from "@/components/home/Contacts";
 export function HomePage() {
   return (
     <>
-      <Hero />
-      <Categories />
+      {/* Hero закріплений усередині цієї обгортки, Categories наїжджає на нього «шторкою» */}
+      <div className="relative">
+        <Hero />
+        <Categories />
+      </div>
       <PopularProducts />
       <InstallationPromo />
       <InteriorSolutions />

@@ -7,24 +7,56 @@ import { cn } from '@/lib/format'
 import { mainNav, site } from '@/lib/site'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { MotionConfig, motion } from 'motion/react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { CartDrawer } from './CartDrawer'
 import { Logo } from './Logo'
 import { SearchOverlay } from './SearchOverlay'
 
-/** Сторінки з темним Hero під прозорим хедером */
 const subscribeScroll = (cb: () => void) => {
   window.addEventListener('scroll', cb, { passive: true })
-  return () => window.removeEventListener('scroll', cb)
+  window.addEventListener('resize', cb)
+  return () => {
+    window.removeEventListener('scroll', cb)
+    window.removeEventListener('resize', cb)
+  }
 }
+
+/**
+ * Межа, після якої хедер стає суцільним. Якщо на сторінці є блок з data-header-solid-after
+ * (Hero головної), хедер лишається прозорим, доки наступна секція не дійде до його нижнього краю.
+ * Інакше — після 24px скролу.
+ */
+const solidThreshold = () => {
+  const hero = document.querySelector<HTMLElement>('[data-header-solid-after]')
+  if (!hero) return 24
+  const headerHeight = document.querySelector('header')?.offsetHeight ?? 0
+  // Hero може бути sticky, тож рахуємо від верху наступної секції (вона завжди в потоці)
+  const next = hero.nextElementSibling
+  const end = next
+    ? next.getBoundingClientRect().top + window.scrollY
+    : hero.getBoundingClientRect().bottom + window.scrollY
+  return Math.max(end - headerHeight, 24)
+}
+
 const useScrolled = () =>
   useSyncExternalStore(
     subscribeScroll,
-    () => window.scrollY > 24,
+    () => window.scrollY > solidThreshold(),
     () => false,
   )
 
+/** Сторінки з темним Hero під прозорим хедером */
 const OVERLAY_ROUTES = ['/', '/montazh']
+
+const ease = [0.22, 0.61, 0.36, 1] as const
+
+/** Поява при першому завантаженні: вся панель разом виїжджає згори */
+const headerEntrance = {
+  initial: { y: '-100%', opacity: 0 },
+  animate: { y: 0, opacity: 1 },
+  transition: { duration: 0.7, ease },
+}
 
 export function Header() {
   const pathname = usePathname() ?? '/'
@@ -47,23 +79,56 @@ export function Header() {
   // Прозорий хедер лише над Hero, доки не прокрутили
   const transparent = overlay && !scrolled && !menuOpen
   const light = transparent // світлий текст
+  // Після скролу темний хедер стискається у плаваючу капсулу (крім відкритого мобільного меню)
+  const pill = overlay && scrolled && !menuOpen
 
   const isActive = (href: string) =>
     !href.includes('#') && (pathname === href || pathname.startsWith(href + '/'))
 
   return (
-    <>
-      <header
+    <MotionConfig reducedMotion='user'>
+      <motion.header
+        {...headerEntrance}
         className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300',
+          'fixed inset-x-0 top-0 z-40',
           // Темний хедер (над Hero та після скролу на / і /montazh): focus-контур Accent Orange, а не Graphite
           overlay && '[--focus-color:var(--color-accent)]',
-          transparent
-            ? ' bg-linear-to-b from-black/40 to-transparent'
-            : overlay
-              ? 'border-b border-white/5 bg-graphite/90 shadow-[0_6px_24px_-12px_rgb(0_0_0/0.5)] backdrop-blur-md'
-              : 'border-b border-border bg-white/90 backdrop-blur-md',
+          !overlay && 'border-b border-border bg-white/90 backdrop-blur-md',
         )}>
+        {/*
+          Темний хедер: два шари фону, що плавно міняються прозорістю (градієнт не анімується,
+          тож пряме перемикання класів давало «спалах»). Після скролу суцільна панель
+          перетворюється на плаваючу капсулу, а під нею спалахує тонкий помаранчевий відблиск.
+        */}
+        {overlay && (
+          <>
+            <div
+              aria-hidden='true'
+              className={cn(
+                'pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-transparent transition-opacity duration-200',
+                transparent ? 'opacity-100' : 'opacity-0',
+              )}
+            />
+            <div
+              aria-hidden='true'
+              className={cn(
+                'pointer-events-none absolute -z-10 overflow-hidden border border-transparent bg-graphite/90 backdrop-blur-md',
+                'transition-[top,bottom,left,right,border-radius,opacity,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-opacity',
+                transparent && 'inset-0 rounded-none opacity-0',
+                // Капсула стискається всередині рядка хедера, сам контент не зсувається
+                pill &&
+                  'inset-x-[max(0.5rem,calc((100%_-_1360px)/2_+_1rem))] inset-y-2 rounded-2xl border-white/10 opacity-100 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)]',
+                !transparent && !pill && 'inset-0 rounded-none border-b-white/5 opacity-100',
+              )}>
+              <span
+                className={cn(
+                  'absolute inset-x-[15%] bottom-0 h-px bg-linear-to-r from-transparent via-accent/80 to-transparent transition-[scale,opacity] duration-500 ease-out',
+                  pill ? 'scale-x-100 opacity-100 delay-150' : 'scale-x-0 opacity-0',
+                )}
+              />
+            </div>
+          </>
+        )}
         <div className='container-x flex h-16 items-center gap-6 lg:h-19'>
           <Logo light={light || overlay} />
 
@@ -145,7 +210,7 @@ export function Header() {
             </IconBtn>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Мобільне меню (поза header: backdrop-filter ламає position: fixed) */}
       <div
@@ -197,7 +262,7 @@ export function Header() {
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer />
-    </>
+    </MotionConfig>
   )
 }
 

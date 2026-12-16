@@ -32,7 +32,9 @@ export interface Product {
   badge?: string;
 }
 
-const PLACEHOLDER = "/images/product-placeholder.jpg";
+// TODO: тимчасово фото категорії «Камінні топки» на всіх товарах, доки немає реальних фото.
+// Повернути "/images/product-placeholder.jpg" або замінити на фото кожного товару.
+const PLACEHOLDER = "/images/category-topky-v3.jpg";
 
 const s = (power: number, eff: number, flue: string | null, weight: number): Spec[] =>
   [

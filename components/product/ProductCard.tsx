@@ -16,7 +16,7 @@ export function ProductCard({ product, priority, className }: { product: Product
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-transparent hover:shadow-lift",
+        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:border-transparent hover:shadow-lift motion-reduce:hover:translate-y-0",
         className,
       )}
     >
@@ -27,7 +27,7 @@ export function ProductCard({ product, priority, className }: { product: Product
           fill
           loading={priority ? "eager" : "lazy"}
           sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-[scale,filter] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100 group-hover:brightness-105 group-hover:saturate-125 group-focus-within:brightness-105 group-focus-within:saturate-125"
         />
         {(product.badge || product.oldPrice) && (
           <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 font-display text-[11px] font-semibold text-text-primary shadow-sm">
@@ -39,7 +39,7 @@ export function ProductCard({ product, priority, className }: { product: Product
       <div className="card-pad-sm flex flex-1 flex-col">
         <StockStatus inStock={product.inStock} className="mb-2 text-[12px]" />
         <h3 className="font-display text-[15px] leading-snug font-semibold sm:text-base">
-          <Link href={href} className="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+          <Link href={href} className="transition-colors duration-300 after:absolute after:inset-0 after:content-[''] hover:text-accent">
             {product.name}
           </Link>
         </h3>

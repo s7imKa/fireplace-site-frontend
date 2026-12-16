@@ -4,14 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { InstallSteps } from "@/components/home/InstallSteps";
 import { Embers } from "@/components/ui/Embers";
-import { CheckItem, SectionHeading } from "@/components/ui/Primitives";
-
-const checks = [
-  "Безкоштовний виїзд на замір",
-  "Гарантія 24 міс. на монтаж",
-  "Монтаж за ДБН і пожежними нормами",
-  "Інструктаж під час першого розпалу",
-];
+import { SectionHeading } from "@/components/ui/Primitives";
 
 // TODO: замініть плейсхолдери на підтверджені дані компанії.
 // Доки вони не підтверджені, цифри та рейтинг видно лише в `next dev`, у production-збірку не потрапляють.
@@ -27,12 +20,11 @@ const messengers: { label: string; icon: IconName; href: string }[] = [
   { label: "Viber", icon: "viber", href: "viber://chat?number=%2B380501234567" },
   { label: "Telegram", icon: "telegram", href: "https://t.me/+380501234567" },
 ];
-const installHours = "Пн–Сб, 9:00–19:00";
 
 export function InstallationPromo() {
   return (
     <section aria-labelledby="install-title" className="relative isolate overflow-hidden bg-graphite text-white">
-      <div className="relative lg:min-h-160">
+      <div className="relative lg:min-h-136">
         {/* Фото: на мобільних над текстом, на desktop — права половина */}
         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
           <Image
@@ -65,16 +57,10 @@ export function InstallationPromo() {
           </div>
         </div>
 
-        {/* Тепле світіння від вогню в бік тексту */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(48%_45%_at_50%_55%,color-mix(in_srgb,var(--color-accent)_3.5%,transparent)_0%,color-mix(in_srgb,var(--color-accent)_3%,transparent)_18%,color-mix(in_srgb,var(--color-accent)_2%,transparent)_40%,color-mix(in_srgb,var(--color-accent)_1%,transparent)_62%,color-mix(in_srgb,var(--color-accent)_0.35%,transparent)_82%,transparent_100%)] lg:block"
-        />
-
         <Embers />
 
-        <div className="relative container-x pt-2 pb-12 lg:py-18">
-          <div className="lg:w-[56%]">
+        <div className="relative container-x pt-2 pb-10 lg:py-14">
+          <div className="lg:w-[64%]">
             <SectionHeading
               dark
               size="lg"
@@ -85,20 +71,12 @@ export function InstallationPromo() {
                   Монтаж каміна та димоходу{"\u00a0"}— <span className="text-accent">безпечно і з гарантією</span>
                 </>
               }
-              className="max-w-2xl"
+              className="max-w-3xl"
             />
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base">
-              Підберемо камін або піч під ваше приміщення, розрахуємо димохід і встановимо за нормами пожежної безпеки.
-              Перший розпал робимо разом із вами.
+            {/* Одна теза — одне місце: замір і розпал описані в етапах нижче, гарантія — на бейджі фото */}
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base">
+              Розрахуємо димохід і встановимо за ДБН та нормами пожежної безпеки.
             </p>
-
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {checks.map((c) => (
-                <CheckItem key={c} dark outline>
-                  {c}
-                </CheckItem>
-              ))}
-            </ul>
 
             {showPlaceholders && (
               <p className="mt-5 text-sm text-text-secondary-dark">
@@ -111,7 +89,7 @@ export function InstallationPromo() {
               </p>
             )}
 
-            <div className="mt-7 flex flex-col gap-4">
+            <div className="mt-7 flex flex-col gap-5">
               <div className="flex flex-col items-center gap-2.5 sm:items-start">
                 <ButtonLink
                   href="/montazh#order"
@@ -124,29 +102,26 @@ export function InstallationPromo() {
                 <p className="text-[13px] text-text-secondary-dark">Передзвонимо протягом 15 хвилин</p>
               </div>
 
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* TODO: номер — плейсхолдер */}
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                {/* TODO: номер — плейсхолдер */}
+                <a
+                  href={site.phoneHref}
+                  className="mr-2 inline-flex min-h-11 items-center font-display font-semibold whitespace-nowrap transition-colors hover:text-accent"
+                >
+                  {site.phone}
+                </a>
+                {messengers.map((m) => (
                   <a
-                    href={site.phoneHref}
-                    className="mr-2 inline-flex min-h-11 items-center font-display font-semibold whitespace-nowrap transition-colors hover:text-accent"
+                    key={m.label}
+                    href={m.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Написати в ${m.label}`}
+                    className="grid size-11 place-items-center rounded-md border border-white/20 transition-colors hover:border-accent hover:text-accent"
                   >
-                    {site.phone}
+                    <Icon name={m.icon} size={20} />
                   </a>
-                  {messengers.map((m) => (
-                    <a
-                      key={m.label}
-                      href={m.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Написати в ${m.label}`}
-                      className="grid size-11 place-items-center rounded-md border border-white/20 transition-colors hover:border-accent hover:text-accent"
-                    >
-                      <Icon name={m.icon} size={20} />
-                    </a>
-                  ))}
-                </div>
-                <p className="mt-1 text-[13px] text-text-secondary-dark">{installHours}</p>
+                ))}
               </div>
             </div>
           </div>
