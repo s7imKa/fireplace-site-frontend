@@ -129,6 +129,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Фон «гумового» відскоку прокрутки (macOS, iOS): темний, як Hero зверху і футер знизу.
+       Світлий фон сторінки задає body (bg-warm-bg), тож на сам вміст це не впливає. */
+    background-color: var(--color-graphite);
   }
   body {
     overflow-x: hidden;

@@ -26,12 +26,12 @@ export function Hero() {
       media={
         <>
           <Image
-            src="/images/hero-living-room.png"
-            alt="Сучасна вітальня з вбудованим каміном у кам’яному порталі"
+            src="/images/hero-cozy-fireplace.jpg"
+            alt="Живий вогонь у каміні з кам’яним порталом, пледи на передньому плані"
             fill
             loading="eager"
             fetchPriority="high"
-            className="object-cover object-[74%_center] lg:object-center"
+            className="object-cover object-[55%_center] lg:object-center"
           />
           {/* Затемнення для читабельності */}
           <div className="absolute inset-0 bg-linear-to-r from-black/55 via-black/40 sm:from-black/85 to-black/5" />
