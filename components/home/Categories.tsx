@@ -4,8 +4,9 @@ import { categories, type Category } from "@/lib/data/categories";
 import { ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/Primitives";
-import { InViewGroup, RevealCard, RevealMask, RevealText } from "@/components/ui/ScrollReveal";
+import { InViewGroup, RevealMask, RevealText } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/format";
+import { CurtainSheet, SheetCard } from "./HeroMotion";
 
 function CategoryCard({ c, i }: { c: Category; i: number }) {
   return (
@@ -56,9 +57,9 @@ function CategoryCard({ c, i }: { c: Category; i: number }) {
 
 export function Categories() {
   return (
-    <section
+    <CurtainSheet
       aria-labelledby="cats-title"
-      className="relative z-10 bg-warm-bg pt-16 pb-12 lg:rounded-t-4xl lg:pt-24 lg:pb-16 lg:shadow-[0_-24px_60px_-20px_rgb(0_0_0/0.6)]"
+      className="relative z-10 bg-warm-bg pt-16 pb-12 lg:rounded-t-4xl lg:pt-24 lg:pb-16 lg:shadow-[0_-24px_60px_-20px_rgb(0_0_0/0.4)]"
     >
       <div className="container-x">
         <InViewGroup className="mb-7 flex items-end justify-between gap-6 lg:mb-10">
@@ -82,9 +83,9 @@ export function Categories() {
           )}
         >
           {categories.map((c, i) => (
-            <RevealCard key={c.slug} className="w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-auto">
+            <SheetCard key={c.slug} index={i} className="w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-auto">
               <CategoryCard c={c} i={i} />
-            </RevealCard>
+            </SheetCard>
           ))}
         </InViewGroup>
 
@@ -92,6 +93,6 @@ export function Categories() {
           <ArrowLink href="/catalog">Всі категорії</ArrowLink>
         </div>
       </div>
-    </section>
+    </CurtainSheet>
   );
 }

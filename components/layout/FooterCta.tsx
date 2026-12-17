@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 
-/** Смуга-заклик до монтажу у Footer. На /montazh не показується: одразу над нею вже є форма заявки. */
+/** Смуга-заклик до монтажу у Footer. На головній і /montazh не показується: одразу над нею вже є форма. */
 export function FooterCta() {
   const pathname = usePathname();
-  if (pathname === "/montazh") return null;
+  if (pathname === "/" || pathname === "/montazh") return null;
 
   return (
     <div className="border-b border-white/10">

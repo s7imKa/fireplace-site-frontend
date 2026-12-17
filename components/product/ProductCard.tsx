@@ -58,15 +58,16 @@ export function ProductCard({ product, priority, className }: { product: Product
             {product.oldPrice && <p className="text-xs text-text-secondary line-through">{formatPrice(product.oldPrice)}</p>}
             <p className="font-display text-[17px] font-bold sm:text-lg">{formatPrice(product.price)}</p>
           </div>
+          {/* Mobile: 2 колонки — лише іконка; від sm — іконка + «Купити». Назва для зчитувачів містить видимий текст */}
           <Button
             type="button"
-            size="icon"
             onClick={() => add(product.slug)}
-            aria-label={`Додати ${product.name} до кошика`}
+            aria-label={`Купити ${product.name}`}
             title="Додати до кошика"
-            className="relative z-10"
+            className="relative z-10 w-11 shrink-0 px-0 sm:w-auto sm:px-4"
           >
             <Icon name="cart" size={20} />
+            <span className="hidden sm:inline">Купити</span>
           </Button>
         </div>
       </div>

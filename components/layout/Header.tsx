@@ -96,34 +96,42 @@ export function Header() {
           !overlay && 'border-b border-border bg-white/90 backdrop-blur-md',
         )}>
         {/*
-          Темний хедер: два шари фону, що плавно міняються прозорістю (градієнт не анімується,
-          тож пряме перемикання класів давало «спалах»). Після скролу суцільна панель
-          перетворюється на плаваючу капсулу, а під нею спалахує тонкий помаранчевий відблиск.
+          Темний хедер: шари фону лише плавно міняють прозорість і трансформацію.
+          Капсула одразу має кінцеві розміри й не «стискається» з повної ширини: анімація
+          left/right разом із backdrop-blur на широких екранах блимала по боках.
+          Тепер вона м'яко проявляється й опускається на 8px, а під нею потім проступає
+          тонкий помаранчевий відблиск.
         */}
         {overlay && (
           <>
             <div
               aria-hidden='true'
               className={cn(
-                'pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-transparent transition-opacity duration-200',
+                'pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-transparent transition-opacity duration-500 ease-out',
                 transparent ? 'opacity-100' : 'opacity-0',
+              )}
+            />
+            {/* Суцільна смуга лише під відкритим мобільним меню */}
+            <div
+              aria-hidden='true'
+              className={cn(
+                'pointer-events-none absolute inset-0 -z-10 border-b border-white/5 bg-graphite transition-opacity duration-300',
+                menuOpen ? 'opacity-100' : 'opacity-0',
               )}
             />
             <div
               aria-hidden='true'
               className={cn(
-                'pointer-events-none absolute -z-10 overflow-hidden border border-transparent bg-graphite/90 backdrop-blur-md',
-                'transition-[top,bottom,left,right,border-radius,opacity,box-shadow,border-color] duration-300 ease-out motion-reduce:transition-opacity',
-                transparent && 'inset-0 rounded-none opacity-0',
-                // Капсула стискається всередині рядка хедера, сам контент не зсувається
-                pill &&
-                  'inset-x-[max(0.5rem,calc((100%_-_1360px)/2_+_1rem))] inset-y-2 rounded-2xl border-white/10 opacity-100 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)]',
-                !transparent && !pill && 'inset-0 rounded-none border-b-white/5 opacity-100',
+                'pointer-events-none absolute -z-10 overflow-hidden rounded-2xl border border-white/10 bg-graphite/90 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.5)] backdrop-blur-md',
+                // Капсула в межах контейнера хедера, контент не зсувається
+                'inset-x-[max(0.5rem,calc((100%_-_1360px)/2_+_1rem))] inset-y-2',
+                'transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-opacity',
+                pill ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
               )}>
               <span
                 className={cn(
-                  'absolute inset-x-[15%] bottom-0 h-px bg-linear-to-r from-transparent via-accent/80 to-transparent transition-[scale,opacity] duration-500 ease-out',
-                  pill ? 'scale-x-100 opacity-100 delay-150' : 'scale-x-0 opacity-0',
+                  'absolute inset-x-[15%] bottom-0 h-px bg-linear-to-r from-transparent via-accent/60 to-transparent transition-[scale,opacity] duration-700 ease-out',
+                  pill ? 'scale-x-100 opacity-100 delay-200' : 'scale-x-0 opacity-0',
                 )}
               />
             </div>

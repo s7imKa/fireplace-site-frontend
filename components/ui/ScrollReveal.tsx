@@ -57,9 +57,19 @@ export function RevealMask({ className, children }: { className?: string; childr
 }
 
 /** Картка у групі: піднімається цілою з легким наближенням. Reduced motion: лише плавна поява. */
-export function RevealCard({ className, children }: { className?: string; children: ReactNode }) {
+export function RevealCard({
+  className,
+  initial,
+  children,
+}: {
+  className?: string;
+  /** false — без анімації появи: картка одразу в стані батьківської групи (потрібно після перемонтування) */
+  initial?: false;
+  children: ReactNode;
+}) {
   return (
     <motion.li
+      initial={initial}
       variants={{
         hidden: { opacity: 0, y: 40, scale: 0.96 },
         show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease } },

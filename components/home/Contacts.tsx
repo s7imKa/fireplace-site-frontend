@@ -46,7 +46,7 @@ export function Contacts() {
           </div>
 
           <div className="rounded-lg bg-warm-bg p-5 sm:p-8">
-            <h3 className="font-display text-xl font-semibold">Передзвоніть мені</h3>
+            <h3 className="font-display text-xl font-semibold">Замовити дзвінок</h3>
             <p className="mt-1 mb-6 text-sm text-text-secondary">Залиште ім’я та телефон — ми зателефонуємо й допоможемо з вибором.</p>
             <CallbackForm />
           </div>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { InstallSteps } from "@/components/home/InstallSteps";
 import { Embers } from "@/components/ui/Embers";
 import { SectionHeading } from "@/components/ui/Primitives";
@@ -15,13 +15,9 @@ const stats = [
 ];
 const rating = { score: "4.9", reviews: "120 відгуків" };
 
-// TODO: замініть на реальні посилання компанії (номер +38 050 123-45-67 — плейсхолдер, див. lib/site.ts)
-const messengers: { label: string; icon: IconName; href: string }[] = [
-  { label: "Viber", icon: "viber", href: "viber://chat?number=%2B380501234567" },
-  { label: "Telegram", icon: "telegram", href: "https://t.me/+380501234567" },
-];
 
 export function InstallationPromo() {
+  const { warranty, serviceArea, callbackTime } = site.facts;
   return (
     <section aria-labelledby="install-title" className="relative isolate overflow-hidden bg-graphite text-white">
       <div className="relative lg:min-h-136">
@@ -42,19 +38,6 @@ export function InstallationPromo() {
           {/* Густіше в нижньому лівому куті */}
           <div className="absolute -inset-px hidden bg-[radial-gradient(90%_60%_at_0%_100%,var(--color-graphite)_0%,color-mix(in_srgb,var(--color-graphite)_80%,transparent)_30%,color-mix(in_srgb,var(--color-graphite)_35%,transparent)_65%,transparent_100%)] lg:block" />
 
-          <div className="absolute bottom-4 left-4 flex items-start gap-3 rounded-md border border-white/15 bg-graphite/30 px-4 py-3 backdrop-blur-lg sm:left-6 lg:bottom-16 lg:left-0">
-            <Icon name="shield" size={24} className="shrink-0 text-accent" />
-            <p>
-              <span className="block font-display text-sm font-semibold">Гарантія 24 міс.</span>
-              {showPlaceholders && (
-                <span className="mt-0.5 block text-[13px] text-white/80">
-                  <span aria-hidden="true">★ </span>
-                  <span className="sr-only">Рейтинг </span>
-                  {rating.score} · {rating.reviews}
-                </span>
-              )}
-            </p>
-          </div>
         </div>
 
         <Embers />
@@ -65,15 +48,16 @@ export function InstallationPromo() {
               dark
               size="lg"
               id="install-title"
-              eyebrow="Монтаж під ключ · Львів та область"
+              eyebrow={serviceArea ? `Монтаж під ключ · ${serviceArea}` : "Монтаж під ключ"}
               title={
                 <>
-                  Монтаж каміна та димоходу{"\u00a0"}— <span className="text-accent">безпечно і з гарантією</span>
+                  Монтаж каміна та димоходу{"\u00a0"}—{" "}
+                  <span className="text-accent">{warranty ? "безпечно і з гарантією" : "безпечно і професійно"}</span>
                 </>
               }
               className="max-w-3xl"
             />
-            {/* Одна теза — одне місце: замір і розпал описані в етапах нижче, гарантія — на бейджі фото */}
+            {/* Одна теза — одне місце: замір і розпал описані в етапах нижче, гарантія — на плашці біля кнопки */}
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base">
               Розрахуємо димохід і встановимо за ДБН та нормами пожежної безпеки.
             </p>
@@ -91,15 +75,35 @@ export function InstallationPromo() {
 
             <div className="mt-7 flex flex-col gap-5">
               <div className="flex flex-col items-center gap-2.5 sm:items-start">
-                <ButtonLink
-                  href="/montazh#order"
-                  size="lg"
-                  arrow
-                  className="h-auto! min-h-12 w-full py-3 text-center whitespace-normal! sm:w-auto"
-                >
-                  Отримати безкоштовний замір
-                </ButtonLink>
-                <p className="text-[13px] text-text-secondary-dark">Передзвонимо протягом 15 хвилин</p>
+                {/* Кнопка і плашка гарантії поруч: гарантія підкріплює рішення залишити заявку */}
+                <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:items-stretch">
+                  <ButtonLink
+                    href="/montazh#order"
+                    size="lg"
+                    arrow
+                    className="h-auto! min-h-12 w-full py-3 text-center whitespace-normal! sm:w-auto"
+                  >
+                    Отримати безкоштовний замір
+                  </ButtonLink>
+                  {warranty && (
+                    <div className="flex items-center gap-3 rounded-md border border-white/15 bg-white/5 px-4 py-2">
+                      <Icon name="shield" size={24} className="shrink-0 text-accent" />
+                      <p>
+                        <span className="block font-display text-sm font-semibold">Гарантія {warranty}</span>
+                        {showPlaceholders && (
+                          <span className="block text-[13px] text-white/80">
+                            <span aria-hidden="true">★ </span>
+                            <span className="sr-only">Рейтинг </span>
+                            {rating.score} · {rating.reviews}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {callbackTime && (
+                  <p className="text-[13px] text-text-secondary-dark">Передзвонимо протягом {callbackTime}</p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
@@ -110,7 +114,7 @@ export function InstallationPromo() {
                 >
                   {site.phone}
                 </a>
-                {messengers.map((m) => (
+                {site.messengers.map((m) => (
                   <a
                     key={m.label}
                     href={m.href}

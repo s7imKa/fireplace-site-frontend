@@ -1,52 +1,18 @@
 import { InteriorGallery, type InteriorSolution } from "@/components/home/InteriorGallery";
-import { getProductsByCategory, type Product } from "@/lib/data/products";
 
-const topky = getProductsByCategory("topky");
-const withGlass = (glass: string) => topky.filter((p) => p.specs.some((s) => s.label === "Скло" && s.value === glass));
-/** Ціна «від» рахується з каталогу — вручну не вписуємо */
-const minPrice = (items: Product[]) => Math.min(...items.map((p) => p.price));
-
+/**
+ * Тимчасово без фото: плитки показують заглушку. Коли з’являться реальні фото інтер’єрів,
+ * додайте image, alt і розмір файлу (width, height) — пропорції плитки візьмуться з них.
+ */
 const solutions: InteriorSolution[] = [
-  {
-    title: "Сучасний мінімалізм",
-    text: "Широке пряме скло та рівний кам’яний портал.",
-    image: "/images/interior-living.jpg",
-    alt: "Вітальня з широким каміном у сірому кам’яному порталі",
-    width: 824,
-    height: 652,
-    href: "/catalog/topky",
-    price: minPrice(withGlass("Пряме")),
-  },
-  {
-    title: "Камінь і дерево",
-    text: "Топка й дровник в одній композиції.",
-    image: "/images/about-interior.jpg",
-    alt: "Камін із високим дровником у світлій вітальні",
-    width: 688,
-    height: 648,
-    href: "/catalog/topky",
-    price: minPrice(topky),
-  },
-  {
-    title: "Кутова топка",
-    text: "Вогонь, який видно з двох боків.",
-    image: "/images/interior-wood.jpg",
-    alt: "Кутова камінна топка з дровами поруч",
-    width: 552,
-    height: 572,
-    href: "/product/kaminna-topka-corner-75",
-    price: minPrice(withGlass("Кутове")),
-  },
-  {
-    title: "Світла штукатурка",
-    text: "Топка в білому оздобленні біля вікна.",
-    image: "/images/interior-corner.jpg",
-    alt: "Камінна топка в білій штукатурці поруч із вікном",
-    width: 392,
-    height: 472,
-    href: "/catalog/topky",
-    price: minPrice(topky),
-  },
+  { title: "Сучасний мінімалізм", text: "Широке пряме скло та рівний портал.", width: 1600, height: 1200, href: "/catalog/topky" },
+  { title: "Камінь і дерево", text: "Топка й дровник в одній композиції.", width: 1200, height: 1200, href: "/catalog/topky" },
+  { title: "Кутова топка", text: "Вогонь, який видно з двох боків.", width: 1200, height: 1500, href: "/catalog/topky" },
+  { title: "Світла штукатурка", text: "Топка в білому оздобленні.", width: 1600, height: 1100, href: "/catalog/topky" },
+  { title: "Окремостояча піч", text: "Піч як центр затишної вітальні.", width: 1200, height: 1500, href: "/catalog/pechi" },
+  { title: "Біокамін у квартирі", text: "Живий вогонь без димоходу.", width: 1600, height: 1200, href: "/catalog/biokaminy" },
+  { title: "Лофт", text: "Метал, бетон і відкритий вогонь.", width: 1200, height: 1200, href: "/catalog/topky" },
+  { title: "Заміський будинок", text: "Камін у просторій вітальні.", width: 1600, height: 1100, href: "/catalog/topky" },
 ];
 
 export function InteriorSolutions() {

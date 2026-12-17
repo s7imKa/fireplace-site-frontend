@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  */
 export function useScrollStrip<T extends HTMLElement>(gap = 16) {
   const ref = useRef<T>(null);
-  const [state, setState] = useState({ start: true, end: true, progress: 0 });
+  const [state, setState] = useState({ start: true, end: true, progress: 0, visible: 1 });
 
   const update = useCallback(() => {
     const el = ref.current;
@@ -18,6 +18,8 @@ export function useScrollStrip<T extends HTMLElement>(gap = 16) {
       start: el.scrollLeft <= 1,
       end: el.scrollLeft >= max - 1,
       progress: max > 0 ? el.scrollLeft / max : 0,
+      /** Частка стрічки, видима в кадрі (0–1) — ширина повзунка смуги прогресу */
+      visible: el.scrollWidth > 0 ? el.clientWidth / el.scrollWidth : 1,
     });
   }, []);
 

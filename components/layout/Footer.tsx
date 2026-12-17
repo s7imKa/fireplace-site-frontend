@@ -69,6 +69,22 @@ export function Footer() {
             <Icon name="clock" size={20} className="text-accent" />
             {site.hours}
           </li>
+          {site.messengers.length > 0 && (
+            <li className="flex gap-2 pt-1">
+              {site.messengers.map((m) => (
+                <a
+                  key={m.label}
+                  href={m.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Написати в ${m.label}`}
+                  className="grid size-11 place-items-center rounded-md border border-white/20 text-white transition-colors hover:border-accent hover:text-accent"
+                >
+                  <Icon name={m.icon} size={20} />
+                </a>
+              ))}
+            </li>
+          )}
         </FooterCol>
       </div>
 

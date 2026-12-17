@@ -12,7 +12,8 @@ export interface Review {
   rating?: number;
 }
 
-const demoReviews: Review[] = [
+/** Демо-відгуки для верстки: показуються лише в `next dev`, коли API ще не повернуло жодного схваленого відгуку. */
+export const demoReviews: Review[] = [
   {
     name: "Олена К.",
     rating: 5,
@@ -45,11 +46,6 @@ const demoReviews: Review[] = [
   },
 ];
 
-/**
- * TODO: підключіть реальні відгуки (Google, власна модерація тощо).
- * Демо-відгуки видно лише в `next dev`; у production-збірку вони не потрапляють.
- */
-export const reviews: Review[] = process.env.NODE_ENV === "development" ? demoReviews : [];
 
 export interface Work {
   title: string;

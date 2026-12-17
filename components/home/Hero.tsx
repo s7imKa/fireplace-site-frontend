@@ -1,13 +1,20 @@
 import Image from "next/image";
-import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { DrawLine, HeroScene, HeroTitle, Reveal, RevealItem } from "./HeroMotion";
+import { DrawLine, HeroScene, HeroTitle, Reveal, RevealButton, RevealButtons, RevealItem } from "./HeroMotion";
 
+const { facts } = site;
+
+// Строки показуємо лише підтверджені (lib/site.ts → facts), інакше — загальне формулювання
 const benefits: { icon: IconName; title: string; text: string }[] = [
   { icon: "compass", title: "Допомога у виборі", text: "Підберемо модель під ваш простір" },
-  { icon: "tools", title: "1–2 дні", text: "На монтаж під ключ" },
+  facts.installTime
+    ? { icon: "tools", title: facts.installTime, text: "На монтаж під ключ" }
+    : { icon: "tools", title: "Монтаж під ключ", text: "Від заміру до першого розпалу" },
   { icon: "consult", title: "Консультація спеціалістів", text: "Відповімо на технічні питання" },
-  { icon: "truck", title: "2–3 дні", text: "Доставка по всій Україні" },
+  facts.deliveryTime
+    ? { icon: "truck", title: facts.deliveryTime, text: "Доставка по всій Україні" }
+    : { icon: "truck", title: "Доставка", text: "По всій Україні" },
 ];
 
 const titleWords = [
@@ -52,26 +59,34 @@ export function Hero() {
               className="text-[34px] leading-[1.1] font-bold sm:text-5xl lg:text-[58px] lg:leading-[1.06]"
             />
             <RevealItem as="p" className="mt-6 max-w-125 text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
-              Підберемо камін під ваш простір і бюджет та змонтуємо під ключ з гарантією 5 років. Каміни від 18 000 грн.
+              Підберемо камін під ваш простір і бюджет та змонтуємо під ключ
+              {facts.warranty && ` з гарантією ${facts.warranty}`}.{facts.priceFrom && ` Каміни від ${facts.priceFrom}.`}
             </RevealItem>
-            <RevealItem className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="#contacts" size="lg" arrow>
-                Підібрати камін за 1 хв
-              </ButtonLink>
-              <ButtonLink href="/catalog" variant="outlineLight" size="lg">
-                Каталог
-              </ButtonLink>
-            </RevealItem>
-            <RevealItem as="p" className="mt-5 flex items-center gap-2.5 text-[13px] leading-snug text-white/80 sm:text-sm">
-              <Icon name="checkCircle" size={18} className="shrink-0 text-accent" />
-              Безкоштовна консультація з підбору каміна
+            <RevealButtons className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <RevealButton href="/catalog" arrow>
+                Переглянути каталог
+              </RevealButton>
+              {/* Скляна кнопка: щільніша рамка й розмиття фону — помітна на яскравому полум’ї.
+                  Предки кнопки не мають змінювати opacity (див. HeroScene, RevealButtons), інакше backdrop-blur зникає */}
+              <RevealButton href="/montazh#order" variant="outlineLight" className="border-white/70 bg-black/20 backdrop-blur-sm">
+                Замовити монтаж
+              </RevealButton>
+            </RevealButtons>
+            <RevealItem as="p" className="mt-5 text-[13px] leading-snug text-white/80 sm:text-sm">
+              <a
+                href="#contacts"
+                className="inline-flex min-h-11 items-center gap-2.5 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
+              >
+                <Icon name="checkCircle" size={18} className="shrink-0 text-accent" />
+                Безкоштовна консультація з підбору каміна
+              </a>
             </RevealItem>
           </Reveal>
         </div>
 
         {/* Ряд переваг: спершу прокреслюється розділова лінія, потім знизу виринають пункти */}
-        <Reveal delay={1.5} step={0.1}>
-          <DrawLine delay={1.2} className="h-px w-full bg-white/15" />
+        <Reveal delay={0.9} step={0.1}>
+          <DrawLine delay={0.6} className="h-px w-full bg-white/15" />
           <ul className="grid grid-cols-2 gap-x-4 gap-y-6 py-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:py-8">
           {benefits.map((b) => (
             <RevealItem as="li" key={b.title} className="flex items-start gap-3 lg:items-center lg:gap-4 lg:px-8 lg:first:pl-0 lg:last:pr-0">

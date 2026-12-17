@@ -160,6 +160,27 @@
     outline: 2px solid var(--focus-color);
     outline-offset: 2px;
   }
+  /*
+    Tailwind v4 скидає курсор кнопок до default. Повертаємо pointer усім клікабельним елементам,
+    крім вимкнених. Класи cursor-* у компонентах (zoom-in, grab) мають пріоритет: base-шар нижчий за utilities.
+  */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

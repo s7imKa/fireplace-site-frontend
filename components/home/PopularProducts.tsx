@@ -7,7 +7,7 @@ import { InViewGroup, RevealCard, RevealMask, RevealText } from "@/components/ui
 export function PopularProducts() {
   const items = getPopularProducts();
   return (
-    <section aria-labelledby="popular-title" className="bg-warm-bg pt-12 pb-16 lg:pt-16 lg:pb-26">
+    <section aria-labelledby="popular-title" className="bg-white pt-14 pb-16 lg:pt-20 lg:pb-26">
       <div className="container-x">
         <InViewGroup className="mb-9 flex items-end justify-between gap-6 lg:mb-12">
           <RevealMask>
