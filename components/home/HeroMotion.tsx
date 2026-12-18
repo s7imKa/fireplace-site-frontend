@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
+  type MotionStyle,
   type MotionValue,
   type Variants,
 } from "motion/react";
@@ -127,6 +128,7 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
   });
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.65]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const contentFade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -148,9 +150,12 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
             </motion.div>
           </div>
 
-          {/* Вміст лише зсувається; гасне він разом зі сценою під затемненням нижче.
-              opacity тут не змінюємо: вона вимикає backdrop-blur у скляних кнопках Hero */}
-          <motion.div style={{ y: contentY }}>{children}</motion.div>
+          {/*
+            Згасання вмісту передаємо змінною --hero-fade, а не opacity обгортки:
+            напівпрозорий предок вимикає backdrop-blur скляної кнопки. Блоки Hero беруть
+            opacity-(--hero-fade), кнопки — filter: opacity(), що не заважає їхньому розмиттю.
+          */}
+          <motion.div style={{ y: contentY, "--hero-fade": contentFade } as MotionStyle}>{children}</motion.div>
 
           {/* Затемнення, поки наступна секція наїжджає */}
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
@@ -255,7 +260,11 @@ export function RevealButton({
   children: ReactNode;
 }) {
   return (
-    <MotionLink href={href} variants={items.up} className={`${buttonClass({ variant, size: "lg", className })} group`}>
+    <MotionLink
+      href={href}
+      variants={items.up}
+      className={`${buttonClass({ variant, size: "lg", className })} group [filter:opacity(var(--hero-fade,1))]`}
+    >
       {children}
       {arrow && <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
     </MotionLink>

@@ -7,40 +7,20 @@ import { cn } from "@/lib/format";
 /** Кнопка з’являється після прокрутки на цю відстань, px */
 const SHOW_AFTER = 600;
 
-/** Мінімальний зсув, px, щоб змінився напрямок (без тремтіння від інерційного скролу) */
-const DIRECTION_DELTA = 8;
-
-let lastY = 0;
-let scrollingUp = false;
-
 const subscribe = (cb: () => void) => {
-  const onScroll = () => {
-    const y = window.scrollY;
-    if (Math.abs(y - lastY) >= DIRECTION_DELTA) {
-      scrollingUp = y < lastY;
-      lastY = y;
-    }
-    cb();
-  };
-  lastY = window.scrollY;
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", cb, { passive: true });
   window.addEventListener("resize", cb);
   return () => {
-    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("scroll", cb);
     window.removeEventListener("resize", cb);
   };
 };
 
-/**
- * Прогрес прокрутки 0–100; -1, поки кнопку не треба показувати.
- * Кнопка з’являється, коли користувач гортає вгору або дійшов до кінця сторінки —
- * під час читання вниз вона не перекриває картки та тексти.
- */
+/** Прогрес прокрутки 0–100; -1, поки кнопку не треба показувати */
 const getProgress = () => {
   if (window.scrollY < SHOW_AFTER) return -1;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = Math.min(100, Math.round((window.scrollY / max) * 100));
-  return scrollingUp || progress >= 98 ? progress : -1;
+  return Math.min(100, Math.round((window.scrollY / max) * 100));
 };
 
 /** Швидке повернення вгору з кільцем прогресу сторінки. */

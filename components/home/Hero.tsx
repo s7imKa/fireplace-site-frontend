@@ -49,6 +49,8 @@ export function Hero() {
       <div className="container-x flex min-h-[max(100svh,40rem)] flex-col justify-between pt-28 sm:min-h-[max(100svh,43.75rem)] lg:pt-19">
         <div className="flex flex-1 items-center py-10 lg:py-16">
           <Reveal step={0.28} className="max-w-200">
+            {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
+            <div className="opacity-(--hero-fade)">
             <RevealItem as="p" from="left" className="eyebrow mb-5 flex items-center gap-3 text-white/85">
               <DrawLine delay={0.1} className="h-px w-8 shrink-0 bg-accent" />
               Каміни · Печі · Монтаж
@@ -62,16 +64,18 @@ export function Hero() {
               Підберемо камін під ваш простір і бюджет та змонтуємо під ключ
               {facts.warranty && ` з гарантією ${facts.warranty}`}.{facts.priceFrom && ` Каміни від ${facts.priceFrom}.`}
             </RevealItem>
+            </div>
             <RevealButtons className="mt-9 flex flex-col gap-3 sm:flex-row">
               <RevealButton href="/catalog" arrow>
                 Переглянути каталог
               </RevealButton>
               {/* Скляна кнопка: щільніша рамка й розмиття фону — помітна на яскравому полум’ї.
-                  Предки кнопки не мають змінювати opacity (див. HeroScene, RevealButtons), інакше backdrop-blur зникає */}
+                  Предки кнопки не мають змінювати opacity (див. HeroScene), інакше backdrop-blur зникає */}
               <RevealButton href="/montazh#order" variant="outlineLight" className="border-white/70 bg-black/20 backdrop-blur-sm">
                 Замовити монтаж
               </RevealButton>
             </RevealButtons>
+            <div className="opacity-(--hero-fade)">
             <RevealItem as="p" className="mt-5 text-[13px] leading-snug text-white/80 sm:text-sm">
               <a
                 href="#contacts"
@@ -81,11 +85,12 @@ export function Hero() {
                 Безкоштовна консультація з підбору каміна
               </a>
             </RevealItem>
+            </div>
           </Reveal>
         </div>
 
         {/* Ряд переваг: спершу прокреслюється розділова лінія, потім знизу виринають пункти */}
-        <Reveal delay={0.9} step={0.1}>
+        <Reveal delay={0.9} step={0.1} className="opacity-(--hero-fade)">
           <DrawLine delay={0.6} className="h-px w-full bg-white/15" />
           <ul className="grid grid-cols-2 gap-x-4 gap-y-6 py-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:py-8">
           {benefits.map((b) => (
