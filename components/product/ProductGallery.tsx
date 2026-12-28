@@ -24,71 +24,57 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
   };
 
   return (
-    <div className="flex flex-col-reverse gap-3 self-start lg:sticky lg:top-[100px] lg:flex-row lg:items-start lg:gap-4">
-      {images.length > 1 && (
-        <ul className="no-scrollbar flex gap-2.5 overflow-x-auto lg:w-[84px] lg:shrink-0 lg:flex-col lg:overflow-visible" aria-label="Мініатюри">
-          {images.map((src, i) => (
-            <li key={src + i} className="shrink-0">
-              <button
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Фото ${i + 1}`}
-                aria-current={i === active}
-                className={cn(
-                  "relative block size-[68px] overflow-hidden rounded-md border-2 bg-white transition-colors lg:size-[84px]",
-                  i === active ? "border-accent" : "border-transparent opacity-75 hover:opacity-100",
-                )}
-              >
-                <Image src={src} alt="" fill sizes="84px" className="object-cover" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div className="relative min-w-0 flex-1 overflow-hidden rounded-lg bg-white">
-        <div
-          ref={trackRef}
-          onScroll={onScroll}
-          className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto sm:aspect-[5/4.4] lg:aspect-square"
-        >
-          {images.map((src, i) => (
-            <div key={src + i} className="relative h-full w-full shrink-0 snap-center">
-              <Image
-                src={src}
-                alt={i === 0 ? name : `${name} — фото ${i + 1}`}
-                fill
-                loading={i === 0 ? "eager" : "lazy"}
-                sizes="(min-width:1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-
-        {images.length > 1 && (
-          <>
-            <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/35 px-2.5 py-1.5 backdrop-blur sm:hidden">
-              {images.map((_, i) => (
-                <span key={i} className={cn("size-1.5 rounded-full", i === active ? "bg-white" : "bg-white/45")} />
-              ))}
-            </div>
-            <div className="absolute right-4 bottom-4 hidden gap-1.5 sm:flex">
-              {(["arrowLeft", "arrowRight"] as const).map((n, k) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => goTo(active + (k ? 1 : -1))}
-                  aria-label={k ? "Наступне фото" : "Попереднє фото"}
-                  className="grid size-10 place-items-center rounded-md bg-white/90 text-text-primary shadow-card backdrop-blur transition-colors hover:bg-white"
-                >
-                  <Icon name={n} size={20} />
-                </button>
-              ))}
-            </div>
-          </>
-        )}
+    <div className="relative aspect-[1.1] min-w-0 lg:aspect-auto lg:h-full lg:min-h-130">
+      <div ref={trackRef} onScroll={onScroll} className="no-scrollbar absolute inset-0 flex snap-x snap-mandatory overflow-x-auto">
+        {images.map((src, i) => (
+          <div key={src + i} className="relative h-full w-full shrink-0 snap-center">
+            <Image
+              src={src}
+              alt={i === 0 ? name : `${name} — фото ${i + 1}`}
+              fill
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="(min-width:1024px) 54vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
       </div>
+
+      {images.length > 1 && (
+        <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+          <ul className="no-scrollbar flex gap-2 overflow-x-auto p-1" aria-label="Мініатюри">
+            {images.map((src, i) => (
+              <li key={src + i} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Фото ${i + 1}`}
+                  aria-current={i === active}
+                  className={cn(
+                    "relative block size-14 overflow-hidden rounded-control border transition-[border-color,opacity] sm:size-17",
+                    i === active ? "border-white" : "border-transparent opacity-65 hover:opacity-100",
+                  )}
+                >
+                  <Image src={src} alt="" fill sizes="68px" className="object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden shrink-0 gap-2 sm:flex">
+            {(["arrowLeft", "arrowRight"] as const).map((n, k) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => goTo(active + (k ? 1 : -1))}
+                aria-label={k ? "Наступне фото" : "Попереднє фото"}
+                className="grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-cream"
+              >
+                <Icon name={n} size={20} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

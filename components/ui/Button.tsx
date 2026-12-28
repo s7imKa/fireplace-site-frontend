@@ -3,23 +3,23 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { Icon } from "./Icon";
 
-type Variant = "primary" | "secondary" | "outline" | "outlineLight";
-type Size = "sm" | "md" | "lg" | "icon";
+/** light і outline — на тлі сторінки та фото, колір залежить від теми; dark і outlineDark — на кремових панелях */
+type Variant = "light" | "outline" | "dark" | "outlineDark";
+type Size = "sm" | "md" | "icon";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-display font-semibold tracking-[0.01em] whitespace-nowrap transition-[background-color,color,border-color,box-shadow,translate] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-3.5 rounded-control font-medium transition-[background-color,color,border-color,translate] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-hover",
-  secondary: "bg-graphite text-white hover:bg-black",
-  outline: "border border-text-primary/60 text-text-primary hover:bg-text-primary hover:text-white",
-  outlineLight: "border border-white/40 text-white hover:border-white hover:bg-white hover:text-graphite",
+  light: "bg-bright text-on-bright hover:bg-bright-hover",
+  outline: "border border-bright/50 text-bright hover:border-bright hover:bg-bright/10",
+  dark: "bg-ink text-white hover:bg-ink-hover",
+  outlineDark: "border border-ink/55 text-ink hover:border-ink hover:bg-ink/5",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-[13px]",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-[15px]",
+  sm: "min-h-11 px-5 text-[14.5px] whitespace-nowrap",
+  md: "min-h-[50px] px-6.5 text-[15px] whitespace-nowrap",
   icon: "size-11 shrink-0 p-0",
 };
 
@@ -31,17 +31,19 @@ interface Common {
   children: ReactNode;
 }
 
-export function buttonClass({ variant = "primary", size = "md", className }: Omit<Common, "children">) {
-  // Помаранчева тінь — лише для великих primary-кнопок
-  const glow = variant === "primary" && size === "lg" && "shadow-[0_8px_20px_-10px_rgb(245_107_0/0.7)]";
-  return cn(base, variants[variant], sizes[size], glow, className);
+const Arrow = () => (
+  <Icon name="arrowRight" size={20} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+);
+
+export function buttonClass({ variant = "light", size = "md", className }: Omit<Common, "children">) {
+  return cn(base, variants[variant], sizes[size], className);
 }
 
 export function ButtonLink({ href, arrow, children, ...rest }: Common & { href: string }) {
   return (
     <Link href={href} className={cn(buttonClass(rest), "group")}>
       {children}
-      {arrow && <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+      {arrow && <Arrow />}
     </Link>
   );
 }
@@ -66,23 +68,20 @@ export function Button({
     >
       {loading && <Icon name="loader" size={16} className="animate-spin" />}
       {children}
-      {arrow && !loading && <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+      {arrow && !loading && <Arrow />}
     </button>
   );
 }
 
-/** Текстове посилання зі стрілкою — «Всі категорії →» */
+/** Текстове посилання зі стрілкою — «Весь каталог →» */
 export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
     <Link
       href={href}
-      className={cn(
-        "group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-text-primary transition-colors hover:text-accent",
-        className,
-      )}
+      className={cn("group inline-flex min-h-11 items-center gap-2.5 text-[15.5px] font-semibold whitespace-nowrap", className)}
     >
       {children}
-      <Icon name="arrowRight" size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+      <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-1" />
     </Link>
   );
 }

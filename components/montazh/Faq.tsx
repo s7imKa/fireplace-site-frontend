@@ -5,12 +5,10 @@ import { cn } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { faqItems } from "@/lib/data/content";
 
-
-
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ul className="divide-y divide-line border-y border-line">
       {faqItems.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -21,25 +19,18 @@ export function Faq() {
                 aria-expanded={isOpen}
                 aria-controls={`faq-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[16px] font-semibold text-text-primary transition-colors hover:text-accent sm:text-lg"
+                className="flex w-full items-center justify-between gap-5 py-5.5 text-left text-[17px] leading-[1.3] font-medium tracking-normal transition-colors hover:text-accent sm:text-[19px]"
               >
                 {item.q}
-                <span
-                  className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-md border transition-[background-color,border-color] duration-300",
-                    isOpen ? "border-accent bg-accent text-white" : "border-border bg-white",
-                  )}
-                >
-                  <Icon name="plus" size={20} className={cn("transition-transform duration-300", isOpen && "rotate-45")} />
-                </span>
+                <Icon name="plus" size={20} className={cn("shrink-0 transition-transform duration-300", isOpen && "rotate-45")} />
               </button>
             </h3>
             <div
               id={`faq-${i}`}
               className={cn("grid transition-[grid-template-rows] duration-300 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
             >
-              <div className="overflow-hidden">
-                <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-text-secondary">{item.a}</p>
+              <div className={cn("overflow-hidden transition-[visibility] duration-300", !isOpen && "invisible")}>
+                <p className="max-w-[44em] pr-10 pb-6 text-muted">{item.a}</p>
               </div>
             </div>
           </li>

@@ -37,7 +37,7 @@ lib/
 public/images/  фото
 ```
 
-Дизайн-правила — `docs/UI-UX.md`. Токени — `@theme` у `app/globals.css`.
+Дизайн-токени — `@theme` у `app/globals.css`.
 
 ## Тимчасовий контент (замінити перед релізом)
 

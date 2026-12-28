@@ -1,19 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
 import { site } from "@/lib/site";
 import { works } from "@/lib/data/content";
-import { cn } from "@/lib/format";
-import { Breadcrumbs, CheckItem, SectionHeading } from "@/components/ui/Primitives";
+import { SectionHeading, sectionHead } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { CallbackForm } from "@/components/forms/CallbackForm";
+import { OfferCard } from "@/components/ui/OfferCard";
+import { PageHero, pageHeroTitle } from "@/components/ui/PageHero";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
+import { InViewGroup, RevealCard } from "@/components/ui/ScrollReveal";
+import { RequestPanel } from "@/components/forms/RequestPanel";
 import { Faq } from "@/components/montazh/Faq";
 
 const services: { icon: IconName; title: string; text: string }[] = [
   { icon: "flame", title: "Каміни", text: "Встановлення камінів і облицювання порталів" },
-  { icon: "stove", title: "Камінні топки", text: "Вбудовування топок у новий чи наявний портал" },
-  { icon: "home", title: "Печі", text: "Монтаж окремо стоячих печей та підключення" },
-  { icon: "chimney", title: "Димохідні системи", text: "Підбір і монтаж димоходів під обладнання" },
+  { icon: "firebox", title: "Камінні топки", text: "Вбудовування топок у новий чи наявний портал" },
+  { icon: "wrench", title: "Печі", text: "Монтаж окремо стоячих печей та підключення" },
+  { icon: "pipe", title: "Димохідні системи", text: "Підбір і монтаж димоходів під обладнання" },
 ];
 
 const stages = [
@@ -24,203 +26,150 @@ const stages = [
   { title: "Запуск і інструктаж", text: "Проводимо перший розпал і пояснюємо правила експлуатації." },
 ];
 
-const advantages: { icon: IconName; title: string; text: string }[] = [
-  { icon: "compass", title: "Рішення під ваш простір", text: "Підбираємо обладнання з урахуванням площі, планування та інтер’єру." },
-  { icon: "shield", title: "Безпека на першому місці", text: "Монтаж і димохід — відповідно до вимог пожежної безпеки." },
-  { icon: "box", title: "Обладнання й монтаж разом", text: "Товар і роботи — в одному замовленні, без пошуку підрядників." },
-  { icon: "consult", title: "Супровід після запуску", text: "Консультуємо щодо експлуатації та догляду за каміном." },
+const advantages: { title: string; text: string }[] = [
+  { title: "Рішення під ваш простір", text: "Підбираємо обладнання з урахуванням площі, планування та інтер’єру." },
+  { title: "Безпека на першому місці", text: "Монтаж і димохід — відповідно до вимог пожежної безпеки." },
+  { title: "Обладнання й монтаж разом", text: "Товар і роботи — в одному замовленні, без пошуку підрядників." },
+  { title: "Супровід після запуску", text: "Консультуємо щодо експлуатації та догляду за каміном." },
 ];
+
+const orderIncludes = ["Консультація щодо обладнання та димоходу", "Розрахунок вартості після заміру", "Монтаж і перший розпал"];
 
 export function MontazhPage() {
   return (
-    <div className="bg-graphite text-white">
-      {/* HERO */}
-      <section aria-labelledby="mz-title" className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <Image src="/images/montage-master-stove.jpg" alt="Майстер FireHome монтує димохід" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover object-[25%_35%] -scale-x-100 brightness-110 lg:object-[40%_35%]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-graphite/85 via-graphite/65 to-graphite/35 lg:from-graphite lg:via-graphite/70 lg:to-graphite/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-black/40" />
-        </div>
-        <div className="container-x flex min-h-[620px] flex-col justify-end pt-28 pb-14 lg:min-h-[740px] lg:pb-20">
-          <Breadcrumbs dark items={[{ label: "Головна", href: "/" }, { label: "Монтаж" }]} />
-          <div className="mt-8 max-w-2xl animate-fade-up">
-            <p className="eyebrow mb-5 flex items-center gap-3 text-white/85">
-              <span className="h-px w-8 bg-accent" />
-              Послуги FireHome
-            </p>
-            <h1 id="mz-title" className="text-[34px] leading-[1.08] font-bold sm:text-5xl lg:text-[60px]">
-              Монтаж камінів і&nbsp;димохідних систем <span className="text-accent">під ключ</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
-              Від консультації та заміру до першого розпалу. Встановлюємо каміни, топки, печі та димоходи з дотриманням
-              вимог безпеки.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/montazh#order" size="lg" arrow>
-                Замовити монтаж
-              </ButtonLink>
-              <ButtonLink href="/montazh#order" variant="outlineLight" size="lg">
-                Отримати консультацію
-              </ButtonLink>
-              <a href={site.phoneHref} className="inline-flex h-12 items-center gap-3 px-1 font-display font-semibold whitespace-nowrap text-white transition-colors hover:text-accent sm:ml-2">
-                <span className="grid size-10 place-items-center rounded-full border border-white/20">
-                  <Icon name="phone" size={20} />
-                </span>
-                {site.phone}
-              </a>
-            </div>
+    <>
+      <PageHero
+        image="/images/scenes/installer.jpg"
+        alt="Майстер кріпить димохід до печі"
+        imageClassName="object-[62%_50%] sm:object-center"
+        className="sm:min-h-[min(880px,100svh)]"
+      >
+        <div className="min-w-0 animate-fade-up">
+          <p className="text-[15px]">Послуги FireHome</p>
+          <h1 className={`mt-3.5 max-w-[11em] ${pageHeroTitle}`}>Монтаж камінів і&nbsp;димохідних систем під ключ</h1>
+          <p className="mt-5 max-w-[34em] text-sand">
+            Від консультації та заміру до першого розпалу. Встановлюємо каміни, топки, печі та димоходи з дотриманням вимог безпеки.
+          </p>
+          <div className="mt-7.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <ButtonLink href="/montazh#order" arrow>
+              Замовити монтаж
+            </ButtonLink>
+            <ButtonLink href="/#contacts" variant="outline">
+              Отримати консультацію
+            </ButtonLink>
+            <a href={site.phoneHref} className="inline-flex min-h-[50px] items-center justify-center px-6 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-accent">
+              {site.phone}
+            </a>
           </div>
         </div>
-      </section>
+        <OfferCard href="/montazh#steps" image="/images/scenes/fire-portal.jpg" eyebrow="Останній крок" title="Перший розпал" />
+      </PageHero>
 
-      {/* ЩО МОНТУЄМО */}
-      <section aria-labelledby="mz-services" className="section-y border-t border-white/10">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.5fr] lg:gap-16">
-            <div>
-              <SectionHeading dark size="lg" eyebrow="Що ми робимо" id="mz-services" title="Один підрядник для всього, що пов’язано з вогнем у домі" />
-              <p className="mt-5 text-[15px] leading-relaxed text-text-secondary-dark">
-                Працюємо з обладнанням з нашого каталогу та підбираємо до нього димохідну систему.
-              </p>
-              <ButtonLink href="/catalog" variant="outlineLight" className="mt-8" arrow>
-                Обрати обладнання
-              </ButtonLink>
-            </div>
-            <ul className="grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2">
+      <div className="wrap">
+        {/* ЩО МОНТУЄМО */}
+        <section aria-labelledby="mz-services" className="mt-section grid gap-8 lg:grid-cols-[1fr_1.16fr] lg:gap-grid">
+          <div className="lg:py-2.5">
+            <SectionHeading label="Що ми робимо" id="mz-services" title="Один підрядник для всього, що пов’язано з вогнем у домі" />
+            <p className="mt-4.5 mb-6.5 max-w-[32em] text-muted">
+              Працюємо з обладнанням з нашого каталогу та підбираємо до нього димохідну систему.
+            </p>
+            <ButtonLink href="/catalog" variant="outline" arrow>
+              Обрати обладнання
+            </ButtonLink>
+          </div>
+          <div className="rounded-card bg-cream p-[clamp(24px,3vw,46px)] text-ink">
+            <InViewGroup as="ul" className="grid grid-cols-2 gap-x-4.5 gap-y-6 sm:gap-x-8.5 sm:gap-y-7">
               {services.map((s) => (
-                <li key={s.title} className="bg-graphite">
-                  <Link
-                    href="#order"
-                    className="card-pad-md group relative block h-full transition-colors hover:bg-dark-surface focus-visible:outline-offset-[-2px]"
-                  >
-                    <span className="grid size-11 place-items-center rounded-md bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                      <Icon name={s.icon} size={24} />
-                    </span>
-                    <h3 className="mt-6 font-display text-lg font-semibold">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-secondary-dark">{s.text}</p>
-                    <Icon
-                      name="arrowRight"
-                      size={20}
-                      className="absolute top-6 right-6 text-accent transition-all duration-300 pointer-fine:-translate-x-1 pointer-fine:opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:top-8 sm:right-8"
-                    />
-                  </Link>
-                </li>
+                <RevealCard key={s.title}>
+                  <Icon name={s.icon} size={28} strokeWidth={1.2} />
+                  <h3 className="mt-4 text-lg font-medium tracking-normal">{s.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-normal text-ink-soft">{s.text}</p>
+                </RevealCard>
               ))}
-            </ul>
+            </InViewGroup>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ЕТАПИ */}
-      <section aria-labelledby="mz-stages" className="section-y bg-dark-surface">
-        <div className="container-x">
-          <div className="mb-12 flex flex-col justify-between gap-4 lg:mb-16 lg:flex-row lg:items-end">
-            <div>
-              <SectionHeading dark size="lg" eyebrow="Як ми працюємо" id="mz-stages" title="Етапи монтажу" />
-            </div>
-            <p className="max-w-md text-[15px] text-text-secondary-dark">Прозорий процес: ви знаєте, що відбувається на кожному кроці.</p>
+        {/* ЕТАПИ */}
+        <section id="steps" aria-labelledby="mz-stages" className="mt-section">
+          <div className={sectionHead}>
+            <SectionHeading label="Як ми працюємо" id="mz-stages" title="Етапи монтажу" />
+            <p className="max-w-[26em] text-muted">Прозорий процес: ви знаєте, що відбувається на кожному кроці.</p>
           </div>
-          <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
-            <span aria-hidden="true" className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-white/15 lg:block" />
+          {/* gap-px на фоні лінії малює розділювачі за будь-якої кількості колонок */}
+          <ol className="grid gap-px overflow-hidden rounded-card border border-line bg-line-solid sm:grid-cols-2 lg:grid-cols-5">
             {stages.map((s, i) => (
-              <li key={s.title} className="relative flex gap-5 lg:flex-col lg:gap-0">
-                {i < stages.length - 1 && <span aria-hidden="true" className="absolute top-12 bottom-[-2rem] left-6 w-px bg-white/15 lg:hidden" />}
-                <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-accent/60 bg-dark-surface font-display text-sm font-bold text-accent">
-                  0{i + 1}
+              <li key={s.title} className="bg-panel px-6 pt-6.5 pb-7.5 sm:last:col-span-2 lg:last:col-span-1">
+                <span aria-hidden="true" className="text-[40px] leading-none font-extralight tracking-[-0.03em] text-accent">
+                  {i + 1}
                 </span>
-                <div className="pt-2 lg:pt-6">
-                  <h3 className="font-display text-[17px] font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary-dark">{s.text}</p>
-                </div>
+                <h3 className="mt-5 mb-2 text-[19px] lg:mt-11">{s.title}</h3>
+                <p className="text-[15px] leading-normal text-muted">{s.text}</p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+        </section>
 
-      {/* ПЕРЕВАГИ */}
-      <section aria-labelledby="mz-adv" className="relative overflow-hidden">
-        <div className="lg:grid lg:grid-cols-2">
-          <div className="relative aspect-[16/11] lg:aspect-auto">
-            <Image src="/images/interior-wood.jpg" alt="Камін із дровником у кам’яному облицюванні" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-graphite to-transparent lg:bg-gradient-to-l" />
+        {/* ПЕРЕВАГИ */}
+        <section aria-labelledby="mz-adv" className="mt-section grid overflow-hidden rounded-block border border-line lg:grid-cols-[1.16fr_1fr]">
+          <div className="relative aspect-5/4 lg:aspect-auto lg:min-h-115">
+            <Image src="/images/scenes/stone.jpg" alt="Камін з дровником у вітальні" fill sizes="(min-width:1024px) 54vw, 100vw" className="object-cover" />
           </div>
-          <div className="px-4 py-14 sm:px-6 lg:max-w-[640px] lg:px-14 lg:py-24">
-            <SectionHeading dark size="lg" eyebrow="Чому FireHome" id="mz-adv" title="Монтаж, якому можна довірити свій дім" />
-            <ul className="mt-10 grid gap-8 sm:grid-cols-2">
+          <div className="min-w-0 bg-cream p-[clamp(26px,3.4vw,54px)] text-ink">
+            <SectionHeading label="Чому FireHome" id="mz-adv" title="Монтаж, якому можна довірити свій дім" className="mb-6.5" />
+            <ul>
               {advantages.map((a) => (
-                <li key={a.title}>
-                  <Icon name={a.icon} size={28} className="text-accent" />
-                  <h3 className="mt-4 font-display text-[16px] font-semibold">{a.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-text-secondary-dark">{a.text}</p>
+                <li key={a.title} className="border-t border-cream-line py-4">
+                  <h3 className="text-lg font-semibold tracking-normal">{a.title}</h3>
+                  <p className="mt-1 text-[15.5px] text-ink-soft">{a.text}</p>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ГАЛЕРЕЯ */}
-      <section aria-labelledby="mz-gallery" className="section-y border-t border-white/10">
-        <div className="container-x">
-          <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <SectionHeading dark size="lg" eyebrow="Галерея" id="mz-gallery" title="Каміни в інтер’єрі" />
-            </div>
-            {works.illustrative && <p className="text-xs text-text-secondary-dark">Фото ілюстративні — тут з’являться реалізовані об’єкти FireHome</p>}
+        {/* ГАЛЕРЕЯ */}
+        <section aria-labelledby="mz-gallery" className="mt-section">
+          <div className={sectionHead}>
+            <SectionHeading label="Галерея" id="mz-gallery" title="Каміни в інтер’єрі" />
+            {works.illustrative && (
+              <p className="max-w-[26em] text-muted">Фото ілюстративні — тут з’являться реалізовані об’єкти FireHome</p>
+            )}
           </div>
-          <ul className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] lg:auto-rows-[250px] lg:grid-cols-4 lg:gap-4">
-            {works.items.map((w, i) => (
-              <li
-                key={w.image}
-                className={cn(
-                  "group relative overflow-hidden rounded-lg",
-                  i === 0 && "col-span-2 row-span-2",
-                )}
-              >
-                <Image src={w.image} alt={w.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent" />
-                <p className="absolute right-4 bottom-4 left-4 font-display text-[13px] font-semibold sm:text-[15px]">{w.title}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          <PhotoGallery photos={works.items} layout="mosaic" />
+        </section>
 
-      {/* FAQ */}
-      <section aria-labelledby="mz-faq" className="section-y bg-warm-bg text-text-primary">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16">
+        {/* FAQ */}
+        <section aria-labelledby="mz-faq" className="mt-section grid gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-10">
           <div>
-            <SectionHeading size="lg" eyebrow="FAQ" id="mz-faq" title="Часті питання" />
-            <p className="mt-4 text-[15px] text-text-secondary">Не знайшли відповідь? Зателефонуйте — розповімо детально.</p>
-            <a href={site.phoneHref} className="mt-6 inline-block font-display text-xl font-semibold text-text-primary hover:text-accent">
+            <SectionHeading label="FAQ" id="mz-faq" title="Часті питання" />
+            <p className="mt-3.5 text-muted">Не знайшли відповідь? Зателефонуйте — розповімо детально.</p>
+            <a href={site.phoneHref} className="inline-flex min-h-11 items-center text-[15.5px] font-semibold transition-colors hover:text-accent">
               {site.phone}
             </a>
           </div>
           <Faq />
-        </div>
-      </section>
+        </section>
 
-      {/* ФОРМА */}
-      <section id="order" aria-labelledby="mz-order" className="section-y relative scroll-mt-16 overflow-hidden bg-graphite">
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-40 size-[520px] rounded-full bg-accent/15 blur-[140px]" />
-        <div className="container-x relative grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading dark size="lg" eyebrow="Заявка на монтаж" id="mz-order" title="Розкажіть про ваш проєкт" />
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-text-secondary-dark">
-              Залиште ім’я та телефон — передзвонимо, уточнимо деталі та домовимося про виїзд на замір.
-            </p>
-            <ul className="mt-9 space-y-4">
-              <CheckItem dark>Консультація щодо обладнання та димоходу</CheckItem>
-              <CheckItem dark>Розрахунок вартості після заміру</CheckItem>
-              <CheckItem dark>Монтаж і перший розпал</CheckItem>
-            </ul>
-          </div>
-          <div className="card-pad-md rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur">
-            <CallbackForm variant="dark" layout="row" submitLabel="Замовити консультацію" />
-          </div>
-        </div>
-      </section>
-    </div>
+        {/* ФОРМА */}
+        <RequestPanel
+          id="order"
+          label="Заявка на монтаж"
+          title="Розкажіть про ваш проєкт"
+          text="Залиште ім’я та телефон — передзвонимо, уточнимо деталі та домовимося про виїзд на замір."
+          formTitle="Замовити консультацію"
+          submitLabel="Замовити консультацію"
+        >
+          <ul className="mt-7.5">
+            {orderIncludes.map((text) => (
+              <li key={text} className="flex gap-3 border-t border-cream-line py-3 font-medium">
+                <Icon name="check" size={20} className="mt-0.5 shrink-0" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </RequestPanel>
+      </div>
+    </>
   );
 }

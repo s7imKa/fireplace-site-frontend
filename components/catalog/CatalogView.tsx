@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { CategorySlug } from "@/lib/data/categories";
 import { getProductsByCategory, type Product } from "@/lib/data/products";
-import { cn } from "@/lib/format";
+import { cn, plural } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -82,35 +82,34 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
     <FilterPanel
       filters={filters}
       setFilters={setFilters}
-      counts={{ total: base.length }}
       onReset={() => setFilters(EMPTY)}
       activeCount={activeCount}
     />
   );
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-10 xl:grid-cols-[280px_1fr]">
+    <div className="grid gap-grid lg:grid-cols-[276px_minmax(0,1fr)]">
       {/* Desktop фільтри */}
       <aside aria-label="Фільтри" className="hidden lg:block">
-        <div className="sticky top-[100px]">{panel}</div>
+        <div className="sticky top-22 rounded-card border border-line bg-panel p-6">{panel}</div>
       </aside>
 
       <div className="min-w-0">
         {/* Панель керування */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <p className="text-sm text-text-secondary">
-            <span className="font-semibold text-text-primary">{list.length}</span> {plural(list.length, ["товар", "товари", "товарів"])}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3.5 lg:pl-3">
+          <p aria-live="polite">
+            {list.length} {plural(list.length, ["товар", "товари", "товарів"])}
           </p>
           <div className="flex max-w-full items-center gap-2">
             <button
               type="button"
               onClick={() => setDrawer(true)}
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-md border border-border bg-white px-3.5 text-sm font-medium lg:hidden"
+              className="inline-flex h-13 shrink-0 items-center gap-2 rounded-control border border-line-strong px-4 text-[15px] font-medium transition-colors hover:bg-bright/10 lg:hidden"
             >
               <Icon name="filter" size={20} />
               Фільтри
               {activeCount > 0 && (
-                <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-white">{activeCount}</span>
+                <span className="grid size-5 place-items-center rounded-full bg-cream text-xs font-semibold text-ink">{activeCount}</span>
               )}
             </button>
             <label className="relative min-w-0 flex-1 sm:flex-none">
@@ -118,7 +117,7 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as Sort)}
-                className="h-12 w-full appearance-none rounded-md border border-input-border bg-white pr-9 pl-3.5 text-sm font-medium outline-none focus:border-accent"
+                className="field appearance-none bg-panel pr-10 sm:w-55"
               >
                 {SORTS.map((s) => (
                   <option key={s.value} value={s.value}>
@@ -126,22 +125,22 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
                   </option>
                 ))}
               </select>
-              <Icon name="chevronDown" size={16} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-text-secondary" />
+              <Icon name="chevronDown" size={16} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" />
             </label>
           </div>
         </div>
 
         {list.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border bg-white px-6 py-16 text-center">
-            <p className="font-display text-lg font-semibold">За цими фільтрами нічого не знайдено</p>
-            <p className="mt-2 text-sm text-text-secondary">Спробуйте змінити умови або скиньте фільтри.</p>
-            <Button variant="outline" className="mt-6" onClick={() => setFilters(EMPTY)}>
+          <div className="rounded-card border border-line bg-panel px-6 py-[clamp(40px,7vw,90px)] text-center">
+            <h2 className="text-[26px]">За цими фільтрами нічого не знайдено</h2>
+            <p className="mt-2.5 text-muted">Спробуйте змінити умови або скиньте фільтри.</p>
+            <Button className="mt-6" onClick={() => setFilters(EMPTY)}>
               Скинути фільтри
             </Button>
           </div>
         ) : (
           <>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-grid xl:grid-cols-3">
               {list.slice(0, visible).map((p, i) => (
                 <li key={p.slug} className="animate-fade-up" style={{ animationDelay: `${(i % PAGE) * 40}ms` }}>
                   <ProductCard product={p} priority={i < 3} className="h-full" />
@@ -149,8 +148,8 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
               ))}
             </ul>
             {visible < list.length && (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <p className="text-sm text-text-secondary">
+              <div className="mt-7 flex flex-col items-center gap-3">
+                <p className="text-muted">
                   Показано {Math.min(visible, list.length)} з {list.length}
                 </p>
                 <Button variant="outline" onClick={() => setVisible((v) => v + PAGE)}>
@@ -169,22 +168,22 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
         aria-modal="true"
         aria-label="Фільтри товарів"
       >
-        <button aria-label="Закрити фільтри" className="absolute inset-0 bg-graphite/55" onClick={() => setDrawer(false)} />
+        <button aria-label="Закрити фільтри" className="absolute inset-0 bg-scrim" onClick={() => setDrawer(false)} />
         <div
           className={cn(
-            "absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-xl bg-white transition-transform duration-300 ease-out",
+            "absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-block border-t border-line bg-panel transition-transform duration-300 ease-out",
             drawer ? "translate-y-0" : "translate-y-full",
           )}
         >
-          <div className="flex items-center justify-between border-b border-border px-5 py-4">
-            <span className="font-display text-lg font-bold">Фільтри</span>
-            <button onClick={() => setDrawer(false)} aria-label="Закрити" className="grid size-10 place-items-center rounded-md hover:bg-warm-bg">
+          <div className="flex items-center justify-between px-5 pt-5 pb-2">
+            <h2 className="text-[26px]">Фільтри</h2>
+            <button onClick={() => setDrawer(false)} aria-label="Закрити" className="grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
               <Icon name="close" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-5">{panel}</div>
-          <div className="border-t border-border p-4">
-            <Button size="lg" className="w-full" onClick={() => setDrawer(false)}>
+          <div className="border-t border-line p-4">
+            <Button className="w-full" onClick={() => setDrawer(false)}>
               Показати {list.length} {plural(list.length, ["товар", "товари", "товарів"])}
             </Button>
           </div>
@@ -202,7 +201,6 @@ function FilterPanel({
 }: {
   filters: Filters;
   setFilters: (f: Filters | ((f: Filters) => Filters)) => void;
-  counts: { total: number };
   onReset: () => void;
   activeCount: number;
 }) {
@@ -219,16 +217,15 @@ function FilterPanel({
             aria-label="Ціна від"
             value={filters.priceFrom}
             onChange={(e) => setFilters((f) => ({ ...f, priceFrom: e.target.value.replace(/\D/g, "") }))}
-            className="h-12 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
+            className="field"
           />
-          <span className="text-text-secondary">—</span>
           <input
             inputMode="numeric"
             placeholder="до"
             aria-label="Ціна до"
             value={filters.priceTo}
             onChange={(e) => setFilters((f) => ({ ...f, priceTo: e.target.value.replace(/\D/g, "") }))}
-            className="h-12 w-full min-w-0 rounded-md border border-input-border bg-white px-3 text-sm outline-none focus:border-accent"
+            className="field"
           />
         </div>
       </FilterGroup>
@@ -240,7 +237,7 @@ function FilterPanel({
       </FilterGroup>
 
       <FilterGroup title="Потужність">
-        <div className="space-y-2.5">
+        <div className="space-y-1">
           {POWER.map((g) => (
             <Check key={g.id} checked={filters.power.includes(g.id)} onChange={() => togglePower(g.id)}>
               {g.label}
@@ -250,17 +247,20 @@ function FilterPanel({
       </FilterGroup>
 
       {activeCount > 0 && (
-        <button type="button" onClick={onReset} className="text-sm font-semibold text-accent hover:underline">
+        <button type="button" onClick={onReset} className="min-h-11 text-[15px] font-semibold text-accent underline-offset-4 hover:underline">
           Скинути фільтри ({activeCount})
         </button>
       )}
 
-      <div className="rounded-lg bg-graphite p-5 text-white">
-        <Icon name="consult" size={24} className="text-accent" />
-        <p className="mt-3 font-display text-[15px] font-semibold">Не знаєте, що обрати?</p>
-        <p className="mt-1 text-[13px] leading-relaxed text-text-secondary-dark">Підкажемо модель під площу та інтер’єр.</p>
-        <Link href="/#contacts" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white">
-          Отримати консультацію <Icon name="arrowRight" size={16} />
+      <div className="rounded-control bg-cream p-5 text-ink">
+        <p className="font-semibold">Не знаєте, що обрати?</p>
+        <p className="mt-1.5 mb-3.5 text-[14.5px] leading-normal text-ink-soft">Підкажемо модель під площу та інтер’єр.</p>
+        {/* Не ButtonLink: довгий напис має переноситися у вузькій колонці */}
+        <Link
+          href="/#contacts"
+          className="grid min-h-11 place-items-center rounded-control bg-ink px-3.5 py-2 text-center text-[14.5px] leading-[1.45] font-medium text-white transition-colors hover:bg-ink-hover"
+        >
+          Отримати консультацію
         </Link>
       </div>
     </div>
@@ -270,7 +270,7 @@ function FilterPanel({
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="mb-3 font-display text-[13px] font-semibold tracking-wide text-text-primary uppercase">{title}</legend>
+      <legend className="mb-2.5 font-semibold">{title}</legend>
       {children}
     </fieldset>
   );
@@ -278,12 +278,12 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 
 function Check({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: React.ReactNode }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 text-[14.5px] text-text-primary/85 select-none">
+    <label className="flex cursor-pointer items-center min-h-10 gap-3 text-[15.5px] select-none">
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cn(
-          "grid size-5 place-items-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40",
-          checked ? "border-accent bg-accent text-white" : "border-input-border bg-white",
+          "grid size-5.5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent",
+          checked ? "border-selected bg-selected text-on-selected" : "border-line-strong",
         )}
       >
         {checked && <Icon name="check" size={13} strokeWidth={2.6} />}
@@ -291,12 +291,4 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: ()
       {children}
     </label>
   );
-}
-
-function plural(n: number, [one, few, many]: [string, string, string]) {
-  const m10 = n % 10,
-    m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return one;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-  return many;
 }

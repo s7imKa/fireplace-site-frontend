@@ -12,6 +12,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { CartDrawer } from './CartDrawer'
 import { Logo } from './Logo'
 import { SearchOverlay } from './SearchOverlay'
+import { ThemeToggle } from './ThemeToggle'
 
 const subscribeScroll = (cb: () => void) => {
   window.addEventListener('scroll', cb, { passive: true })
@@ -24,7 +25,7 @@ const subscribeScroll = (cb: () => void) => {
 
 /**
  * Межа, після якої хедер стає суцільним. Якщо на сторінці є блок з data-header-solid-after
- * (Hero головної), хедер лишається прозорим, доки наступна секція не дійде до його нижнього краю.
+ * (Hero), хедер лишається прозорим, доки наступна секція не дійде до його нижнього краю.
  * Інакше — після 24px скролу.
  */
 const solidThreshold = () => {
@@ -46,9 +47,6 @@ const useScrolled = () =>
     () => false,
   )
 
-/** Сторінки з темним Hero під прозорим хедером */
-const OVERLAY_ROUTES = ['/', '/montazh']
-
 const ease = [0.22, 0.61, 0.36, 1] as const
 
 /** Поява при першому завантаженні: вся панель разом виїжджає згори */
@@ -60,7 +58,6 @@ const headerEntrance = {
 
 export function Header() {
   const pathname = usePathname() ?? '/'
-  const overlay = OVERLAY_ROUTES.includes(pathname)
   const scrolled = useScrolled()
   // Меню відкрите лише на маршруті, де його відкрили: перехід на інший маршрут закриває його
   const [menuPath, setMenuPath] = useState<string | null>(null)
@@ -76,11 +73,8 @@ export function Header() {
     }
   }, [menuOpen])
 
-  // Прозорий хедер лише над Hero, доки не прокрутили
-  const transparent = overlay && !scrolled && !menuOpen
-  const light = transparent // світлий текст
-  // Після скролу темний хедер стискається у плаваючу капсулу (крім відкритого мобільного меню)
-  const pill = overlay && scrolled && !menuOpen
+  // Прозорий хедер, доки не прокрутили
+  const solid = scrolled || menuOpen
 
   const isActive = (href: string) =>
     !href.includes('#') && (pathname === href || pathname.startsWith(href + '/'))
@@ -89,73 +83,48 @@ export function Header() {
     <MotionConfig reducedMotion='user'>
       <motion.header
         {...headerEntrance}
-        className={cn(
-          'fixed inset-x-0 top-0 z-40',
-          // Темний хедер (над Hero та після скролу на / і /montazh): focus-контур Accent Orange, а не Graphite
-          overlay && '[--focus-color:var(--color-accent)]',
-          !overlay && 'border-b border-border bg-white/90 backdrop-blur-md',
-        )}>
-        {/*
-          Темний хедер: шари фону лише плавно міняють прозорість і трансформацію.
-          Капсула одразу має кінцеві розміри й не «стискається» з повної ширини: анімація
-          left/right разом із backdrop-blur на широких екранах блимала по боках.
-          Тепер вона м'яко проявляється й опускається на 8px, а під нею потім проступає
-          тонкий помаранчевий відблиск.
-        */}
-        {overlay && (
-          <>
-            <div
-              aria-hidden='true'
-              className={cn(
-                'pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-transparent transition-opacity duration-500 ease-out',
-                transparent ? 'opacity-100' : 'opacity-0',
-              )}
-            />
-            {/* Суцільна смуга лише під відкритим мобільним меню */}
-            <div
-              aria-hidden='true'
-              className={cn(
-                'pointer-events-none absolute inset-0 -z-10 border-b border-white/5 bg-graphite transition-opacity duration-300',
-                menuOpen ? 'opacity-100' : 'opacity-0',
-              )}
-            />
-            <div
-              aria-hidden='true'
-              className={cn(
-                'pointer-events-none absolute -z-10 overflow-hidden rounded-2xl border border-white/10 bg-graphite/90 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.5)] backdrop-blur-md',
-                // Капсула в межах контейнера хедера, контент не зсувається
-                'inset-x-[max(0.5rem,calc((100%_-_1360px)/2_+_1rem))] inset-y-2',
-                'transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-opacity',
-                pill ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
-              )}>
-              <span
-                className={cn(
-                  'absolute inset-x-[15%] bottom-0 h-px bg-linear-to-r from-transparent via-accent/60 to-transparent transition-[scale,opacity] duration-700 ease-out',
-                  pill ? 'scale-x-100 opacity-100 delay-200' : 'scale-x-0 opacity-0',
-                )}
-              />
-            </div>
-          </>
-        )}
-        <div className='container-x flex h-16 items-center gap-6 lg:h-19'>
-          <Logo light={light || overlay} />
+        // Прозорий хедер над фото лишається світлим по темному в обох темах (див. globals.css)
+        data-over-hero={solid ? undefined : ''}
+        className='fixed inset-x-0 top-0 z-40 text-bright'>
+        {/* Шари фону лише плавно міняють прозорість; під суцільним хедером проступає теплий відблиск */}
+        <div
+          aria-hidden='true'
+          className={cn(
+            'pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-night/45 to-transparent transition-opacity duration-500 ease-out',
+            solid ? 'opacity-0' : 'opacity-100',
+          )}
+        />
+        <div
+          aria-hidden='true'
+          className={cn(
+            'pointer-events-none absolute inset-0 -z-10 border-b border-line bg-(--page) transition-opacity duration-300 ease-out',
+            solid ? 'opacity-100' : 'opacity-0',
+          )}>
+          <span
+            className={cn(
+              'absolute inset-x-[15%] -bottom-px h-px bg-linear-to-r from-transparent via-accent/70 to-transparent transition-[scale,opacity] duration-700 ease-out',
+              solid ? 'scale-x-100 opacity-100 delay-200' : 'scale-x-0 opacity-0',
+            )}
+          />
+        </div>
+        <div
+          className={cn(
+            'wrap flex h-16 items-center gap-[clamp(16px,3vw,48px)] transition-[height] duration-300',
+            solid ? 'lg:h-[70px]' : 'lg:h-21',
+          )}>
+          <Logo />
 
-          <nav aria-label='Головна навігація' className='ml-6 hidden lg:block xl:ml-10'>
-            <ul className='flex items-center gap-7 xl:gap-8'>
+          <nav aria-label='Головна навігація' className='mx-auto hidden lg:block'>
+            <ul className='flex gap-[clamp(20px,3.4vw,56px)] text-[15px]'>
               {mainNav.map(item => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                     className={cn(
-                      'relative py-2 font-display text-[13.5px] font-medium transition-colors',
-                      'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100',
-                      overlay
-                        ? 'text-white/85 hover:text-white'
-                        : 'text-text-primary/75 hover:text-text-primary',
-                      isActive(item.href) &&
-                        (overlay
-                          ? 'text-white after:scale-x-100'
-                          : 'text-text-primary after:scale-x-100'),
+                      'relative block py-2.5',
+                      'after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100',
+                      isActive(item.href) ? 'after:scale-x-100' : 'after:scale-x-0',
                     )}>
                     {item.label}
                   </Link>
@@ -164,43 +133,23 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className='ml-auto flex items-center gap-1 sm:gap-2'>
-            <a
-              href={site.phoneHref}
-              className={cn(
-                'mr-3 hidden text-right xl:block',
-                overlay ? 'text-white' : 'text-text-primary',
-              )}>
-              <span className='block font-display text-[15px] leading-tight font-semibold'>
-                {site.phone}
-              </span>
-              <span
-                className={cn(
-                  'block text-xs leading-tight lowercase',
-                  overlay ? 'text-white/65' : 'text-text-secondary',
-                )}>
-                {site.hours}
-              </span>
-            </a>
+          <div className='ml-auto flex items-center gap-0.5 sm:gap-1.5 lg:ml-0'>
             <a
               href={site.phoneHref}
               aria-label={`Зателефонувати: ${site.phone}`}
-              className={cn(
-                'hidden size-10 place-items-center rounded-md transition-colors lg:grid xl:hidden',
-                overlay ? 'text-white hover:bg-white/10' : 'text-text-primary hover:bg-warm-bg',
-              )}>
-              <Icon name='phone' size={22} />
+              title={`${site.phone} · ${site.hours}`}
+              className={cn(toolClass, 'max-[374px]:hidden')}>
+              <Icon name='phone' size={20} />
             </a>
-            <IconBtn label='Пошук' dark={!overlay} onClick={() => setSearchOpen(true)}>
-              <Icon name='search' size={22} />
+            <IconBtn label='Пошук' onClick={() => setSearchOpen(true)}>
+              <Icon name='search' size={20} />
             </IconBtn>
-            <IconBtn label={`Кошик, товарів: ${cart.count}`} dark={!overlay} onClick={cart.open}>
-              <Icon name='cart' size={22} />
-              {cart.count > 0 && (
-                <span className='absolute top-1 right-0.5 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10.5px] leading-[18px] font-bold text-white'>
-                  {cart.count}
-                </span>
-              )}
+            <ThemeToggle className={cn(toolClass, 'max-sm:hidden')} />
+            <IconBtn label={`Кошик, товарів: ${cart.count}`} onClick={cart.open}>
+              <Icon name='cart' size={20} />
+              <span className='absolute top-px right-0 min-w-[19px] rounded-full bg-bright px-[5px] text-center text-xs leading-[19px] font-semibold text-on-bright'>
+                {cart.count}
+              </span>
             </IconBtn>
             <div className='ml-2 hidden md:block'>
               <ButtonLink href='/montazh#order' size='sm'>
@@ -209,7 +158,6 @@ export function Header() {
             </div>
             <IconBtn
               label={menuOpen ? 'Закрити меню' : 'Відкрити меню'}
-              dark={!overlay}
               className='lg:hidden'
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
@@ -224,20 +172,20 @@ export function Header() {
       <div
         id='mobile-menu'
         className={cn(
-          'fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-graphite transition-[opacity,visibility] duration-300 lg:hidden',
+          'fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-night transition-[opacity,visibility] duration-300 lg:hidden',
           menuOpen ? 'visible opacity-100' : 'invisible opacity-0',
         )}>
-        <div className='container-x flex min-h-full flex-col py-8'>
-          <ul className='divide-y divide-white/10 border-y border-white/10'>
+        <div className='wrap flex min-h-full flex-col py-8'>
+          <ul className='divide-y divide-line border-b border-line'>
             {mainNav.map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className='flex items-center justify-between py-4 font-display text-xl font-semibold text-white'
+                  className='flex items-center justify-between py-3.5 text-[26px] font-light text-bright'
                   style={{ transitionDelay: `${i * 30}ms` }}>
                   {item.label}
-                  <Icon name='chevronRight' size={20} className='text-text-secondary-dark' />
+                  <Icon name='chevronRight' size={20} className='text-muted' />
                 </Link>
               </li>
             ))}
@@ -246,17 +194,21 @@ export function Header() {
           <div
             className='mt-8 space-y-3'
             onClick={e => (e.target as HTMLElement).closest('a') && setMenuOpen(false)}>
-            <ButtonLink href='/catalog' size='lg' className='w-full' arrow>
+            <ButtonLink href='/catalog' className='w-full' arrow>
               Перейти до каталогу
             </ButtonLink>
-            <ButtonLink href='/montazh#order' variant='outlineLight' size='lg' className='w-full'>
+            <ButtonLink href='/montazh#order' variant='outline' className='w-full'>
               Замовити монтаж
             </ButtonLink>
           </div>
-          <div className='mt-auto space-y-2 pt-10 text-sm text-text-secondary-dark'>
+          <ThemeToggle
+            withLabel
+            className='mt-6 inline-flex min-h-11 items-center gap-3 self-start text-[15.5px] sm:hidden'
+          />
+          <div className='mt-auto space-y-2 pt-10 text-sm text-muted'>
             <a
               href={site.phoneHref}
-              className='block font-display text-lg font-semibold text-white'>
+              className='block text-[19px] font-semibold text-bright'>
               {site.phone}
             </a>
             <p>{site.hours}</p>
@@ -265,32 +217,23 @@ export function Header() {
         </div>
       </div>
 
-      {/* Відступ під фіксований хедер для сторінок без Hero */}
-      {!overlay && <div aria-hidden='true' className='h-16 lg:h-[76px]' />}
-
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer />
     </MotionConfig>
   )
 }
 
+const toolClass =
+  'relative grid size-11 shrink-0 place-items-center rounded-control transition-colors hover:bg-bright/10'
+
 function IconBtn({
   children,
   label,
-  dark,
   className,
   ...rest
-}: { label: string; dark?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+}: { label: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
-      type='button'
-      aria-label={label}
-      className={cn(
-        'relative grid size-11 place-items-center rounded-md transition-colors',
-        dark ? 'text-text-primary hover:bg-warm-bg' : 'text-white hover:bg-white/10',
-        className,
-      )}
-      {...rest}>
+    <button type='button' aria-label={label} className={cn(toolClass, className)} {...rest}>
       {children}
     </button>
   )

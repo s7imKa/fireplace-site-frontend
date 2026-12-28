@@ -1,22 +1,28 @@
 import Link from "next/link";
 import { cn } from "@/lib/format";
 
-export function Logo({ light, className }: { light?: boolean; className?: string }) {
+export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" aria-label="FireHome — на головну" className={cn("group inline-flex items-center gap-2", className)}>
-      <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true" className="shrink-0">
+    <Link
+      href="/"
+      aria-label="FireHome — на головну"
+      className={cn("inline-flex items-center gap-3 text-lg font-light tracking-[0.01em] text-bright sm:text-[22px]", className)}
+    >
+      <svg viewBox="245 178 792 917" aria-hidden="true" className="h-[35px] w-[30px] shrink-0">
         <path
-          d="M11 25.5C5.2 25.5 1.5 21.8 1.5 16.6c0-3.9 2.3-6.6 4.6-9.2.5 2.4 1.7 4.1 3.4 4.9-.4-4.5 1.4-8.8 5.2-11.8-.3 3.7 1.1 6.3 3.3 8.8 1.7 2 2.7 4.3 2.7 7 0 5.5-4 9.2-9.7 9.2Z"
-          fill="#F56B00"
+          d="M810 363 665 218Q640 193 615 218L282 549Q271 560 271 576V955Q271 992 307 992H827M791 259V203H892V539M892 448 1000 556Q1011 567 1011 582V1031Q1011 1070 974 1070H927M407 671C455 585 545 533 639 533 780 533 891 636 891 765V913H428"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
-          d="M11 25.5c-2.5 0-4-1.5-4-3.6 0-2 1.4-3.4 2.9-4.8.4 1.4 1.3 2.3 2.4 2.6 1.3.4 2.6 1.6 2.6 3.1 0 1.6-1.6 2.7-3.9 2.7Z"
-          fill="#FFB067"
+          d="M633 602C672 620 694 664 694 706 694 728 690 745 682 762 700 754 712 735 714 710 736 738 757 775 757 810 757 850 733 885 697 885H690C697 876 701 864 701 850 701 800 655 800 655 737 647 750 644 760 645 771 647 795 660 808 660 834 660 848 655 861 647 872 644 840 606 838 606 786 606 782 607 778 608 773 592 790 579 812 579 840 579 858 584 873 593 885H573C538 885 515 855 515 819 515 797 523 777 537 760 537 778 541 791 552 802 545 745 590 718 596 667 607 685 610 705 605 729 628 705 642 672 642 640 642 627 639 614 633 602Z"
+          className="fill-flame"
         />
       </svg>
-      <span className={cn("font-display text-[19px] font-bold tracking-tight", light ? "text-white" : "text-text-primary")}>
-        Fire<span className="text-accent">Home</span>
-      </span>
+      FireHome
     </Link>
   );
 }

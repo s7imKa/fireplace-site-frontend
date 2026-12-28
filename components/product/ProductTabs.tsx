@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/lib/data/products";
-import { cn } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
+import { chipClass } from "@/components/ui/Primitives";
 
 export function ProductTabs({ product }: { product: Product }) {
   const tabs = [
@@ -17,8 +17,8 @@ export function ProductTabs({ product }: { product: Product }) {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("desc");
 
   return (
-    <div>
-      <div role="tablist" aria-label="Інформація про товар" className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:gap-9 sm:px-0">
+    <div className="rounded-card border border-line bg-panel p-panel">
+      <div role="tablist" aria-label="Інформація про товар" className="no-scrollbar -mx-panel flex gap-2 overflow-x-auto px-panel py-1 sm:flex-wrap">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -27,31 +27,28 @@ export function ProductTabs({ product }: { product: Product }) {
             aria-selected={tab === t.id}
             aria-controls={`panel-${t.id}`}
             onClick={() => setTab(t.id)}
-            className={cn(
-              "relative shrink-0 py-4 font-display text-[14.5px] font-semibold transition-colors",
-              tab === t.id ? "text-text-primary after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent" : "text-text-secondary hover:text-text-primary",
-            )}
+            className={chipClass(tab === t.id)}
           >
             {t.label}
           </button>
         ))}
       </div>
 
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="max-w-3xl py-8 text-[15px] leading-relaxed text-text-primary/85">
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="mt-6 max-w-[44em] text-[17px]">
         {tab === "desc" && <p>{product.description}</p>}
 
         {tab === "specs" && (
-          <dl className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
+          <dl className="divide-y divide-line border-b border-line text-[15px]">
             {product.specs.map((s) => (
-              <div key={s.label} className="grid grid-cols-2 gap-4 px-5 py-3.5 text-sm">
-                <dt className="text-text-secondary">{s.label}</dt>
-                <dd className="font-medium">{s.value}</dd>
+              <div key={s.label} className="flex justify-between gap-4 py-2.5">
+                <dt className="text-muted">{s.label}</dt>
+                <dd className="text-right">{s.value}</dd>
               </div>
             ))}
             {product.manufacturer && (
-              <div className="grid grid-cols-2 gap-4 px-5 py-3.5 text-sm">
-                <dt className="text-text-secondary">Виробник</dt>
-                <dd className="font-medium">{product.manufacturer}</dd>
+              <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-muted">Виробник</dt>
+                <dd className="text-right">{product.manufacturer}</dd>
               </div>
             )}
           </dl>
@@ -68,11 +65,11 @@ export function ProductTabs({ product }: { product: Product }) {
               ))}
             </ul>
           ) : (
-            <p className="text-text-secondary">Комплектацію цієї моделі уточнюйте у менеджера — вона може залежати від постачання.</p>
+            <p className="text-muted">Комплектацію цієї моделі уточнюйте у менеджера — вона може залежати від постачання.</p>
           ))}
 
         {tab === "delivery" && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             <InfoCard icon="truck" title="Доставка">
               Доставляємо по Україні службами доставки. Вартість і терміни розраховує менеджер під час підтвердження замовлення.
             </InfoCard>
@@ -88,9 +85,9 @@ export function ProductTabs({ product }: { product: Product }) {
               {/* Строки гарантії в демо-даних не підтверджені — повертайте warrantyMonths, коли з'являться реальні умови */}
               Умови гарантії на цю модель уточнюйте у менеджера.
             </p>
-            <p className="text-text-secondary">
+            <p className="text-muted">
               Правильний монтаж — важлива умова довговічної роботи каміна.{" "}
-              <Link href="/montazh" className="font-semibold text-accent hover:underline">
+              <Link href="/montazh" className="text-snow underline underline-offset-4 hover:text-accent">
                 Дізнайтеся про наш монтаж
               </Link>
               .
@@ -104,10 +101,10 @@ export function ProductTabs({ product }: { product: Product }) {
 
 function InfoCard({ icon, title, children }: { icon: "truck" | "card"; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-border bg-white p-5">
-      <Icon name={icon} size={24} className="text-accent" />
-      <p className="mt-3 font-display font-semibold text-text-primary">{title}</p>
-      <p className="mt-1 text-sm text-text-secondary">{children}</p>
+    <div>
+      <Icon name={icon} size={28} strokeWidth={1.2} className="text-accent" />
+      <p className="mt-3 text-[19px]">{title}</p>
+      <p className="mt-1.5 text-base text-muted">{children}</p>
     </div>
   );
 }

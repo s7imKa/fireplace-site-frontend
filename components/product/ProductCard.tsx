@@ -2,73 +2,58 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/lib/data/products";
+import { getBrief, type Product } from "@/lib/data/products";
 import { useCart } from "@/lib/cart";
 import { formatPrice, cn } from "@/lib/format";
-import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { StockStatus } from "@/components/ui/Primitives";
 
 export function ProductCard({ product, priority, className }: { product: Product; priority?: boolean; className?: string }) {
   const { add } = useCart();
-  const href = `/product/${product.slug}`;
+  const badge = product.oldPrice ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%` : product.badge;
 
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-[translate,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:border-transparent hover:shadow-lift motion-reduce:hover:translate-y-0",
+        "group relative flex flex-col overflow-hidden rounded-card border border-line bg-panel transition-[translate,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:border-line-strong motion-reduce:hover:translate-y-0",
         className,
       )}
     >
-      <Link href={href} className="relative block aspect-[4/3.4] overflow-hidden bg-warm-bg" aria-label={product.name} tabIndex={-1}>
+      <div className="relative aspect-[1.16] overflow-hidden">
         <Image
           src={product.images[0]}
-          alt={product.name}
+          alt=""
           fill
           loading={priority ? "eager" : "lazy"}
-          sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw"
-          className="object-cover transition-[scale,filter] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100 group-hover:brightness-105 group-hover:saturate-125 group-focus-within:brightness-105 group-focus-within:saturate-125"
+          sizes="(min-width:1024px) 25vw, 50vw"
+          className="object-cover transition-[scale,filter] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-focus-within:brightness-110 group-hover:scale-[1.04] group-hover:brightness-110 motion-reduce:group-hover:scale-100"
         />
-        {(product.badge || product.oldPrice) && (
-          <span className="absolute top-3 left-3 rounded-md bg-white/95 px-2.5 py-1 font-display text-[11px] font-semibold text-text-primary shadow-sm">
-            {product.oldPrice ? `−${Math.round((1 - product.price / product.oldPrice) * 100)}%` : product.badge}
-          </span>
-        )}
-      </Link>
+        {badge && <span className="absolute top-3 left-3 rounded-full bg-cream px-3 py-1 text-xs font-medium text-ink">{badge}</span>}
+      </div>
 
-      <div className="card-pad-sm flex flex-1 flex-col">
-        <StockStatus inStock={product.inStock} className="mb-2 text-[12px]" />
-        <h3 className="font-display text-[15px] leading-snug font-semibold sm:text-base">
-          <Link href={href} className="transition-colors duration-300 after:absolute after:inset-0 after:content-[''] hover:text-accent">
+      <div className="flex flex-1 flex-col p-3 pt-4 sm:px-4.5 sm:pb-4.5">
+        <StockStatus inStock={product.inStock} />
+        <h3 className="mt-1.5 text-[17px] font-normal tracking-normal">
+          <Link href={`/product/${product.slug}`} className="transition-colors duration-300 after:absolute after:inset-0 hover:text-accent">
             {product.name}
           </Link>
         </h3>
+        <p className="mt-1 mb-3.5 text-sm leading-[1.45] text-muted">{getBrief(product)}</p>
 
-        <dl className="mt-3 hidden space-y-1 text-[13px] sm:block">
-          {product.specs.slice(0, 3).map((s) => (
-            <div key={s.label} className="flex justify-between gap-3">
-              <dt className="text-text-secondary">{s.label}</dt>
-              <dd className="text-right text-text-primary/85">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="mt-auto flex items-center justify-between gap-1.5 sm:items-end sm:gap-2.5">
           <div>
-            {product.oldPrice && <p className="text-xs text-text-secondary line-through">{formatPrice(product.oldPrice)}</p>}
-            <p className="font-display text-[17px] font-bold sm:text-lg">{formatPrice(product.price)}</p>
+            {product.oldPrice && <p className="text-sm text-muted line-through">{formatPrice(product.oldPrice)}</p>}
+            <p className="text-base tracking-[-0.02em] whitespace-nowrap tabular-nums sm:text-[22px]">{formatPrice(product.price)}</p>
           </div>
-          {/* Mobile: 2 колонки — лише іконка; від sm — іконка + «Купити». Назва для зчитувачів містить видимий текст */}
-          <Button
+          <button
             type="button"
             onClick={() => add(product.slug)}
             aria-label={`Купити ${product.name}`}
-            title="Додати до кошика"
-            className="relative z-10 w-11 shrink-0 px-0 sm:w-auto sm:px-4"
+            title="Купити"
+            className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-bright text-on-bright transition-[background-color,translate] duration-200 hover:bg-accent active:translate-y-px sm:size-11.5"
           >
             <Icon name="cart" size={20} />
-            <span className="hidden sm:inline">Купити</span>
-          </Button>
+          </button>
         </div>
       </div>
     </article>

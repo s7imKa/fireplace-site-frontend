@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/Hero";
+import { Intro } from "@/components/home/Intro";
 import { Categories } from "@/components/home/Categories";
 import { PopularProducts } from "@/components/home/PopularProducts";
 import { InstallationPromo } from "@/components/home/InstallationPromo";
@@ -10,17 +11,20 @@ import type { Review } from "@/lib/data/content";
 export function HomePage({ reviews }: { reviews: Review[] }) {
   return (
     <>
-      {/* Hero прокручується повільніше (паралакс), Categories наїжджає на нього «шторкою».
+      {/* Hero прокручується повільніше (паралакс), Intro наїжджає на нього «шторкою».
           overflow-clip не дає зсунутому Hero вийти за межі обгортки */}
       <div className="relative overflow-clip">
         <Hero />
-        <Categories />
+        <Intro />
       </div>
-      <PopularProducts />
-      <InstallationPromo />
-      <InteriorSolutions />
-      <Reviews reviews={reviews} />
-      <Contacts />
+      <div className="wrap">
+        <Categories />
+        <PopularProducts />
+        <InstallationPromo />
+        <InteriorSolutions />
+        <Reviews reviews={reviews} />
+        <Contacts />
+      </div>
     </>
   );
 }

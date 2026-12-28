@@ -60,11 +60,11 @@ export interface Work {
 export const works: { illustrative: boolean; items: Work[] } = {
   illustrative: true,
   items: [
-    { title: "Камінна топка у кам’яному порталі", image: "/images/about-interior.jpg" },
-    { title: "Камін у вітальні з панорамними вікнами", image: "/images/interior-living.jpg" },
-    { title: "Монтаж димохідної системи", image: "/images/montage-master-stove.jpg" },
-    { title: "Кутовий камін з дровником", image: "/images/interior-wood.jpg" },
-    { title: "Пристінна топка в мінімалістичному інтер’єрі", image: "/images/interior-corner.jpg" },
+    { title: "Камінна топка у кам’яному порталі", image: "/images/scenes/fire-portal.jpg" },
+    { title: "Камін у вітальні з панорамними вікнами", image: "/images/scenes/lake-house.jpg" },
+    { title: "Монтаж димохідної системи", image: "/images/scenes/installer.jpg" },
+    { title: "Кутовий камін з дровником", image: "/images/scenes/corner.jpg" },
+    { title: "Пристінна топка в мінімалістичному інтер’єрі", image: "/images/scenes/modern.jpg" },
   ],
 };
 

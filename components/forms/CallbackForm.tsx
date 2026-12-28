@@ -2,9 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
-import { cn } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 
 type CallbackRequest = { id: string; name: string; phone: string; createdAt: string };
 
@@ -13,19 +11,13 @@ type CallbackRequest = { id: string; name: string; phone: string; createdAt: str
  * Надсилає лише ті поля, які підтримує API: POST /callback-requests { name, phone }.
  */
 export function CallbackForm({
-  variant = "light",
   submitLabel = "Передзвоніть мені",
   successText = "Дякуємо! Ми вам передзвонимо.",
-  layout = "stack",
 }: {
-  variant?: "light" | "dark";
   submitLabel?: string;
   successText?: string;
-  /** row — поля в один ряд на sm+ */
-  layout?: "stack" | "row";
 }) {
   const id = useId();
-  const dark = variant === "dark";
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("+380");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -55,36 +47,22 @@ export function CallbackForm({
 
   if (status === "done") {
     return (
-      <div role="status" className={cn("flex items-start gap-4 rounded-lg p-5", dark ? "bg-white/5" : "bg-warm-bg")}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-md bg-accent text-white">
-          <Icon name="check" size={20} strokeWidth={2.2} />
-        </span>
-        <div>
-          <p className={cn("font-display text-lg font-semibold", dark ? "text-success-dark" : "text-success")}>{successText}</p>
-          <p className={cn("mt-1 text-sm", dark ? "text-text-secondary-dark" : "text-text-secondary")}>
-            Менеджер зв’яжеться з вами найближчим часом.
-          </p>
-        </div>
+      <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
+        <p className="text-[19px] font-semibold">{successText}</p>
+        <p>Менеджер зв’яжеться з вами найближчим часом.</p>
       </div>
     );
   }
 
-  const label = cn("flex flex-col gap-1.5 text-sm font-medium", dark ? "text-white/85" : "text-text-primary");
-  const input = cn(
-    "h-12 w-full rounded-md border px-4 text-base font-normal transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2",
-    dark
-      ? "border-border-dark bg-white/[0.04] text-white placeholder:text-text-secondary-dark focus-visible:outline-accent"
-      : "border-input-border bg-white text-text-primary placeholder:text-text-secondary focus-visible:outline-graphite",
-  );
+  const label = "grid gap-[7px] text-[15px] font-medium";
 
   return (
     <form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
-      <div className={cn("grid gap-4", layout === "row" && "sm:grid-cols-2")}>
         <label className={label} htmlFor={`${id}-name`}>
           Ім’я
           <input
             id={`${id}-name`}
-            className={input}
+            className="field"
             placeholder="Іван"
             autoComplete="name"
             value={name}
@@ -97,7 +75,7 @@ export function CallbackForm({
           Телефон
           <input
             id={`${id}-phone`}
-            className={input}
+            className="field"
             type="tel"
             inputMode="tel"
             autoComplete="tel"
@@ -109,18 +87,17 @@ export function CallbackForm({
             title="Формат: +380XXXXXXXXX"
           />
         </label>
-      </div>
       {errors.length > 0 && (
-        <ul role="alert" className={cn("text-sm", dark ? "text-error-dark" : "text-error")}>
+        <ul role="alert" className="text-[15px] text-error">
           {errors.map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ul>
       )}
-      <Button type="submit" size="lg" loading={status === "sending"}>
+      <Button type="submit" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : submitLabel}
       </Button>
-      <p className={cn("text-xs leading-relaxed", dark ? "text-text-secondary-dark" : "text-text-secondary")}>
+      <p className="text-[13.5px] leading-[1.45] text-muted">
         Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.
       </p>
     </form>

@@ -13,75 +13,56 @@ import {
   type Variants,
 } from "motion/react";
 import Link from "next/link";
-import { RevealCard } from "@/components/ui/ScrollReveal";
+import { InViewGroup, RevealCard } from "@/components/ui/ScrollReveal";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
 
-/** Умови ефекту «шторки» (паралакс Hero, дуга й підйом карток): lg і висота від 44rem. */
+/** Умови ефекту «шторки» (паралакс Hero, підйом карток): lg і висота від 44rem. */
 const CURTAIN_QUERY = "(min-width: 1024px) and (min-height: 44rem)";
 const subscribeCurtain = (cb: () => void) => {
   const mq = window.matchMedia(CURTAIN_QUERY);
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
 };
-export const useCurtain = () =>
+const useCurtain = () =>
   useSyncExternalStore(subscribeCurtain, () => window.matchMedia(CURTAIN_QUERY).matches, () => false);
 
 
 /** Частка швидкості скролу, з якою Hero «відстає» від сторінки: рухається на 40% швидкості. */
 const HERO_LAG = 0.6;
 
-/** Прогрес шторки (0 → верх секції біля низу екрана, 1 → низ секції біля низу екрана) для карток. */
-const SheetProgress = createContext<MotionValue<number> | null>(null);
+/** Прогрес появи списку карток: 0 → верх біля низу екрана, 1 → низ біля низу екрана. */
+const ListProgress = createContext<MotionValue<number> | null>(null);
 
 /**
- * Секція-«шторка», що наїжджає на Hero. Передає картками (SheetCard) прогрес наїзду:
- * 0 → верх секції біля низу екрана, 1 → низ секції біля низу екрана ("end end").
- * Заокруглення верхніх кутів задає className.
+ * Список карток, що «збирається» під час прокрутки: кожна наступна картка (RiseCard) стартує нижче
+ * й доїжджає трохи пізніше. На мобільних або з reduced motion — звичайна поява при вході в кадр.
  */
-export function CurtainSheet({
-  className,
-  children,
-  "aria-labelledby": labelledBy,
-}: {
-  className?: string;
-  children: ReactNode;
-  "aria-labelledby"?: string;
-}) {
-  const ref = useRef<HTMLElement>(null);
+export function RiseList({ className, children }: { className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
 
   return (
-    <section ref={ref} aria-labelledby={labelledBy} className={className}>
-      <SheetProgress.Provider value={scrollYProgress}>{children}</SheetProgress.Provider>
-    </section>
+    <div ref={ref}>
+      <ListProgress.Provider value={scrollYProgress}>
+        <InViewGroup as="ul" step={0.1} amount={0.2} className={className}>
+          {children}
+        </InViewGroup>
+      </ListProgress.Provider>
+    </div>
   );
 }
 
-/**
- * Картка всередині CurtainSheet, прив'язана до скролу: піднімається слідом за шторкою,
- * кожна наступна стартує нижче й доїжджає трохи пізніше — секція «збирається» на очах.
- * Без шторки або з reduced motion — звичайна поява при вході в кадр (RevealCard).
- */
-export function SheetCard({
-  index,
-  className,
-  children,
-}: {
-  index: number;
-  className?: string;
-  children: ReactNode;
-}) {
-  const progress = useContext(SheetProgress);
+export function RiseCard({ index, className, children }: { index: number; className?: string; children: ReactNode }) {
+  const progress = useContext(ListProgress);
   const curtain = useCurtain();
   const reduce = useReducedMotion();
   const fallbackProgress = useTransform(() => 0);
-  // Картки з'являються на екрані приблизно з середини ходу шторки, тож рух — на другій половині
-  const y = useTransform(progress ?? fallbackProgress, [0.3, 0.65 + index * 0.05], [70 + index * 35, 0]);
+  const y = useTransform(progress ?? fallbackProgress, [0, 0.7 + index * 0.08], [70 + index * 35, 0]);
   const animated = curtain && !reduce && !!progress;
-  // Чи була картка вже в режимі шторки. Після переходу на вужчий екран (поворот планшета, зміна вікна)
+  // Чи була картка вже в режимі прокрутки. Після переходу на вужчий екран (поворот планшета, зміна вікна)
   // RevealCard монтується заново, а батьківська InViewGroup (once) вже відіграла появу —
   // без initial={false} картка лишилася б у стані hidden (opacity 0)
   const [wasAnimated, setWasAnimated] = useState(false);
@@ -102,7 +83,7 @@ export function SheetCard({
 /**
  * Сцена «займання»: фон повільно наближається з темряви.
  * При скролі — ефект «шторки»: на desktop Hero прокручується повільніше за сторінку (паралакс),
- * наступна світла секція наїжджає на нього, а сам Hero на всю ширину темнішає.
+ * наступна секція наїжджає на нього, а сам Hero на всю ширину темнішає.
  * Обгортка Hero + шторки має обрізати вміст (overflow-clip), щоб зсунутий Hero не виходив за її межі.
  * Reduced motion: паралакс вимкнений, лишається лише затемнення.
  */
@@ -136,9 +117,9 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
         ref={ref}
         aria-labelledby="hero-title"
         data-header-solid-after
-        className="relative isolate min-h-svh bg-graphite text-white"
+        className="relative isolate bg-night text-white"
       >
-        <motion.div style={{ y: parallaxY }} className="relative isolate overflow-hidden bg-graphite">
+        <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden rounded-b-block bg-coal">
           <div className="absolute inset-0 -z-10">
             <motion.div
               initial={{ scale: 1.14, filter: "brightness(0.35)" }}
@@ -160,11 +141,6 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
           {/* Затемнення, поки наступна секція наїжджає */}
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
         </motion.div>
-        {/*
-          Чорна смуга під Hero, позаду сцени (-z-10): на старті скролу, поки паралакс ще не опустив фото,
-          у заокруглених кутах шторки видно її, а не фон сторінки.
-        */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full -z-10 h-8 bg-black" />
       </section>
     </MotionConfig>
   );
@@ -254,7 +230,7 @@ export function RevealButton({
   children,
 }: {
   href: string;
-  variant?: "primary" | "outlineLight";
+  variant?: "light" | "outline";
   arrow?: boolean;
   className?: string;
   children: ReactNode;
@@ -263,10 +239,10 @@ export function RevealButton({
     <MotionLink
       href={href}
       variants={items.up}
-      className={`${buttonClass({ variant, size: "lg", className })} group [filter:opacity(var(--hero-fade,1))]`}
+      className={`${buttonClass({ variant, className })} group [filter:opacity(var(--hero-fade,1))]`}
     >
       {children}
-      {arrow && <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+      {arrow && <Icon name="arrowUpRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
     </MotionLink>
   );
 }
@@ -290,30 +266,38 @@ const word: Variants = {
   show: { opacity: 1, y: "0em", transition: { duration: 1, ease } },
 };
 
-/** Заголовок, що проявляється слово за словом. Акцентне слово — помаранчеве. */
+/** Заголовок у два рівні: велике перше слово, під ним рядок, що проявляється слово за словом. */
 export function HeroTitle({
   id,
-  className,
+  lead,
   words,
 }: {
   id: string;
-  className?: string;
-  words: { text: string; accent?: boolean }[];
+  lead: string;
+  words: string[];
 }) {
   return (
     <motion.h1
       id={id}
       variants={{ hidden: {}, show: { transition: { delayChildren: stagger(0.08) } } }}
-      className={className}
+      className="font-extralight tracking-[-0.01em]"
     >
-      {words.map((w, i) => (
-        <span key={i}>
-          <motion.span variants={word} className={`inline-block ${w.accent ? "text-accent" : ""}`}>
-            {w.text}
-          </motion.span>
-          {i < words.length - 1 && " "}
-        </span>
-      ))}
+      <motion.span
+        variants={word}
+        className="-ml-[0.05em] block text-[length:clamp(4.25rem,min(9.4vw,17vh),9.25rem)] leading-none tracking-[-0.045em]"
+      >
+        {lead}
+      </motion.span>{" "}
+      <span className="mt-3 block text-[length:clamp(1.5rem,2.35vw,2.25rem)] leading-tight">
+        {words.map((w, i) => (
+          <span key={i}>
+            <motion.span variants={word} className="inline-block">
+              {w}
+            </motion.span>
+            {i < words.length - 1 && " "}
+          </span>
+        ))}
+      </span>
     </motion.h1>
   );
 }

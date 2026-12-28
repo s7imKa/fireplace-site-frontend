@@ -18,14 +18,14 @@ const sparks = [
   [97, 5, 3, 12, -12, -80, 580],
 ];
 
-/** Тихі іскри на темному фоні під текстом, поза фото (відступ зверху = висота фото на мобільних). Лише декор: при reduced motion приховані. */
+/** Тихі іскри поверх фото з вогнем. Лише декор: при reduced motion приховані. */
 export function Embers() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[75vw] bottom-0 overflow-hidden will-change-transform motion-reduce:hidden sm:top-[62.5vw] lg:top-0 lg:right-1/2">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-0 overflow-hidden will-change-transform motion-reduce:hidden">
       {sparks.map(([left, bottom, size, duration, delay, drift, rise]) => (
         <span
           key={left}
-          className="absolute animate-ember rounded-full bg-accent opacity-0 shadow-[0_0_8px_1px_var(--color-accent)]"
+          className="absolute animate-ember rounded-full bg-accent opacity-0 shadow-[0_0_8px_1px_var(--accent)]"
           style={
             {
               left: `${left}%`,

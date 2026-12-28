@@ -56,27 +56,20 @@ export function ReviewForm() {
 
   if (status === "done") {
     return (
-      <div role="status" className="flex items-start gap-4 rounded-lg bg-warm-bg p-5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-md bg-accent text-white">
-          <Icon name="check" size={20} strokeWidth={2.2} />
-        </span>
-        <div>
-          <p className="font-display text-lg font-semibold text-success">Дякуємо за відгук!</p>
-          <p className="mt-1 text-sm text-text-secondary">Він з’явиться на сайті після перевірки.</p>
-        </div>
+      <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
+        <p className="text-[19px] font-semibold">Дякуємо за відгук!</p>
+        <p>Він з’явиться на сайті після перевірки.</p>
       </div>
     );
   }
 
-  const label = "flex flex-col gap-1.5 text-sm font-medium text-text-primary";
-  const input =
-    "w-full rounded-md border border-input-border bg-white px-4 text-base font-normal text-text-primary transition-colors outline-none placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite";
+  const label = "grid gap-[7px] text-[15px] font-medium";
   const shown = hover || rating;
 
   return (
     <form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
       <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-text-primary">Оцінка</legend>
+        <legend className="mb-1.5 text-[15px] font-medium">Оцінка</legend>
         <div className="flex items-center gap-3">
           <div className="flex" onMouseLeave={() => setHover(0)}>
             {ratingLabels.map((title, i) => {
@@ -85,7 +78,7 @@ export function ReviewForm() {
                 <label
                   key={value}
                   onMouseEnter={() => setHover(value)}
-                  className="grid size-11 cursor-pointer place-items-center rounded-md has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-graphite"
+                  className="grid size-11 cursor-pointer place-items-center rounded-md has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent"
                 >
                   <input
                     type="radio"
@@ -100,13 +93,13 @@ export function ReviewForm() {
                     name="star"
                     size={28}
                     fill="currentColor"
-                    className={cn("transition-colors", value <= shown ? "text-accent" : "text-warm-beige")}
+                    className={cn("transition-colors", value <= shown ? "text-glow" : "text-snow/25")}
                   />
                 </label>
               );
             })}
           </div>
-          <span aria-hidden="true" className="text-sm text-text-secondary">
+          <span aria-hidden="true" className="text-sm text-muted">
             {shown ? ratingLabels[shown - 1] : ""}
           </span>
         </div>
@@ -116,7 +109,7 @@ export function ReviewForm() {
         Ім’я
         <input
           id={`${id}-name`}
-          className={cn(input, "h-12")}
+          className="field"
           placeholder="Як вас підписати"
           autoComplete="given-name"
           value={name}
@@ -130,7 +123,7 @@ export function ReviewForm() {
         Відгук
         <textarea
           id={`${id}-text`}
-          className={cn(input, "min-h-32 resize-y py-3 leading-relaxed")}
+          className="field h-auto min-h-30 resize-y py-3"
           placeholder="Що купували або замовляли, як усе пройшло"
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -138,7 +131,7 @@ export function ReviewForm() {
           minLength={10}
           maxLength={1000}
         />
-        <span className="self-end text-xs font-normal text-text-secondary tabular-nums">{text.length} / 1000</span>
+        <span className="justify-self-end text-[13px] font-normal text-muted tabular-nums">{text.length} / 1000</span>
       </label>
 
       {errors.length > 0 && (
@@ -149,10 +142,10 @@ export function ReviewForm() {
         </ul>
       )}
 
-      <Button type="submit" size="lg" loading={status === "sending"}>
+      <Button type="submit" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : "Надіслати відгук"}
       </Button>
-      <p className="text-xs leading-relaxed text-text-secondary">Відгук з’явиться на сайті після перевірки модератором.</p>
+      <p className="text-[13.5px] leading-[1.45] text-muted">Відгук з’явиться на сайті після перевірки модератором.</p>
     </form>
   );
 }

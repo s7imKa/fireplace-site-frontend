@@ -1,109 +1,87 @@
 import Image from "next/image";
-import { site } from "@/lib/site";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { DrawLine, HeroScene, HeroTitle, Reveal, RevealButton, RevealButtons, RevealItem } from "./HeroMotion";
+import Link from "next/link";
+import { categories, getCategory } from "@/lib/data/categories";
+import { getProduct } from "@/lib/data/products";
+import { formatPrice } from "@/lib/format";
+import { OfferCard } from "@/components/ui/OfferCard";
+import { HeroScene, HeroTitle, Reveal, RevealButton, RevealButtons, RevealItem } from "./HeroMotion";
 
-const { facts } = site;
+const subtitle = "які створюють затишок у вашому домі".split(" ");
 
-// Строки показуємо лише підтверджені (lib/site.ts → facts), інакше — загальне формулювання
-const benefits: { icon: IconName; title: string; text: string }[] = [
-  { icon: "compass", title: "Допомога у виборі", text: "Підберемо модель під ваш простір" },
-  facts.installTime
-    ? { icon: "tools", title: facts.installTime, text: "На монтаж під ключ" }
-    : { icon: "tools", title: "Монтаж під ключ", text: "Від заміру до першого розпалу" },
-  { icon: "consult", title: "Консультація спеціалістів", text: "Відповімо на технічні питання" },
-  facts.deliveryTime
-    ? { icon: "truck", title: facts.deliveryTime, text: "Доставка по всій Україні" }
-    : { icon: "truck", title: "Доставка", text: "По всій Україні" },
-];
-
-const titleWords = [
-  { text: "Каміни," },
-  { text: "які" },
-  { text: "створюють" },
-  { text: "затишок", accent: true },
-  { text: "у" },
-  { text: "вашому" },
-  { text: "домі" },
-];
+// Товар у картці праворуч
+const featured = getProduct("kaminna-topka-linea-70");
+const featuredType = featured && getCategory(featured.category)?.short;
 
 export function Hero() {
   return (
     <HeroScene
       media={
-        <>
+        // Mobile: фото лише зверху, текст під ним на темному тлі
+        <div className="absolute inset-x-0 top-0 h-100 sm:h-full">
           <Image
-            src="/images/hero-cozy-fireplace.jpg"
-            alt="Живий вогонь у каміні з кам’яним порталом, пледи на передньому плані"
+            src="/images/scenes/hero-room.jpg"
+            alt="Сучасний камін зі скляною топкою на кам’яному подіумі в темній вітальні"
             fill
-            loading="eager"
-            fetchPriority="high"
-            className="object-cover object-[55%_center] lg:object-center"
+            preload
+            quality={90}
+            sizes="(max-width: 640px) 720px, (max-aspect-ratio: 16/9) 196vh, 100vw"
+            className="object-cover object-[60%_50%] brightness-[1.18] sm:object-[62%_50%]"
           />
-          {/* Затемнення для читабельності */}
-          <div className="absolute inset-0 bg-linear-to-r from-black/55 via-black/40 sm:from-black/85 to-black/5" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/5 to-black/30" />
-        </>
+          <div className="absolute inset-0 bg-linear-to-b from-coal/60 via-transparent via-65% to-coal sm:hidden" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(12_8_6/0.55),transparent_46%),linear-gradient(0deg,rgb(12_8_6/0.6),transparent_40%,transparent_82%,rgb(12_8_6/0.6))] sm:block" />
+        </div>
       }
     >
-      <div className="container-x flex min-h-[max(100svh,40rem)] flex-col justify-between pt-28 sm:min-h-[max(100svh,43.75rem)] lg:pt-19">
-        <div className="flex flex-1 items-center py-10 lg:py-16">
-          <Reveal step={0.28} className="max-w-200">
-            {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
-            <div className="opacity-(--hero-fade)">
-            <RevealItem as="p" from="left" className="eyebrow mb-5 flex items-center gap-3 text-white/85">
-              <DrawLine delay={0.1} className="h-px w-8 shrink-0 bg-accent" />
-              Каміни · Печі · Монтаж
+      {/* Перший екран трохи вищий за вікно: нижні 10svh — запас фото під «шторку» */}
+      <div className="wrap flex flex-col justify-end gap-7 pt-77.5 pb-6 sm:min-h-[110svh] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pt-32 sm:pb-[calc(10svh+28px)]">
+        <Reveal step={0.2} className="min-w-0">
+          {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
+          <div className="opacity-(--hero-fade)">
+            <HeroTitle id="hero-title" lead="Каміни," words={subtitle} />
+          </div>
+          <RevealButtons className="mt-7.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <RevealButton href="/catalog" arrow>
+              Переглянути каталог
+            </RevealButton>
+            {/* Предки кнопки не мають змінювати opacity (див. HeroScene), інакше backdrop-blur зникає */}
+            <RevealButton href="/montazh#order" variant="outline" className="bg-black/20 backdrop-blur-sm">
+              Замовити монтаж
+            </RevealButton>
+          </RevealButtons>
+          <div className="opacity-(--hero-fade)">
+            <RevealItem className="mt-6 sm:mt-7">
+              <ul aria-label="Категорії товарів" className="flex flex-wrap text-[13px] tracking-[0.06em] uppercase sm:text-[13.5px] sm:tracking-[0.11em]">
+                {categories.map((c) => (
+                  <li
+                    key={c.slug}
+                    className="flex items-center not-last:after:mx-2.5 not-last:after:size-1 not-last:after:rounded-full not-last:after:bg-white/80 sm:not-last:after:mx-4"
+                  >
+                    <Link
+                      href={`/catalog/${c.slug}`}
+                      className="inline-flex min-h-10 items-center underline-offset-[5px] hover:underline"
+                    >
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </RevealItem>
-            <HeroTitle
-              id="hero-title"
-              words={titleWords}
-              className="text-[34px] leading-[1.1] font-bold sm:text-5xl lg:text-[58px] lg:leading-[1.06]"
-            />
-            <RevealItem as="p" className="mt-6 max-w-125 text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
-              Підберемо камін під ваш простір і бюджет та змонтуємо під ключ
-              {facts.warranty && ` з гарантією ${facts.warranty}`}.{facts.priceFrom && ` Каміни від ${facts.priceFrom}.`}
-            </RevealItem>
-            </div>
-            <RevealButtons className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <RevealButton href="/catalog" arrow>
-                Переглянути каталог
-              </RevealButton>
-              {/* Скляна кнопка: щільніша рамка й розмиття фону — помітна на яскравому полум’ї.
-                  Предки кнопки не мають змінювати opacity (див. HeroScene), інакше backdrop-blur зникає */}
-              <RevealButton href="/montazh#order" variant="outlineLight" className="border-white/70 bg-black/20 backdrop-blur-sm">
-                Замовити монтаж
-              </RevealButton>
-            </RevealButtons>
-            <div className="opacity-(--hero-fade)">
-            <RevealItem as="p" className="mt-5 text-[13px] leading-snug text-white/80 sm:text-sm">
-              <a
-                href="#contacts"
-                className="inline-flex min-h-11 items-center gap-2.5 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-accent"
-              >
-                <Icon name="checkCircle" size={18} className="shrink-0 text-accent" />
-                Безкоштовна консультація з підбору каміна
-              </a>
-            </RevealItem>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Ряд переваг: спершу прокреслюється розділова лінія, потім знизу виринають пункти */}
-        <Reveal delay={0.9} step={0.1} className="opacity-(--hero-fade)">
-          <DrawLine delay={0.6} className="h-px w-full bg-white/15" />
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-6 py-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:py-8">
-          {benefits.map((b) => (
-            <RevealItem as="li" key={b.title} className="flex items-start gap-3 lg:items-center lg:gap-4 lg:px-8 lg:first:pl-0 lg:last:pr-0">
-              <Icon name={b.icon} size={32} strokeWidth={1.25} className="size-7 shrink-0 text-accent lg:size-8" />
-              <span>
-                <span className="block font-display text-[13px] leading-tight font-semibold text-white sm:text-[15px]">{b.title}</span>
-                <span className="mt-1 block text-xs leading-snug text-white/70 sm:text-[13px]">{b.text}</span>
-              </span>
-            </RevealItem>
-          ))}
-          </ul>
+          </div>
         </Reveal>
+
+        {featured && featuredType && (
+          <Reveal delay={0.9} className="opacity-(--hero-fade)">
+            <RevealItem>
+              <OfferCard
+                href={`/product/${featured.slug}`}
+                image="/images/scenes/topky.jpg"
+                eyebrow={featuredType}
+                title={featured.name.replace(`${featuredType} `, "")}
+                note={formatPrice(featured.price)}
+              />
+            </RevealItem>
+          </Reveal>
+        )}
       </div>
     </HeroScene>
   );

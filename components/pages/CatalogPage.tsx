@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { categories, getCategory, type CategorySlug } from "@/lib/data/categories";
-import { cn } from "@/lib/format";
-import { Breadcrumbs } from "@/components/ui/Primitives";
+import { categories, getCategory } from "@/lib/data/categories";
+import { Breadcrumbs, chipClass } from "@/components/ui/Primitives";
+import { PageHero, pageHeroTitle } from "@/components/ui/PageHero";
+import { Categories } from "@/components/home/Categories";
 import { CatalogView } from "@/components/catalog/CatalogView";
 
 export function CatalogPage({ category }: { category?: string }) {
@@ -14,54 +14,45 @@ export function CatalogPage({ category }: { category?: string }) {
 
   return (
     <>
-      {/* Шапка категорії — світла */}
-      <section className="border-b border-border bg-white">
-        <div className="container-x grid items-end gap-8 pt-8 pb-6 lg:grid-cols-[1fr_auto] lg:pt-10">
-          <div>
-            <Breadcrumbs
-              items={[
-                { label: "Головна", href: "/" },
-                ...(cat ? [{ label: "Каталог", href: "/catalog" }, { label: cat.title }] : [{ label: "Каталог" }]),
-              ]}
-            />
-            <h1 className="mt-5 text-[32px] leading-tight font-bold sm:text-[44px]">{title}</h1>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-text-secondary">{description}</p>
-          </div>
-          {cat && (
-            <div className="relative hidden aspect-[16/10] w-[300px] overflow-hidden rounded-lg lg:block">
-              <Image src={cat.image} alt={cat.title} fill sizes="300px" className="object-cover" />
-            </div>
-          )}
+      <PageHero
+        image="/images/scenes/lake-house.jpg"
+        alt="Підвісний камін у будинку з видом на озеро"
+        imageClassName="object-[80%_50%] sm:object-[50%_62%]"
+        className="sm:min-h-[min(660px,86svh)]"
+      >
+        <div className="min-w-0 animate-fade-up">
+          <Breadcrumbs
+            items={[
+              { label: "Головна", href: "/" },
+              ...(cat ? [{ label: "Каталог", href: "/catalog" }, { label: cat.title }] : [{ label: "Каталог" }]),
+            ]}
+          />
+          <h1 className={`mt-5.5 ${pageHeroTitle}`}>{title}</h1>
+          <p className="mt-4 max-w-[34em] text-sand">{description}</p>
+          <nav aria-label="Категорії" className="mt-6">
+            <ul className="flex flex-wrap gap-1.5">
+              {[{ slug: undefined, title: "Усі" }, ...categories].map((c) => {
+                const active = c.slug === cat?.slug;
+                return (
+                  <li key={c.title}>
+                    <Link href={c.slug ? `/catalog/${c.slug}` : "/catalog"} aria-current={active ? "page" : undefined} className={chipClass(active)}>
+                      {c.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
+      </PageHero>
 
-        {/* Швидкий перехід між категоріями */}
-        <div className="container-x">
-          <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-6 sm:mx-0 sm:px-0">
-            {[{ slug: undefined, title: "Усі" }, ...categories].map((c) => {
-              const active = c.slug === (cat?.slug as CategorySlug | undefined);
-              return (
-                <li key={c.title} className="shrink-0">
-                  <Link
-                    href={c.slug ? `/catalog/${c.slug}` : "/catalog"}
-                    className={cn(
-                      "inline-flex h-9 items-center rounded-md border px-4 text-sm font-medium transition-colors",
-                      active ? "border-text-primary bg-text-primary text-white" : "border-border bg-white text-text-primary/80 hover:border-text-primary hover:text-text-primary",
-                    )}
-                  >
-                    {c.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bg-warm-bg py-8 lg:py-12">
-        <div className="container-x">
+      <div className="wrap">
+        {!cat && <Categories label="Категорії" />}
+        <section aria-label="Товари" className="mt-section">
+          <span className="section-label mb-5.5">Товари</span>
           <CatalogView key={cat?.slug ?? "all"} category={cat?.slug} />
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

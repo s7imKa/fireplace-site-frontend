@@ -25,45 +25,42 @@ export function ProductPurchase({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-end gap-3">
-        <p className="font-display text-[32px] leading-none font-bold sm:text-4xl">{formatPrice(product.price)}</p>
-        {product.oldPrice && <p className="pb-1 text-text-secondary line-through">{formatPrice(product.oldPrice)}</p>}
+        <p className="text-[length:clamp(1.9375rem,3vw,2.75rem)] leading-none tracking-[-0.02em] whitespace-nowrap tabular-nums">{formatPrice(product.price)}</p>
+        {product.oldPrice && <p className="pb-1 text-ink-soft line-through">{formatPrice(product.oldPrice)}</p>}
       </div>
 
-      <div className="mt-6 flex gap-3">
+      <div className="mt-5 flex gap-2.5">
         <QtyControl value={qty} onChange={setQty} size="lg" />
-        <Button size="lg" className="flex-1" onClick={() => add(product.slug, qty, install || undefined)}>
-          <Icon name="cart" size={20} />
+        <Button variant="dark" className="flex-1 px-4" onClick={() => add(product.slug, qty, install || undefined)}>
           Купити
+          <Icon name="cart" size={20} />
         </Button>
       </div>
       {/* Опція монтажу */}
       <label
         className={cn(
-          "mt-4 flex cursor-pointer items-start gap-4 rounded-lg border p-4 transition-colors",
-          install ? "border-accent bg-accent/10" : "border-border bg-white hover:border-text-primary/30",
+          "mt-4 flex cursor-pointer items-center gap-3.5 rounded-control border p-4.5 transition-colors",
+          install ? "border-ink" : "border-cream-line hover:border-ink/50",
         )}
       >
         <input type="checkbox" checked={install} onChange={() => setInstall((v) => !v)} className="peer sr-only" />
         <span
           className={cn(
-            "mt-0.5 grid size-5 shrink-0 place-items-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40",
-            install ? "border-accent bg-accent text-white" : "border-input-border bg-white",
+            "grid size-5.5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent-deep",
+            install ? "border-ink bg-ink text-white" : "border-ink/60",
           )}
         >
           {install && <Icon name="check" size={13} strokeWidth={2.6} />}
         </span>
         <span className="flex-1">
-          <span className="flex items-center gap-2 font-display text-[15px] font-semibold">
-            <Icon name="tools" size={16} className="text-accent" />
-            Додати професійний монтаж
-          </span>
-          <span className="mt-1 block text-[13px] leading-relaxed text-text-secondary">
+          <span className="block font-semibold">Додати професійний монтаж</span>
+          <span className="mt-[3px] block text-[14.5px] leading-[1.45] text-ink-soft">
             Вартість залежить від приміщення та димоходу — менеджер розрахує її після консультації.
           </span>
         </span>
       </label>
 
-      <Button variant="outline" size="lg" className="mt-3 w-full" onClick={() => setConsult(true)}>
+      <Button variant="outlineDark" className="mt-2.5 w-full" onClick={() => setConsult(true)}>
         Проконсультуватися
       </Button>
 
@@ -74,19 +71,19 @@ export function ProductPurchase({ product }: { product: Product }) {
         aria-label="Консультація щодо товару"
         className={cn("fixed inset-0 z-50 grid place-items-end transition-[opacity,visibility] duration-200 sm:place-items-center", consult ? "visible opacity-100" : "invisible opacity-0")}
       >
-        <button aria-label="Закрити" className="absolute inset-0 bg-graphite/60 backdrop-blur-sm" onClick={() => setConsult(false)} />
+        <button aria-label="Закрити" className="absolute inset-0 bg-scrim" onClick={() => setConsult(false)} />
         <div
           className={cn(
-            "relative max-h-[92svh] w-full overflow-y-auto rounded-t-xl bg-white p-6 shadow-lift transition-transform duration-300 sm:max-w-lg sm:rounded-lg sm:p-8",
+            "relative max-h-[92svh] w-full overflow-y-auto rounded-t-block border border-line bg-panel p-6 text-snow transition-transform duration-300 sm:max-w-130 sm:rounded-card sm:p-9",
             consult ? "translate-y-0" : "translate-y-8",
           )}
         >
-          <button onClick={() => setConsult(false)} aria-label="Закрити" className="absolute top-4 right-4 grid size-10 place-items-center rounded-md hover:bg-warm-bg">
+          <button onClick={() => setConsult(false)} aria-label="Закрити" className="absolute top-4 right-4 grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
             <Icon name="close" />
           </button>
-          <p className="eyebrow text-accent">Консультація</p>
-          <h2 className="mt-2 pr-10 text-xl font-bold sm:text-2xl">{product.name}</h2>
-          <p className="mt-2 mb-6 text-sm text-text-secondary">Залиште ім’я та телефон — спеціаліст передзвонить і відповість на питання щодо моделі та монтажу.</p>
+          <p className="text-[15px] text-muted">Консультація</p>
+          <h2 className="mt-2 pr-10 text-[26px]">{product.name}</h2>
+          <p className="mt-3 mb-6 text-muted">Залиште ім’я та телефон — спеціаліст передзвонить і відповість на питання щодо моделі та монтажу.</p>
           {consult && <CallbackForm submitLabel="Отримати консультацію" />}
         </div>
       </div>

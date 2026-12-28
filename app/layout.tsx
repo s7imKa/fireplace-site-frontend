@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Onest } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollTop } from "@/components/layout/ScrollTop";
+import { DEFAULT_THEME, THEME_COLORS, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
-const montserrat = Montserrat({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
+const onest = Onest({ subsets: ["latin", "cyrillic"], variable: "--font-onest", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -22,12 +18,13 @@ export const metadata: Metadata = {
     "Інтернет-магазин камінів, печей, камінних топок і біокамінів. Допомога з підбором, доставка та професійний монтаж камінів і димохідних систем.",
 };
 
-export const viewport: Viewport = { themeColor: "#242424" };
+export const viewport: Viewport = { themeColor: THEME_COLORS[DEFAULT_THEME] };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
-      <body suppressHydrationWarning className="flex min-h-full flex-col bg-warm-bg text-text-primary">
+    <html lang="uk" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${onest.variable} h-full antialiased`}>
+      <body suppressHydrationWarning className="flex min-h-full flex-col bg-night text-snow">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <CartProvider>
           <Header />
           <main id="main" className="flex-1">

@@ -32,9 +32,7 @@ export interface Product {
   badge?: string;
 }
 
-// TODO: тимчасово фото категорії «Камінні топки» на всіх товарах, доки немає реальних фото.
-// Повернути "/images/product-placeholder.jpg" або замінити на фото кожного товару.
-const PLACEHOLDER = "/images/category-topky-v3.jpg";
+// Фото товару: public/images/products/<slug>.jpg. TODO: замініть на реальні фото моделей.
 
 const s = (power: number, eff: number, flue: string | null, weight: number): Spec[] =>
   [
@@ -51,7 +49,7 @@ export const products: Product[] = [
     category: "topky",
     price: 82500,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/kaminna-topka-linea-70.jpg"],
     specs: [...s(12, 78, "200 мм", 180), { label: "Скло", value: "Пряме" }],
     powerKw: 12,
     description:
@@ -65,7 +63,7 @@ export const products: Product[] = [
     category: "pechi",
     price: 34900,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/pich-tondo-8.jpg"],
     specs: [...s(8, 77, "150 мм", 115)],
     powerKw: 8,
     description:
@@ -79,7 +77,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 21400,
     inStock: false,
-    images: [PLACEHOLDER],
+    images: ["/images/products/biokamin-terra-100.jpg"],
     specs: [...s(3, 95, null, 38)],
     powerKw: 3,
     description:
@@ -92,7 +90,7 @@ export const products: Product[] = [
     category: "topky",
     price: 64800,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/kaminna-topka-prisma-60.jpg"],
     specs: [...s(9, 79, "180 мм", 140), { label: "Скло", value: "Пряме" }],
     powerKw: 9,
     description: "Компактна топка для невеликих вітальнь та кутових порталів.",
@@ -104,7 +102,7 @@ export const products: Product[] = [
     category: "pechi",
     price: 47500,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/pich-nordline-11.jpg"],
     specs: [...s(11, 78, "150 мм", 160)],
     powerKw: 11,
     description: "Піч із вбудованою нішею для дров та великим склом.",
@@ -116,7 +114,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 18000,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/biokamin-slim-60.jpg"],
     specs: [...s(2, 95, null, 22)],
     powerKw: 2,
     description: "Вбудований біокамін-пальник для меблевих стінок і порталів.",
@@ -128,7 +126,7 @@ export const products: Product[] = [
     category: "topky",
     price: 91200,
     inStock: false,
-    images: [PLACEHOLDER],
+    images: ["/images/products/kaminna-topka-corner-75.jpg"],
     specs: [...s(13, 78, "200 мм", 195), { label: "Скло", value: "Кутове" }],
     powerKw: 13,
     description: "Кутова топка з Г-подібним склом для кутових та пристінних порталів.",
@@ -140,7 +138,7 @@ export const products: Product[] = [
     category: "pechi",
     price: 28000,
     inStock: undefined,
-    images: [PLACEHOLDER],
+    images: ["/images/products/pich-cube-6.jpg"],
     specs: [...s(6, 75, "120 мм", 90)],
     powerKw: 6,
     description: "Невелика піч для приміщень до 60 м².",
@@ -151,7 +149,7 @@ export const products: Product[] = [
     category: "biokaminy",
     price: 39600,
     inStock: true,
-    images: [PLACEHOLDER],
+    images: ["/images/products/biokamin-garden-140.jpg"],
     specs: [...s(4, 95, null, 64)],
     powerKw: 4,
     description: "Вуличний біокамін-лава для тераси та саду.",
@@ -160,6 +158,13 @@ export const products: Product[] = [
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/** Характеристики одним рядком для картки: «12 кВт · ККД 78% · димохід 200 мм» */
+export const getBrief = (p: Product) => {
+  const value = (label: string) => p.specs.find((x) => x.label === label)?.value;
+  const flue = value("Діаметр димоходу");
+  return [value("Потужність"), `ККД ${value("ККД")}`, flue ? `димохід ${flue}` : "димохід не потрібен"].join(" · ");
+};
 
 export const getProductsByCategory = (cat?: string) =>
   cat ? products.filter((p) => p.category === cat) : products;

@@ -1,95 +1,72 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { categories } from "@/lib/data/categories";
 import { mainNav, site } from "@/lib/site";
-import { Icon } from "@/components/ui/Icon";
-import { FooterCta } from "./FooterCta";
+import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 
 const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="bg-graphite text-white/70">
-      <FooterCta />
-
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
-          <Logo light />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Продаж камінів, печей, камінних топок і біокамінів. Професійний монтаж та димохідні системи.
+    <footer className="m-[clamp(8px,1vw,16px)] mt-section rounded-block border border-line bg-footer pt-[clamp(36px,4vw,60px)] pb-8 text-bright">
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-6 pb-[clamp(36px,4vw,60px)]">
+          <p className="max-w-[24em] text-[length:clamp(1.5rem,2.6vw,2.375rem)] leading-[1.2] font-light tracking-[-0.02em] text-balance">
+            Підберемо камін і змонтуємо його під ключ
           </p>
-          {site.socials.length > 0 && (
-            <ul className="mt-6 flex gap-3">
-              {site.socials.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} className="text-sm hover:text-white" target="_blank" rel="noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ButtonLink href="/montazh#order" arrow>
+            Замовити монтаж
+          </ButtonLink>
         </div>
 
-        <FooterCol title="Каталог">
-          {categories.map((c) => (
-            <FooterLink key={c.slug} href={`/catalog/${c.slug}`}>
-              {c.title}
-            </FooterLink>
-          ))}
-          <FooterLink href="/catalog">Усі товари</FooterLink>
-        </FooterCol>
+        <div className="grid grid-cols-2 gap-9 lg:grid-cols-[1.7fr_1fr_1fr_1.3fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Logo />
+            <p className="mt-4 max-w-[27em] text-[15px] text-muted">
+              Продаж камінів, печей, камінних топок і біокамінів. Професійний монтаж та димохідні системи.
+            </p>
+            {site.socials.length > 0 && (
+              <ul className="mt-5 flex gap-4 text-[15px]">
+                {site.socials.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} className="transition-colors hover:text-accent" target="_blank" rel="noreferrer">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-        <FooterCol title="Компанія">
-          {mainNav
-            .filter((n) => n.href !== "/catalog")
-            .map((n) => (
-              <FooterLink key={n.href} href={n.href}>
-                {n.label}
+          <FooterCol title="Каталог">
+            {categories.map((c) => (
+              <FooterLink key={c.slug} href={`/catalog/${c.slug}`}>
+                {c.title}
               </FooterLink>
             ))}
-        </FooterCol>
+            <FooterLink href="/catalog">Усі товари</FooterLink>
+          </FooterCol>
 
-        <FooterCol title="Контакти">
-          <li>
-            <a href={site.phoneHref} className="flex items-center gap-2.5 font-display font-semibold text-white hover:text-accent">
-              <Icon name="phone" size={20} className="text-accent" />
-              {site.phone}
-            </a>
-          </li>
-          <li className="flex items-center gap-2.5 text-sm">
-            <Icon name="mail" size={20} className="text-accent" />
-            <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
-          </li>
-          <li className="flex items-start gap-2.5 text-sm">
-            <Icon name="pin" size={20} className="mt-0.5 shrink-0 text-accent" />
-            {site.address}
-          </li>
-          <li className="flex items-center gap-2.5 text-sm">
-            <Icon name="clock" size={20} className="text-accent" />
-            {site.hours}
-          </li>
-          {site.messengers.length > 0 && (
-            <li className="flex gap-2 pt-1">
-              {site.messengers.map((m) => (
-                <a
-                  key={m.label}
-                  href={m.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Написати в ${m.label}`}
-                  className="grid size-11 place-items-center rounded-md border border-white/20 text-white transition-colors hover:border-accent hover:text-accent"
-                >
-                  <Icon name={m.icon} size={20} />
-                </a>
+          <FooterCol title="Компанія">
+            {mainNav
+              .filter((n) => n.href !== "/catalog")
+              .map((n) => (
+                <FooterLink key={n.href} href={n.href}>
+                  {n.label}
+                </FooterLink>
               ))}
-            </li>
-          )}
-        </FooterCol>
-      </div>
+          </FooterCol>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-text-secondary-dark sm:flex-row sm:justify-between">
+          <FooterCol title="Контакти" className="col-span-2 lg:col-span-1">
+            <FooterLink href={site.phoneHref}>{site.phone}</FooterLink>
+            <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
+            <li className="py-[5px]">{site.address}</li>
+            <li className="py-[5px]">{site.hours}</li>
+          </FooterCol>
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2.5 border-t border-line pt-5.5 text-sm text-muted">
           <p>© {year} FireHome. Усі права захищено.</p>
           <p>Ціни на сайті вказані в гривнях.</p>
         </div>
@@ -98,19 +75,19 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
-    <div>
-      <h3 className="mb-5 font-display text-sm font-semibold tracking-wide text-white">{title}</h3>
-      <ul className="space-y-3">{children}</ul>
+    <div className={className}>
+      <h3 className="mb-2.5 text-[15px] font-normal tracking-normal text-muted">{title}</h3>
+      <ul className="text-[15.5px]">{children}</ul>
     </div>
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-sm transition-colors hover:text-white">
+      <Link href={href} className="inline-block py-[5px] transition-colors hover:text-accent">
         {children}
       </Link>
     </li>
