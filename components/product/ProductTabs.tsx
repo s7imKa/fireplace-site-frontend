@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/lib/data/products";
+import { cn } from "@/lib/format";
+import { site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
 import { chipClass } from "@/components/ui/Primitives";
 
 export function ProductTabs({ product }: { product: Product }) {
   const tabs = [
     { id: "desc", label: "Опис" },
-    { id: "specs", label: "Характеристики" },
     { id: "package", label: "Комплектація" },
     { id: "delivery", label: "Доставка та оплата" },
     { id: "warranty", label: "Гарантія" },
@@ -34,24 +35,25 @@ export function ProductTabs({ product }: { product: Product }) {
         ))}
       </div>
 
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="mt-6 max-w-[44em] text-[17px]">
-        {tab === "desc" && <p>{product.description}</p>}
-
-        {tab === "specs" && (
-          <dl className="divide-y divide-line border-b border-line text-[15px]">
-            {product.specs.map((s) => (
-              <div key={s.label} className="flex justify-between gap-4 py-2.5">
-                <dt className="text-muted">{s.label}</dt>
-                <dd className="text-right">{s.value}</dd>
-              </div>
-            ))}
-            {product.manufacturer && (
-              <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-muted">Виробник</dt>
-                <dd className="text-right">{product.manufacturer}</dd>
-              </div>
-            )}
-          </dl>
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className={cn("mt-6 text-lg", tab !== "desc" && "max-w-[44em]")}>
+        {tab === "desc" && (
+          <div className="grid gap-7 lg:grid-cols-2 lg:gap-16">
+            <p className="max-w-[36em]">{product.description}</p>
+            <dl className="divide-y divide-line border-y border-line text-[15px]">
+              {product.specs.map((s) => (
+                <div key={s.label} className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted">{s.label}</dt>
+                  <dd className="text-right">{s.value}</dd>
+                </div>
+              ))}
+              {product.manufacturer && (
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted">Виробник</dt>
+                  <dd className="text-right">{product.manufacturer}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
         )}
 
         {tab === "package" &&
@@ -83,7 +85,8 @@ export function ProductTabs({ product }: { product: Product }) {
           <div className="space-y-4">
             <p>
               {/* Строки гарантії в демо-даних не підтверджені — повертайте warrantyMonths, коли з'являться реальні умови */}
-              Умови гарантії на цю модель уточнюйте у менеджера.
+              Гарантія на обладнання залежить від моделі: менеджер назве строк до оплати.
+              {site.facts.warranty && ` На наші монтажні роботи гарантія ${site.facts.warranty}.`}
             </p>
             <p className="text-muted">
               Правильний монтаж — важлива умова довговічної роботи каміна.{" "}
@@ -103,7 +106,7 @@ function InfoCard({ icon, title, children }: { icon: "truck" | "card"; title: st
   return (
     <div>
       <Icon name={icon} size={28} strokeWidth={1.2} className="text-accent" />
-      <p className="mt-3 text-[19px]">{title}</p>
+      <p className="mt-3 text-lg">{title}</p>
       <p className="mt-1.5 text-base text-muted">{children}</p>
     </div>
   );

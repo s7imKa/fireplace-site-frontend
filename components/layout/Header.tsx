@@ -114,7 +114,7 @@ export function Header() {
           )}>
           <Logo />
 
-          <nav aria-label='Головна навігація' className='mx-auto hidden lg:block'>
+          <nav aria-label='Головна навігація' className='hidden lg:block'>
             <ul className='flex gap-[clamp(20px,3.4vw,56px)] text-[15px]'>
               {mainNav.map(item => (
                 <li key={item.href}>
@@ -133,7 +133,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className='ml-auto flex items-center gap-0.5 sm:gap-1.5 lg:ml-0'>
+          <div className='ml-auto flex items-center gap-0.5 sm:gap-1.5'>
             <a
               href={site.phoneHref}
               aria-label={`Зателефонувати: ${site.phone}`}
@@ -147,9 +147,11 @@ export function Header() {
             <ThemeToggle className={cn(toolClass, 'max-sm:hidden')} />
             <IconBtn label={`Кошик, товарів: ${cart.count}`} onClick={cart.open}>
               <Icon name='cart' size={20} />
-              <span className='absolute top-px right-0 min-w-[19px] rounded-full bg-bright px-[5px] text-center text-xs leading-[19px] font-semibold text-on-bright'>
-                {cart.count}
-              </span>
+              {cart.count > 0 && (
+                <span className='absolute top-px right-0 min-w-[19px] rounded-full bg-bright px-[5px] text-center text-xs leading-[19px] font-semibold text-on-bright'>
+                  {cart.count}
+                </span>
+              )}
             </IconBtn>
             <div className='ml-2 hidden md:block'>
               <ButtonLink href='/montazh#order' size='sm'>
@@ -182,7 +184,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className='flex items-center justify-between py-3.5 text-[26px] font-light text-bright'
+                  className='flex items-center justify-between py-3.5 font-display text-[26px] text-bright'
                   style={{ transitionDelay: `${i * 30}ms` }}>
                   {item.label}
                   <Icon name='chevronRight' size={20} className='text-muted' />
@@ -203,12 +205,12 @@ export function Header() {
           </div>
           <ThemeToggle
             withLabel
-            className='mt-6 inline-flex min-h-11 items-center gap-3 self-start text-[15.5px] sm:hidden'
+            className='mt-6 inline-flex min-h-11 items-center gap-3 self-start text-[15px] sm:hidden'
           />
           <div className='mt-auto space-y-2 pt-10 text-sm text-muted'>
             <a
               href={site.phoneHref}
-              className='block text-[19px] font-semibold text-bright'>
+              className='block text-lg font-semibold text-bright'>
               {site.phone}
             </a>
             <p>{site.hours}</p>

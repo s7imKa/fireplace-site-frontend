@@ -2,19 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/lib/data/categories";
 import { Icon } from "@/components/ui/Icon";
-import { sectionHead } from "@/components/ui/Primitives";
-import { RiseCard, RiseList } from "./HeroMotion";
+import { SectionHeading } from "@/components/ui/Primitives";
+import { RevealHeading, RiseCard, RiseList } from "@/components/ui/ScrollReveal";
 
-/** Плитки категорій: на головній і на сторінці «Каталог» */
-export function Categories({ label = "Каталог" }: { label?: string }) {
+/** Плитки категорій на головній */
+export function Categories() {
   return (
     <section aria-labelledby="cats-title" className="mt-section">
-      <div className={sectionHead}>
-        <span className="section-label">{label}</span>
-        <h2 id="cats-title" className="text-h2">
-          Тепло в різних формах
-        </h2>
-      </div>
+      <RevealHeading className="mb-6.5">
+        <SectionHeading label="Каталог" title="Категорії товарів" id="cats-title" />
+      </RevealHeading>
 
       <RiseList className="grid grid-cols-2 gap-grid lg:grid-cols-4">
         {categories.map((c, i) => (
@@ -34,8 +31,10 @@ export function Categories({ label = "Каталог" }: { label?: string }) {
               />
               <span aria-hidden="true" className="absolute inset-x-0 top-1/2 bottom-0 bg-linear-to-t from-coal/90 from-10% to-transparent" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3 sm:p-[clamp(16px,1.6vw,24px)]">
-                <h3 className="text-[15px] min-[400px]:text-[17px] sm:text-[length:clamp(1.25rem,1.75vw,1.6875rem)]">{c.title}</h3>
-                <span className="grid size-8.5 shrink-0 place-items-center rounded-full border border-cream/40 bg-chip transition-colors duration-300 group-hover:bg-white group-hover:text-ink sm:size-10">
+                <h3 className="sm:font-display sm:font-normal text-[15px] min-[400px]:text-[17px] sm:text-[length:clamp(1.25rem,1.75vw,1.6875rem)]">
+                  {c.title}
+                </h3>
+                <span className="grid size-8.5 shrink-0 place-items-center rounded-full border border-cream/40 bg-chip transition-colors duration-300 group-hover:bg-bright group-hover:text-on-bright sm:size-10">
                   <Icon
                     name="arrowRight"
                     size={18}

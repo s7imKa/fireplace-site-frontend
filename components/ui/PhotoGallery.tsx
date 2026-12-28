@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { InViewGroup, RevealCard } from "@/components/ui/ScrollReveal";
+import { RiseCard, RiseList } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/format";
 
 export interface GalleryPhoto {
@@ -25,14 +25,11 @@ export function PhotoGallery({ photos, layout = "grid" }: { photos: GalleryPhoto
 
   return (
     <>
-      <InViewGroup
-        as="ul"
-        step={0.08}
-        amount={0.1}
+      <RiseList
         className={cn("grid grid-cols-2 gap-grid lg:grid-cols-4", mosaic && "auto-rows-[clamp(190px,21vw,310px)]")}
       >
         {photos.map((p, i) => (
-          <RevealCard key={p.title} className={cn(mosaic && i === 0 && "col-span-2 sm:row-span-2")}>
+          <RiseCard key={p.title} index={i} className={cn(mosaic && i === 0 && "col-span-2 sm:row-span-2")}>
             <button
               type="button"
               data-theme="dark"
@@ -53,17 +50,17 @@ export function PhotoGallery({ photos, layout = "grid" }: { photos: GalleryPhoto
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-coal/95 from-25% to-transparent p-3.5 pt-12.5 sm:px-5.5 sm:pt-15 sm:pb-5">
                 {p.text ? (
                   <>
-                    <span className="block text-lg leading-[1.14] font-light tracking-[-0.02em] sm:text-[19px]">{p.title}</span>
-                    <span className="mt-1 block text-sm leading-[1.4] text-sand sm:text-[14.5px]">{p.text}</span>
+                    <span className="block text-lg leading-[1.14] font-medium tracking-[-0.01em]">{p.title}</span>
+                    <span className="mt-1 block text-sm leading-[1.4] text-sand sm:text-[15px]">{p.text}</span>
                   </>
                 ) : (
-                  <span className="block text-sm leading-[1.4] sm:text-[15.5px]">{p.title}</span>
+                  <span className="block text-sm leading-[1.4] sm:text-[15px]">{p.title}</span>
                 )}
               </span>
             </button>
-          </RevealCard>
+          </RiseCard>
         ))}
-      </InViewGroup>
+      </RiseList>
       <Viewer photos={photos} index={open} onIndex={setOpen} />
     </>
   );
@@ -154,8 +151,8 @@ function Viewer({
           </div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-6 py-4.5">
             <div className="min-w-0 flex-1" aria-live="polite">
-              <h3 className="text-[19px]">{photo.title}</h3>
-              {photo.text && <p className="mt-1 text-[14.5px] text-muted">{photo.text}</p>}
+              <h3 className="text-lg">{photo.title}</h3>
+              {photo.text && <p className="mt-1 text-[15px] text-muted">{photo.text}</p>}
               {photo.href && <ArrowLink href={photo.href}>До каталогу</ArrowLink>}
             </div>
             <button type="button" aria-label="Попереднє фото" onClick={() => step(-1)} className={cn(round, "bg-bright text-on-bright hover:bg-bright-hover")}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   MotionConfig,
   motion,
@@ -9,76 +9,15 @@ import {
   useScroll,
   useTransform,
   type MotionStyle,
-  type MotionValue,
   type Variants,
 } from "motion/react";
 import Link from "next/link";
-import { InViewGroup, RevealCard } from "@/components/ui/ScrollReveal";
+import { DURATION, RISE, ease, useCurtain } from "@/components/ui/ScrollReveal";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
-const ease = [0.22, 0.61, 0.36, 1] as const;
-
-/** Умови ефекту «шторки» (паралакс Hero, підйом карток): lg і висота від 44rem. */
-const CURTAIN_QUERY = "(min-width: 1024px) and (min-height: 44rem)";
-const subscribeCurtain = (cb: () => void) => {
-  const mq = window.matchMedia(CURTAIN_QUERY);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-};
-const useCurtain = () =>
-  useSyncExternalStore(subscribeCurtain, () => window.matchMedia(CURTAIN_QUERY).matches, () => false);
-
-
 /** Частка швидкості скролу, з якою Hero «відстає» від сторінки: рухається на 40% швидкості. */
 const HERO_LAG = 0.6;
-
-/** Прогрес появи списку карток: 0 → верх біля низу екрана, 1 → низ біля низу екрана. */
-const ListProgress = createContext<MotionValue<number> | null>(null);
-
-/**
- * Список карток, що «збирається» під час прокрутки: кожна наступна картка (RiseCard) стартує нижче
- * й доїжджає трохи пізніше. На мобільних або з reduced motion — звичайна поява при вході в кадр.
- */
-export function RiseList({ className, children }: { className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-
-  return (
-    <div ref={ref}>
-      <ListProgress.Provider value={scrollYProgress}>
-        <InViewGroup as="ul" step={0.1} amount={0.2} className={className}>
-          {children}
-        </InViewGroup>
-      </ListProgress.Provider>
-    </div>
-  );
-}
-
-export function RiseCard({ index, className, children }: { index: number; className?: string; children: ReactNode }) {
-  const progress = useContext(ListProgress);
-  const curtain = useCurtain();
-  const reduce = useReducedMotion();
-  const fallbackProgress = useTransform(() => 0);
-  const y = useTransform(progress ?? fallbackProgress, [0, 0.7 + index * 0.08], [70 + index * 35, 0]);
-  const animated = curtain && !reduce && !!progress;
-  // Чи була картка вже в режимі прокрутки. Після переходу на вужчий екран (поворот планшета, зміна вікна)
-  // RevealCard монтується заново, а батьківська InViewGroup (once) вже відіграла появу —
-  // без initial={false} картка лишилася б у стані hidden (opacity 0)
-  const [wasAnimated, setWasAnimated] = useState(false);
-  if (animated && !wasAnimated) setWasAnimated(true);
-  if (!animated)
-    return (
-      <RevealCard className={className} initial={wasAnimated ? false : undefined}>
-        {children}
-      </RevealCard>
-    );
-  return (
-    <motion.li style={{ y }} className={className}>
-      {children}
-    </motion.li>
-  );
-}
 
 /**
  * Сцена «займання»: фон повільно наближається з темряви.
@@ -149,12 +88,12 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
 /** Чіткий напрямок руху: знизу вгору або зліва направо, без розмиття. */
 const items: Record<"up" | "left", Variants> = {
   up: {
-    hidden: { opacity: 0, y: 36 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.75, ease } },
+    hidden: { opacity: 0, y: RISE },
+    show: { opacity: 1, y: 0, transition: { duration: DURATION, ease } },
   },
   left: {
     hidden: { opacity: 0, x: -24 },
-    show: { opacity: 1, x: 0, transition: { duration: 0.75, ease } },
+    show: { opacity: 1, x: 0, transition: { duration: DURATION, ease } },
   },
 };
 
@@ -221,6 +160,15 @@ export function RevealButtons({ className, children }: { className?: string; chi
   );
 }
 
+/** Скляний блок-посилання в Reveal: поява і згасання при скролі — на самому елементі, тож backdrop-blur працює. */
+export function RevealLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return (
+    <MotionLink href={href} variants={items.up} className={`${className ?? ""} [filter:opacity(var(--hero-fade,1))]`}>
+      {children}
+    </MotionLink>
+  );
+}
+
 /** Кнопка-посилання з власною появою (opacity на самому елементі не заважає його backdrop-blur). */
 export function RevealButton({
   href,
@@ -242,7 +190,7 @@ export function RevealButton({
       className={`${buttonClass({ variant, className })} group [filter:opacity(var(--hero-fade,1))]`}
     >
       {children}
-      {arrow && <Icon name="arrowUpRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+      {arrow && <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
     </MotionLink>
   );
 }
@@ -280,15 +228,16 @@ export function HeroTitle({
     <motion.h1
       id={id}
       variants={{ hidden: {}, show: { transition: { delayChildren: stagger(0.08) } } }}
-      className="font-extralight tracking-[-0.01em]"
+      className="tracking-[-0.02em]"
     >
       <motion.span
         variants={word}
-        className="-ml-[0.05em] block text-[length:clamp(4.25rem,min(9.4vw,17vh),9.25rem)] leading-none tracking-[-0.045em]"
+        className="-ml-[0.06em] block text-[length:clamp(3.5rem,min(7.2vw,13vh),7.25rem)] leading-none tracking-[-0.035em]"
       >
         {lead}
       </motion.span>{" "}
-      <span className="mt-3 block text-[length:clamp(1.5rem,2.35vw,2.25rem)] leading-tight">
+      {/* before: м’яка тінь під рядком — приглушує світлу смугу подіуму на фото */}
+      <span className="relative mt-3 block w-fit text-[length:clamp(1.625rem,min(2.5vw,4.6vh),2.5rem)] leading-tight before:absolute before:-inset-x-[12%] before:-inset-y-[90%] before:-z-10 before:bg-[radial-gradient(closest-side,rgb(12_8_6/0.8),rgb(12_8_6/0.55)_50%,transparent)] max-sm:before:hidden">
         {words.map((w, i) => (
           <span key={i}>
             <motion.span variants={word} className="inline-block">

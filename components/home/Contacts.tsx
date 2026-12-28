@@ -14,7 +14,7 @@ export function Contacts() {
     <RequestPanel
       id="contacts"
       label="Контакти"
-      title="Зв’яжіться з нами — ми допоможемо обрати"
+      title="Зв’яжіться з нами — ми допоможемо обрати"
       text="Розкажіть про приміщення та ваші побажання — порадимо обладнання і зорієнтуємо щодо монтажу."
       formTitle="Замовити дзвінок"
       formText="Залиште ім’я та телефон — ми зателефонуємо й допоможемо з вибором."
@@ -22,17 +22,17 @@ export function Contacts() {
     >
       <ul className="mt-8.5">
         {rows.map((r) => (
-          <li key={r.value} className="grid grid-cols-[28px_1fr] gap-3.5 border-t border-cream-line py-4">
+          <li key={r.value} className="relative grid grid-cols-[28px_1fr] gap-3.5 border-t border-cream-line py-4">
             <Icon name={r.icon} size={22} className="mt-[3px]" />
             <div>
               <a
                 href={r.href}
-                className="text-lg font-semibold underline-offset-4 hover:underline"
+                className="text-lg font-semibold after:absolute after:inset-0 underline-offset-4 hover:underline"
                 {...(r.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
               >
                 {r.value}
               </a>
-              <span className="block text-[14.5px] text-ink-soft">{r.label}</span>
+              <span className="block text-[15px] text-ink-soft">{r.label}</span>
             </div>
           </li>
         ))}

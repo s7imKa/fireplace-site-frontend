@@ -62,7 +62,7 @@ export const works: { illustrative: boolean; items: Work[] } = {
   items: [
     { title: "Камінна топка у кам’яному порталі", image: "/images/scenes/fire-portal.jpg" },
     { title: "Камін у вітальні з панорамними вікнами", image: "/images/scenes/lake-house.jpg" },
-    { title: "Монтаж димохідної системи", image: "/images/scenes/installer.jpg" },
+    { title: "Камін у стилі лофт", image: "/images/scenes/loft.jpg" },
     { title: "Кутовий камін з дровником", image: "/images/scenes/corner.jpg" },
     { title: "Пристінна топка в мінімалістичному інтер’єрі", image: "/images/scenes/modern.jpg" },
   ],

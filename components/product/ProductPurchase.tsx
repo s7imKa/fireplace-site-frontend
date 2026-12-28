@@ -25,7 +25,7 @@ export function ProductPurchase({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-end gap-3">
-        <p className="text-[length:clamp(1.9375rem,3vw,2.75rem)] leading-none tracking-[-0.02em] whitespace-nowrap tabular-nums">{formatPrice(product.price)}</p>
+        <p className="text-[length:clamp(1.9375rem,3vw,2.75rem)] leading-none font-display tracking-[-0.015em] whitespace-nowrap">{formatPrice(product.price)}</p>
         {product.oldPrice && <p className="pb-1 text-ink-soft line-through">{formatPrice(product.oldPrice)}</p>}
       </div>
 
@@ -54,7 +54,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         </span>
         <span className="flex-1">
           <span className="block font-semibold">Додати професійний монтаж</span>
-          <span className="mt-[3px] block text-[14.5px] leading-[1.45] text-ink-soft">
+          <span className="mt-[3px] block text-[15px] leading-[1.45] text-ink-soft">
             Вартість залежить від приміщення та димоходу — менеджер розрахує її після консультації.
           </span>
         </span>
@@ -82,7 +82,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             <Icon name="close" />
           </button>
           <p className="text-[15px] text-muted">Консультація</p>
-          <h2 className="mt-2 pr-10 text-[26px]">{product.name}</h2>
+          <h2 className="mt-2 pr-10 text-[26px] font-normal">{product.name}</h2>
           <p className="mt-3 mb-6 text-muted">Залиште ім’я та телефон — спеціаліст передзвонить і відповість на питання щодо моделі та монтажу.</p>
           {consult && <CallbackForm submitLabel="Отримати консультацію" />}
         </div>

@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="m-[clamp(8px,1vw,16px)] mt-section rounded-block border border-line bg-footer pt-[clamp(36px,4vw,60px)] pb-8 text-bright">
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-6 pb-[clamp(36px,4vw,60px)]">
-          <p className="max-w-[24em] text-[length:clamp(1.5rem,2.6vw,2.375rem)] leading-[1.2] font-light tracking-[-0.02em] text-balance">
+          <p className="max-w-[24em] text-[length:clamp(1.5rem,2.6vw,2.375rem)] leading-[1.2] font-display tracking-[-0.015em] text-balance">
             Підберемо камін і змонтуємо його під ключ
           </p>
           <ButtonLink href="/montazh#order" arrow>
@@ -61,14 +61,17 @@ export function Footer() {
           <FooterCol title="Контакти" className="col-span-2 lg:col-span-1">
             <FooterLink href={site.phoneHref}>{site.phone}</FooterLink>
             <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-            <li className="py-[5px]">{site.address}</li>
-            <li className="py-[5px]">{site.hours}</li>
+            <li className="flex min-h-9 items-center pointer-coarse:min-h-11">{site.address}</li>
+            <li className="flex min-h-9 items-center pointer-coarse:min-h-11">{site.hours}</li>
           </FooterCol>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2.5 border-t border-line pt-5.5 text-sm text-muted">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-5.5 text-sm text-muted">
           <p>© {year} FireHome. Усі права захищено.</p>
           <p>Ціни на сайті вказані в гривнях.</p>
+          <a href="#" className="inline-flex min-h-11 items-center text-bright transition-colors hover:text-accent">
+            Вгору ↑
+          </a>
         </div>
       </div>
     </footer>
@@ -79,7 +82,7 @@ function FooterCol({ title, className, children }: { title: string; className?: 
   return (
     <div className={className}>
       <h3 className="mb-2.5 text-[15px] font-normal tracking-normal text-muted">{title}</h3>
-      <ul className="text-[15.5px]">{children}</ul>
+      <ul className="text-[15px]">{children}</ul>
     </div>
   );
 }
@@ -87,7 +90,7 @@ function FooterCol({ title, className, children }: { title: string; className?: 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="inline-block py-[5px] transition-colors hover:text-accent">
+      <Link href={href} className="inline-flex min-h-9 items-center pointer-coarse:min-h-11 transition-colors hover:text-accent">
         {children}
       </Link>
     </li>

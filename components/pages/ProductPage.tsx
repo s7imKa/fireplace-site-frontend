@@ -1,9 +1,20 @@
 import Image from "next/image";
 import { getCategory } from "@/lib/data/categories";
 import { getProduct, getSimilarProducts } from "@/lib/data/products";
+import { site } from "@/lib/site";
+import { Icon } from "@/components/ui/Icon";
 import { Breadcrumbs, SectionHeading, StockStatus, sectionHead } from "@/components/ui/Primitives";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
-import { InViewGroup, RevealCard } from "@/components/ui/ScrollReveal";
+import {
+  InViewGroup,
+  ParallaxPhoto,
+  RevealHeading,
+  RevealMask,
+  RevealText,
+  RiseBlock,
+  RiseCard,
+  RiseList,
+} from "@/components/ui/ScrollReveal";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { ProductTabs } from "@/components/product/ProductTabs";
@@ -14,13 +25,12 @@ export function ProductPage({ slug }: { slug: string }) {
   if (!product) return <NotFoundBlock />;
   const cat = getCategory(product.category)!;
 
-  const facts = [
-    ...product.specs.slice(0, 4),
-    { label: "Доставка", value: "по Україні" },
-    // Строки гарантії в демо-даних не підтверджені — не показуємо їх, доки немає реальних умов продавця
-    { label: "Гарантія", value: "уточнюйте у менеджера" },
-    { label: "Монтаж", value: "під ключ" },
-  ];
+  const { warranty } = site.facts;
+
+  const services = [
+    { icon: "truck", text: "Доставка по Україні" },
+    { icon: "wrench", text: warranty ? `Монтаж під ключ, гарантія на роботи ${warranty}` : "Монтаж під ключ" },
+  ] as const;
 
   return (
     <div className="wrap pt-22 lg:pt-28">
@@ -37,67 +47,82 @@ export function ProductPage({ slug }: { slug: string }) {
         <ProductGallery images={product.images} name={product.name} />
 
         <div className="min-w-0 bg-cream p-[clamp(24px,3.2vw,50px)] text-ink">
-          <div className="flex flex-wrap items-center gap-3 text-ink-soft">
-            {cat.short}
-            {product.badge && <span className="rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">{product.badge}</span>}
-          </div>
-          <h1 className="mt-2 mb-3.5 text-[length:clamp(2.0625rem,3.6vw,3.375rem)] tracking-[-0.03em]">{product.name}</h1>
+          {product.badge && (
+            <span className="mb-3 inline-block rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">{product.badge}</span>
+          )}
+          <h1 className="mb-3.5 text-[length:clamp(1.75rem,2.9vw,2.875rem)] tracking-[-0.02em]">{product.name}</h1>
           <div className="mb-6 flex flex-wrap gap-x-5.5 gap-y-1.5 text-[15px]">
             <StockStatus inStock={product.inStock} onCream />
-            <span className="text-ink-soft">Виробник: {product.manufacturer ?? "уточнюйте у менеджера"}</span>
+            {product.manufacturer && <span className="text-ink-soft">Виробник: {product.manufacturer}</span>}
           </div>
 
           <ProductPurchase product={product} />
 
           <dl className="mt-5.5 grid grid-cols-2 gap-x-6.5">
-            {facts.map((f) => (
+            {product.specs.slice(0, 4).map((f) => (
               <div key={f.label} className="border-t border-cream-line py-[11px]">
                 <dt className="text-sm text-ink-soft">{f.label}</dt>
-                <dd className="text-[15.5px] font-semibold">{f.value}</dd>
+                <dd className="text-[15px] font-semibold">{f.value}</dd>
               </div>
             ))}
           </dl>
+          <ul className="space-y-2.5 border-t border-cream-line pt-4 text-[15px]">
+            {services.map((s) => (
+              <li key={s.icon} className="flex items-center gap-3">
+                <Icon name={s.icon} size={20} className="shrink-0" />
+                {s.text}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <section aria-label="Про модель" className="mt-section">
-        <span className="section-label mb-5.5">Про модель</span>
-        <ProductTabs product={product} />
+      <section aria-labelledby="about-title" className="mt-section">
+        <RevealHeading className="mb-6.5">
+          <SectionHeading label="Про модель" title="Опис і характеристики" id="about-title" />
+        </RevealHeading>
+        <RiseBlock>
+          <ProductTabs product={product} />
+        </RiseBlock>
       </section>
 
       {/* Зв’язок магазину з монтажем */}
-      <section
-        aria-labelledby="product-install-title"
-        data-theme="dark"
-        className="relative isolate mt-section overflow-hidden rounded-card border border-line px-panel py-[clamp(32px,6vw,90px)] text-white"
-      >
-        <Image src="/images/scenes/fire-hands.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_40%]" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-coal/95 from-25% to-coal/75 sm:to-coal/35" />
-        <SectionHeading
-          large
-          label="Монтаж під ключ"
-          id="product-install-title"
-          title={`Встановимо ${cat.accusative} з дотриманням вимог безпеки`}
-          className="max-w-[45rem]"
-        />
-        <p className="mt-4 mb-6.5 max-w-[32em] text-sand">Виїзд на об’єкт, підбір димоходу, монтаж і перший розпал — однією командою.</p>
-        <ButtonLink href="/montazh#order" arrow>
-          Замовити монтаж
-        </ButtonLink>
+      <section aria-labelledby="product-install-title" data-theme="dark" className="mt-section">
+        <RiseBlock className="relative isolate overflow-hidden rounded-card border border-line px-panel py-[clamp(32px,6vw,90px)] text-white">
+          <ParallaxPhoto className="-z-10">
+            <Image src="/images/scenes/fire-hands.jpg" alt="" fill sizes="100vw" className="object-cover object-[50%_40%]" />
+          </ParallaxPhoto>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-coal/95 from-25% to-coal/75 sm:to-coal/35" />
+          <SectionHeading
+            large
+            label="Монтаж під ключ"
+            id="product-install-title"
+            title={`Встановимо ${cat.accusative} з дотриманням вимог безпеки`}
+            className="max-w-[45rem]"
+          />
+          <p className="mt-4 mb-6.5 max-w-[32em] text-sand">Виїзд на об’єкт, підбір димоходу, монтаж і перший розпал — однією командою.</p>
+          <ButtonLink href="/montazh#order" arrow>
+            Замовити монтаж
+          </ButtonLink>
+        </RiseBlock>
       </section>
 
       <section aria-labelledby="similar-title" className="mt-section">
-        <div className={sectionHead}>
-          <SectionHeading id="similar-title" label="Каталог" title="Схожі товари" />
-          <ArrowLink href={`/catalog/${cat.slug}`}>Усі {cat.title.toLowerCase()}</ArrowLink>
-        </div>
-        <InViewGroup as="ul" amount={0.2} className="grid grid-cols-2 gap-grid lg:grid-cols-4">
-          {getSimilarProducts(product).map((p) => (
-            <RevealCard key={p.slug}>
-              <ProductCard product={p} className="h-full" />
-            </RevealCard>
-          ))}
+        <InViewGroup className={sectionHead}>
+          <RevealMask>
+            <SectionHeading id="similar-title" label="Каталог" title="Схожі товари" />
+          </RevealMask>
+          <RevealText>
+            <ArrowLink href={`/catalog/${cat.slug}`}>Усі {cat.title.toLowerCase()}</ArrowLink>
+          </RevealText>
         </InViewGroup>
+        <RiseList className="grid grid-cols-2 gap-grid lg:grid-cols-4">
+          {getSimilarProducts(product).map((p, i) => (
+            <RiseCard key={p.slug} index={i}>
+              <ProductCard product={p} className="h-full" />
+            </RiseCard>
+          ))}
+        </RiseList>
       </section>
     </div>
   );

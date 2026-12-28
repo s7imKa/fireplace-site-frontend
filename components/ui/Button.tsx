@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-5 text-[14.5px] whitespace-nowrap",
+  sm: "min-h-11 px-5 text-[15px] whitespace-nowrap",
   md: "min-h-[50px] px-6.5 text-[15px] whitespace-nowrap",
   icon: "size-11 shrink-0 p-0",
 };
@@ -78,7 +78,7 @@ export function ArrowLink({ href, children, className }: { href: string; childre
   return (
     <Link
       href={href}
-      className={cn("group inline-flex min-h-11 items-center gap-2.5 text-[15.5px] font-semibold whitespace-nowrap", className)}
+      className={cn("group inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold whitespace-nowrap", className)}
     >
       {children}
       <Icon name="arrowRight" size={20} className="transition-transform duration-200 group-hover:translate-x-1" />

@@ -28,7 +28,7 @@ export function Hero() {
             className="object-cover object-[60%_50%] brightness-[1.18] sm:object-[62%_50%]"
           />
           <div className="absolute inset-0 bg-linear-to-b from-coal/60 via-transparent via-65% to-coal sm:hidden" />
-          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(12_8_6/0.55),transparent_46%),linear-gradient(0deg,rgb(12_8_6/0.6),transparent_40%,transparent_82%,rgb(12_8_6/0.6))] sm:block" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(12_8_6/0.85),rgb(12_8_6/0.55)_24%,transparent_54%,transparent_80%,rgb(12_8_6/0.45)),linear-gradient(0deg,rgb(12_8_6/0.6),transparent_40%,transparent_82%,rgb(12_8_6/0.6))] sm:block" />
         </div>
       }
     >
@@ -37,7 +37,7 @@ export function Hero() {
         <Reveal step={0.2} className="min-w-0">
           {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
           <div className="opacity-(--hero-fade)">
-            <HeroTitle id="hero-title" lead="Каміни," words={subtitle} />
+            <HeroTitle id="hero-title" lead="Каміни" words={subtitle} />
           </div>
           <RevealButtons className="mt-7.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <RevealButton href="/catalog" arrow>
@@ -49,12 +49,12 @@ export function Hero() {
             </RevealButton>
           </RevealButtons>
           <div className="opacity-(--hero-fade)">
-            <RevealItem className="mt-6 sm:mt-7">
-              <ul aria-label="Категорії товарів" className="flex flex-wrap text-[13px] tracking-[0.06em] uppercase sm:text-[13.5px] sm:tracking-[0.11em]">
+            <RevealItem className="mt-7 max-sm:hidden">
+              <ul aria-label="Категорії товарів" className="flex flex-wrap text-sm tracking-[0.11em] uppercase">
                 {categories.map((c) => (
                   <li
                     key={c.slug}
-                    className="flex items-center not-last:after:mx-2.5 not-last:after:size-1 not-last:after:rounded-full not-last:after:bg-white/80 sm:not-last:after:mx-4"
+                    className="flex items-center not-last:after:mx-4 not-last:after:size-1 not-last:after:rounded-full not-last:after:bg-white/80"
                   >
                     <Link
                       href={`/catalog/${c.slug}`}
@@ -70,16 +70,15 @@ export function Hero() {
         </Reveal>
 
         {featured && featuredType && (
-          <Reveal delay={0.9} className="opacity-(--hero-fade)">
-            <RevealItem>
-              <OfferCard
-                href={`/product/${featured.slug}`}
-                image="/images/scenes/topky.jpg"
-                eyebrow={featuredType}
-                title={featured.name.replace(`${featuredType} `, "")}
-                note={formatPrice(featured.price)}
-              />
-            </RevealItem>
+          // Без opacity на обгортках: картка скляна, як і кнопка вище
+          <Reveal delay={0.9} className="shrink-0">
+            <OfferCard
+              href={`/product/${featured.slug}`}
+              image={featured.images[0]}
+              eyebrow={featuredType}
+              title={featured.name.replace(`${featuredType} `, "")}
+              note={formatPrice(featured.price)}
+            />
           </Reveal>
         )}
       </div>

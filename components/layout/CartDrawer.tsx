@@ -35,7 +35,7 @@ export function CartDrawer() {
         )}
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-3">
-          <h2 className="text-[26px]">
+          <h2 className="text-[26px] font-normal">
             Кошик {cart.count > 0 && `(${cart.count})`}
           </h2>
           <button onClick={cart.close} aria-label="Закрити" className="grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
@@ -46,7 +46,7 @@ export function CartDrawer() {
         {cart.lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <Icon name="cart" size={44} strokeWidth={1.1} className="text-accent" />
-            <p className="mt-4 text-[21px] font-medium">Кошик порожній</p>
+            <p className="mt-4 text-xl font-medium">Кошик порожній</p>
             <p className="mt-2 max-w-[20em] text-muted">Оберіть камін, піч чи біокамін у нашому каталозі.</p>
             <ButtonLink href="/catalog" className="mt-6" arrow>
               До каталогу
@@ -61,7 +61,7 @@ export function CartDrawer() {
                     <Image src={l.product.images[0]} alt="" fill sizes="84px" className="object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={`/product/${l.slug}`} onClick={cart.close} className="block text-[15.5px] leading-[1.3] font-semibold transition-colors hover:text-accent">
+                    <Link href={`/product/${l.slug}`} onClick={cart.close} className="block text-[15px] leading-[1.3] font-semibold transition-colors hover:text-accent">
                       {l.product.name}
                     </Link>
                     {l.withInstallation && (
@@ -81,7 +81,7 @@ export function CartDrawer() {
             <div className="max-h-[60%] overflow-y-auto border-t border-line px-6 py-5">
               <div className="mb-4 flex items-baseline justify-between">
                 <span className="text-muted">Разом</span>
-                <span className="text-[28px] tracking-[-0.02em] tabular-nums">{formatPrice(cart.total)}</span>
+                <span className="font-display text-[28px] tracking-[-0.015em]">{formatPrice(cart.total)}</span>
               </div>
               {/* Поки бекенд не приймає замовлення, оформлення йде через заявку на дзвінок */}
               {checkout ? (

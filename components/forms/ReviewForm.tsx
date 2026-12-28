@@ -57,7 +57,7 @@ export function ReviewForm() {
   if (status === "done") {
     return (
       <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
-        <p className="text-[19px] font-semibold">Дякуємо за відгук!</p>
+        <p className="text-lg font-semibold">Дякуємо за відгук!</p>
         <p>Він з’явиться на сайті після перевірки.</p>
       </div>
     );
@@ -131,7 +131,7 @@ export function ReviewForm() {
           minLength={10}
           maxLength={1000}
         />
-        <span className="justify-self-end text-[13px] font-normal text-muted tabular-nums">{text.length} / 1000</span>
+        <span className="justify-self-end text-sm font-normal text-muted tabular-nums">{text.length} / 1000</span>
       </label>
 
       {errors.length > 0 && (
@@ -145,7 +145,7 @@ export function ReviewForm() {
       <Button type="submit" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : "Надіслати відгук"}
       </Button>
-      <p className="text-[13.5px] leading-[1.45] text-muted">Відгук з’явиться на сайті після перевірки модератором.</p>
+      <p className="text-sm leading-[1.45] text-muted">Відгук з’явиться на сайті після перевірки модератором.</p>
     </form>
   );
 }

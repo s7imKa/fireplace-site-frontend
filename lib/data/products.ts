@@ -159,11 +159,14 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
-/** Характеристики одним рядком для картки: «12 кВт · ККД 78% · димохід 200 мм» */
+/** Характеристики для картки: main — «12 кВт · ККД 78%», flue — «димохід 200 мм» */
 export const getBrief = (p: Product) => {
   const value = (label: string) => p.specs.find((x) => x.label === label)?.value;
   const flue = value("Діаметр димоходу");
-  return [value("Потужність"), `ККД ${value("ККД")}`, flue ? `димохід ${flue}` : "димохід не потрібен"].join(" · ");
+  return {
+    main: `${value("Потужність")} · ККД ${value("ККД")}`,
+    flue: flue ? `димохід ${flue}` : "димохід не потрібен",
+  };
 };
 
 export const getProductsByCategory = (cat?: string) =>

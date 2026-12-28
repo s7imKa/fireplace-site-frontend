@@ -4,7 +4,7 @@ export const THEME_KEY = "theme";
 export const DEFAULT_THEME: Theme = "dark";
 
 /** Колір панелі браузера. Збігається з --night у app/globals.css */
-export const THEME_COLORS: Record<Theme, string> = { dark: "#0b0d0f", light: "#f6f0e8" };
+export const THEME_COLORS: Record<Theme, string> = { dark: "#0e0b09", light: "#f6f0e8" };
 
 /** Виконується під час розбору HTML, до першого малювання: збережена тема вмикається без спалаху темної */
 export const themeScript = `(function(){try{if(localStorage.getItem("${THEME_KEY}")==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="${THEME_COLORS.light}"}}catch(e){}})()`;

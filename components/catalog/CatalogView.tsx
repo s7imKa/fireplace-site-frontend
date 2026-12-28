@@ -7,6 +7,7 @@ import { getProductsByCategory, type Product } from "@/lib/data/products";
 import { cn, plural } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
+import { InViewCard } from "@/components/ui/ScrollReveal";
 import { ProductCard } from "@/components/product/ProductCard";
 
 type Sort = "popular" | "price-asc" | "price-desc" | "name";
@@ -22,7 +23,8 @@ const POWER = [
   { id: "p3", label: "10–15 кВт", min: 10.01, max: 15 },
   { id: "p4", label: "Понад 15 кВт", min: 15.01, max: Infinity },
 ];
-const PAGE = 8;
+/** Ділиться на 2 і 3 колонки: останній ряд без дірок */
+const PAGE = 12;
 
 interface Filters {
   priceFrom: string;
@@ -132,7 +134,7 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
 
         {list.length === 0 ? (
           <div className="rounded-card border border-line bg-panel px-6 py-[clamp(40px,7vw,90px)] text-center">
-            <h2 className="text-[26px]">За цими фільтрами нічого не знайдено</h2>
+            <h2 className="text-[26px] font-normal">За цими фільтрами нічого не знайдено</h2>
             <p className="mt-2.5 text-muted">Спробуйте змінити умови або скиньте фільтри.</p>
             <Button className="mt-6" onClick={() => setFilters(EMPTY)}>
               Скинути фільтри
@@ -142,9 +144,9 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
           <>
             <ul className="grid grid-cols-2 gap-grid xl:grid-cols-3">
               {list.slice(0, visible).map((p, i) => (
-                <li key={p.slug} className="animate-fade-up" style={{ animationDelay: `${(i % PAGE) * 40}ms` }}>
+                <InViewCard key={p.slug} delay={(i % 3) * 0.1}>
                   <ProductCard product={p} priority={i < 3} className="h-full" />
-                </li>
+                </InViewCard>
               ))}
             </ul>
             {visible < list.length && (
@@ -176,7 +178,7 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
           )}
         >
           <div className="flex items-center justify-between px-5 pt-5 pb-2">
-            <h2 className="text-[26px]">Фільтри</h2>
+            <h2 className="text-[26px] font-normal">Фільтри</h2>
             <button onClick={() => setDrawer(false)} aria-label="Закрити" className="grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
               <Icon name="close" />
             </button>
@@ -254,11 +256,11 @@ function FilterPanel({
 
       <div className="rounded-control bg-cream p-5 text-ink">
         <p className="font-semibold">Не знаєте, що обрати?</p>
-        <p className="mt-1.5 mb-3.5 text-[14.5px] leading-normal text-ink-soft">Підкажемо модель під площу та інтер’єр.</p>
+        <p className="mt-1.5 mb-3.5 text-[15px] leading-normal text-ink-soft">Підкажемо модель під площу та інтер’єр.</p>
         {/* Не ButtonLink: довгий напис має переноситися у вузькій колонці */}
         <Link
           href="/#contacts"
-          className="grid min-h-11 place-items-center rounded-control bg-ink px-3.5 py-2 text-center text-[14.5px] leading-[1.45] font-medium text-white transition-colors hover:bg-ink-hover"
+          className="grid min-h-11 place-items-center rounded-control bg-ink px-3.5 py-2 text-center text-[15px] leading-[1.45] font-medium text-white transition-colors hover:bg-ink-hover"
         >
           Отримати консультацію
         </Link>
@@ -278,7 +280,7 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 
 function Check({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: React.ReactNode }) {
   return (
-    <label className="flex cursor-pointer items-center min-h-10 gap-3 text-[15.5px] select-none">
+    <label className="flex cursor-pointer items-center min-h-10 gap-3 text-[15px] select-none">
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cn(

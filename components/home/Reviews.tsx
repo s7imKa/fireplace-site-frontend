@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeading, sectionHead } from "@/components/ui/Primitives";
 import { ReviewForm } from "@/components/forms/ReviewForm";
 import { cn, plural } from "@/lib/format";
+import { InViewGroup, RevealMask, RevealText, RiseBlock } from "@/components/ui/ScrollReveal";
 import { useScrollStrip } from "@/components/ui/useScrollStrip";
 
 /**
@@ -24,13 +25,13 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
     <section aria-labelledby="reviews-title" className="mt-section">
       {reviews.length > 0 ? (
         <>
-          <div className={sectionHead}>
-            <div>
+          <InViewGroup className={sectionHead}>
+            <RevealMask>
               <SectionHeading label="Відгуки клієнтів" title="Що кажуть про FireHome" id="reviews-title" />
               {average !== null && (
                 <div className="mt-5 flex items-center gap-4">
                   {/* Для зчитувачів оцінку озвучують зірки поруч */}
-                  <p aria-hidden="true" className="text-[44px] leading-none font-extralight tracking-[-0.03em] tabular-nums">
+                  <p aria-hidden="true" className="text-[44px] leading-none font-display tracking-[-0.02em]">
                     {average.toLocaleString("uk-UA", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                   </p>
                   <div>
@@ -41,8 +42,8 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                   </div>
                 </div>
               )}
-            </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            </RevealMask>
+            <RevealText className="flex shrink-0 flex-wrap items-center gap-2">
               {scrollable && (
                 <>
                   <Button variant="outline" size="icon" aria-label="Попередні відгуки" disabled={start} onClick={() => go(-1)}>
@@ -56,27 +57,29 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               <Button size="sm" aria-haspopup="dialog" onClick={() => setFormOpen(true)}>
                 Залишити відгук
               </Button>
-            </div>
-          </div>
+            </RevealText>
+          </InViewGroup>
 
-          <ul
-            ref={track}
-            onScroll={onScroll}
-            tabIndex={0}
-            aria-label="Відгуки клієнтів"
-            className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth rounded-card motion-reduce:scroll-auto"
-          >
-            {reviews.map((r, idx) => (
-              <li
-                key={idx}
-                className="flex shrink-0 basis-[85%] snap-start flex-col rounded-card border border-line bg-panel p-6 sm:basis-[calc((100%-1rem)/2)] sm:p-7 lg:basis-[calc((100%-2rem)/3)]"
-              >
-                <Stars rating={r.rating} />
-                <ClampedText text={r.text} className="mt-4 mb-6" clamp="line-clamp-5" />
-                <Author review={r} />
-              </li>
-            ))}
-          </ul>
+          <RiseBlock>
+            <ul
+              ref={track}
+              onScroll={onScroll}
+              tabIndex={0}
+              aria-label="Відгуки клієнтів"
+              className="no-scrollbar relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth rounded-card motion-reduce:scroll-auto"
+            >
+              {reviews.map((r, idx) => (
+                <li
+                  key={idx}
+                  className="flex shrink-0 basis-[85%] snap-start flex-col rounded-card border border-line bg-panel p-6 sm:basis-[calc((100%-1rem)/2)] sm:p-7 lg:basis-[calc((100%-2rem)/3)]"
+                >
+                  <Stars rating={r.rating} />
+                  <ClampedText text={r.text} className="mt-4 mb-6" clamp="line-clamp-5" />
+                  <Author review={r} />
+                </li>
+              ))}
+            </ul>
+          </RiseBlock>
 
           {/* Позиція стрічки: показує, скільки відгуків ще попереду */}
           {scrollable && (
@@ -89,7 +92,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           )}
         </>
       ) : (
-        <div className="flex flex-col items-start justify-between gap-7.5 rounded-card border border-line bg-panel p-panel lg:flex-row lg:items-center">
+        <RiseBlock className="flex flex-col items-start justify-between gap-7.5 rounded-card border border-line bg-panel p-panel lg:flex-row lg:items-center">
           <div>
             <SectionHeading label="Відгуки клієнтів" title="Що кажуть про FireHome" id="reviews-title" />
             <p className="mt-3 max-w-[40em] text-muted">
@@ -99,7 +102,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           <Button aria-haspopup="dialog" onClick={() => setFormOpen(true)}>
             Залишити відгук
           </Button>
-        </div>
+        </RiseBlock>
       )}
 
       <ReviewDialog open={formOpen} onClose={() => setFormOpen(false)} />
@@ -136,7 +139,7 @@ function ReviewDialog({ open, onClose }: { open: boolean; onClose: () => void })
       <div className="p-[clamp(22px,4vw,36px)]">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id="review-dialog-title" className="text-[26px]">
+            <h2 id="review-dialog-title" className="text-[26px] font-normal">
               Залишити відгук
             </h2>
             <p className="mt-2.5 text-muted">Розкажіть, що купували або замовляли і як усе пройшло.</p>

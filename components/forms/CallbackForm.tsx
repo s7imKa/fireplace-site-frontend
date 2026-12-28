@@ -48,7 +48,7 @@ export function CallbackForm({
   if (status === "done") {
     return (
       <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
-        <p className="text-[19px] font-semibold">{successText}</p>
+        <p className="text-lg font-semibold">{successText}</p>
         <p>Менеджер зв’яжеться з вами найближчим часом.</p>
       </div>
     );
@@ -97,7 +97,7 @@ export function CallbackForm({
       <Button type="submit" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : submitLabel}
       </Button>
-      <p className="text-[13.5px] leading-[1.45] text-muted">
+      <p className="text-sm leading-[1.45] text-muted">
         Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.
       </p>
     </form>

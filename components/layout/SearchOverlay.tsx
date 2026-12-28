@@ -81,7 +81,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                       <Image src={p.images[0]} alt="" fill sizes="60px" className="object-cover" />
                     </span>
                     <span className="flex-1">{p.name}</span>
-                    <span className="whitespace-nowrap tabular-nums">{formatPrice(p.price)}</span>
+                    <span className="whitespace-nowrap">{formatPrice(p.price)}</span>
                   </Link>
                 </li>
               ))}

@@ -1,9 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { RevealLink } from "@/components/home/HeroMotion";
 import { Icon } from "./Icon";
 
-/** Картка-посилання у правому нижньому куті першого екрана. */
+/**
+ * Картка-посилання у правому нижньому куті першого екрана: напівпрозоре матове скло поверх фото.
+ * Має стояти в Reveal: з'являється через RevealLink, щоб не вимикався backdrop-blur.
+ */
 export function OfferCard({
   href,
   image,
@@ -18,33 +21,39 @@ export function OfferCard({
   note?: ReactNode;
 }) {
   return (
-    <div className="relative shrink-0">
-      <Link
-        href={href}
-        className="group relative flex h-42.5 w-full items-end gap-2.5 overflow-hidden rounded-card border border-white/55 bg-coal p-4 text-white transition-colors hover:border-white sm:size-54"
-      >
+    <RevealLink
+      href={href}
+      className="group flex w-full shrink-0 items-center gap-3.5 rounded-[18px] border border-white/12 bg-[#3a2a20]/30 p-2 pr-5 text-white backdrop-blur-lg transition-colors duration-300 hover:border-white/30 sm:w-auto"
+    >
+      {/* Заокруглення концентричне: 18px картки мінус 8px відступу */}
+      <span className="relative size-15 shrink-0 overflow-hidden rounded-[10px]">
+        {/* Кадр наближено до вогню: у малому розмірі ціле фото зливається в темну пляму */}
         <Image
           src={image}
           alt=""
           fill
           loading="eager"
-          sizes="(min-width:640px) 216px, 100vw"
-          className="object-cover object-[50%_34%] transition-transform duration-600 group-hover:scale-105 sm:object-center"
+          sizes="160px"
+          className="origin-[54%_52%] scale-220 object-cover"
         />
-        <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-coal/95 from-24% via-coal/55 via-46% to-transparent to-72%" />
-        <span className="relative flex-1 text-sm leading-[1.35] text-sand">
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base leading-snug font-medium">{title}</span>
+        <span className="mt-0.5 flex flex-wrap gap-x-2 text-sm leading-snug text-sand">
           {eyebrow}
-          <span className="block text-base font-medium text-white">{title}</span>
-          {note}
+          {note && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">{note}</span>
+            </>
+          )}
         </span>
-        <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink">
-          <Icon
-            name="arrowRight"
-            size={17}
-            className="transition-transform duration-300 group-hover:-rotate-45"
-          />
-        </span>
-      </Link>
-    </div>
+      </span>
+      <Icon
+        name="arrowRight"
+        size={18}
+        className="ml-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+    </RevealLink>
   );
 }

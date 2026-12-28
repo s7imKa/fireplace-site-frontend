@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 
-/** Номер і підпис секції над заголовком. Колір успадковує від поверхні: працює на темному і кремовому. */
+/** Підпис секції над заголовком. Колір успадковує від поверхні: працює на темному і кремовому. */
 export function SectionHeading({
   label,
   title,
@@ -44,7 +44,7 @@ export function StockStatus({ inStock, onCream }: { inStock?: boolean; onCream?:
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Навігаційний ланцюжок" className="text-[14.5px] text-sand/85">
+    <nav aria-label="Навігаційний ланцюжок" className="text-[15px] text-sand/85">
       <ol className="flex flex-wrap gap-x-2.5 gap-y-1">
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-2.5">

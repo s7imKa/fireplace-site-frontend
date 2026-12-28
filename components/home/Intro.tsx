@@ -2,13 +2,13 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { ArrowLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { InViewGroup, RevealCard, RevealMask, RevealText } from "@/components/ui/ScrollReveal";
+import { ParallaxPhoto, RevealHeading } from "@/components/ui/ScrollReveal";
 
 const { warranty } = site.facts;
 
-const benefits: { icon: IconName; title: string; text: string; id?: string }[] = [
+const benefits: { icon: IconName; title: string; text: string }[] = [
   { icon: "search", title: "Допомога у виборі", text: "Підберемо модель під ваш простір і бюджет." },
-  { icon: "truck", title: "Доставка", text: "Привеземо обладнання по всій Україні.", id: "delivery" },
+  { icon: "truck", title: "Доставка", text: "Привеземо обладнання по всій Україні." },
   {
     icon: "wrench",
     title: "Монтаж під ключ",
@@ -22,44 +22,38 @@ export function Intro() {
     <section aria-labelledby="intro-title" className="relative z-10 rounded-t-block bg-night pt-section">
       <div className="wrap grid gap-grid lg:grid-cols-[1fr_1.3fr]">
         <div className="flex min-w-0 flex-col justify-between gap-8.5">
-          <InViewGroup>
-            <RevealMask>
-              <span className="section-label">Про нас</span>
-              <h2 id="intro-title" className="mt-4.5 max-w-[13em] pb-1 text-[length:clamp(1.75rem,2.9vw,2.75rem)] leading-[1.18]">
-                Підбираємо вогонь, який стає частиною вашого дому.
-              </h2>
-            </RevealMask>
-          </InViewGroup>
+          <RevealHeading>
+            <span className="section-label">Про нас</span>
+            <h2 id="intro-title" className="mt-4.5 max-w-[13em] pb-1 text-[length:clamp(1.75rem,2.9vw,2.75rem)] leading-[1.18]">
+              Підбираємо вогонь, який стає частиною вашого дому.
+            </h2>
+          </RevealHeading>
 
-          <div className="rounded-card bg-cream p-[clamp(22px,2.3vw,36px)] text-ink">
-            <h3 className="text-[length:clamp(1.3125rem,1.7vw,1.625rem)]">Від заміру до першого розпалу</h3>
-            <InViewGroup as="ul" className="mt-6.5 mb-4.5 grid gap-5 sm:grid-cols-3">
+          <div className="rounded-card border border-line bg-panel p-[clamp(22px,2.3vw,36px)]">
+            <h3 className="font-display font-normal text-[length:clamp(1.3125rem,1.7vw,1.625rem)]">Від заміру до першого розпалу</h3>
+            <ul className="mt-6.5 mb-4.5 grid gap-5 sm:grid-cols-3">
               {benefits.map((b) => (
-                <RevealCard key={b.title} className="grid grid-cols-[28px_1fr] gap-x-3.5 sm:block">
-                  <Icon name={b.icon} size={28} strokeWidth={1.2} className="row-span-2" />
-                  <h4 id={b.id} className="mt-[3px] mb-1.5 text-[15.5px] leading-[1.3] font-medium sm:mt-3.5">
-                    {b.title}
-                  </h4>
-                  <p className="text-[14.5px] leading-normal text-ink-soft">{b.text}</p>
-                </RevealCard>
+                <li key={b.title} className="grid grid-cols-[28px_1fr] gap-x-3.5 sm:block">
+                  <Icon name={b.icon} size={28} strokeWidth={1.2} className="row-span-2 text-accent" />
+                  <h4 className="mt-[3px] mb-1.5 text-[15px] leading-[1.3] font-medium sm:mt-3.5">{b.title}</h4>
+                  <p className="text-[15px] leading-normal text-muted">{b.text}</p>
+                </li>
               ))}
-            </InViewGroup>
-            <InViewGroup>
-              <RevealText>
-                <ArrowLink href="/#contacts">Безкоштовна консультація</ArrowLink>
-              </RevealText>
-            </InViewGroup>
+            </ul>
+            <ArrowLink href="/#contacts">Безкоштовна консультація</ArrowLink>
           </div>
         </div>
 
         <div className="relative aspect-5/4 overflow-hidden rounded-block border border-line lg:aspect-auto lg:min-h-[clamp(420px,40vw,600px)]">
-          <Image
-            src="/images/scenes/stove-lounge.jpg"
-            alt="Піч із панорамним склом у темній вітальні"
-            fill
-            sizes="(min-width:1024px) 56vw, 100vw"
-            className="object-cover"
-          />
+          <ParallaxPhoto>
+            <Image
+              src="/images/scenes/stove-lounge.jpg"
+              alt="Піч із панорамним склом у темній вітальні"
+              fill
+              sizes="(min-width:1024px) 56vw, 100vw"
+              className="object-cover"
+            />
+          </ParallaxPhoto>
         </div>
       </div>
     </section>

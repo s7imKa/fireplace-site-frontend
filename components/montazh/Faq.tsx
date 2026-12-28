@@ -19,7 +19,7 @@ export function Faq() {
                 aria-expanded={isOpen}
                 aria-controls={`faq-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-5 py-5.5 text-left text-[17px] leading-[1.3] font-medium tracking-normal transition-colors hover:text-accent sm:text-[19px]"
+                className="flex w-full items-center justify-between gap-5 py-5.5 text-left text-lg leading-[1.3] font-medium tracking-normal transition-colors hover:text-accent"
               >
                 {item.q}
                 <Icon name="plus" size={20} className={cn("shrink-0 transition-transform duration-300", isOpen && "rotate-45")} />
