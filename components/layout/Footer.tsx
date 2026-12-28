@@ -97,7 +97,7 @@ function EmberEdge() {
         ))}
       </div>
       {/* Іскри вилітають із жару й гаснуть невисоко над вугіллям. Колір вогняний в обох темах */}
-      <div className="absolute inset-x-0 bottom-1/4 h-80 [--accent:var(--flame)] [--ember-rise:0.3] sm:[--ember-rise:0.55] [--ember-size:1.8]">
+      <div className="absolute inset-x-0 bottom-1/4 h-80 [--accent:var(--flame)] [--ember-rise:0.3] sm:[--ember-rise:0.55]">
         <Embers />
       </div>
     </div>

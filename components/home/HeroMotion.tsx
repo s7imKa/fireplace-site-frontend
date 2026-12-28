@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   MotionConfig,
   motion,
@@ -23,14 +23,30 @@ const HERO_LAG = 0.6;
  * Сцена «займання»: фон повільно наближається з темряви.
  * При скролі — ефект «шторки»: на desktop Hero прокручується повільніше за сторінку (паралакс),
  * наступна секція наїжджає на нього, а сам Hero на всю ширину темнішає.
+ * На телефоні й планшеті замість паралакса Hero прилипає (sticky), і секція накриває його: це робить сам браузер,
+ * тож рух не смикається при прокрутці пальцем.
  * Обгортка Hero + шторки має обрізати вміст (overflow-clip), щоб зсунутий Hero не виходив за її межі.
- * Reduced motion: паралакс вимкнений, лишається лише затемнення.
+ * Reduced motion: паралакс і прилипання вимкнені, лишається лише затемнення.
  */
 export function HeroScene({ media, children }: { media: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   // Чи активна шторка (desktop)
   const curtain = useCurtain();
   const reduce = useReducedMotion();
+  const pinned = !curtain && !reduce;
+  // Hero, вищий за екран, спершу докручується до свого низу і лише тоді прилипає — інакше низ сховався б під шторкою
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !pinned) return;
+    const observer = new ResizeObserver(() => {
+      el.style.top = `min(0px, calc(100svh - ${el.offsetHeight}px))`;
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      el.style.top = "";
+    };
+  }, [pinned]);
   // Hero стоїть на самому верху, тому 0 → верх сторінки.
   // Зі шторкою 1 → низ секції-шторки дійшов до низу екрана (прокручено на її висоту),
   // разом із дугою. Без шторки 1 → прокручено на висоту Hero.
@@ -56,7 +72,7 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
         ref={ref}
         aria-labelledby="hero-title"
         data-header-solid-after
-        className="relative isolate bg-night text-white"
+        className={`${pinned ? "sticky" : "relative"} isolate bg-night text-white`}
       >
         <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden bg-coal">
           <div className="absolute inset-0 -z-10">

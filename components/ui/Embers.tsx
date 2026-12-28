@@ -18,7 +18,7 @@ const sparks = [
   [97, 5, 3, 12, -12, -80, 580],
 ];
 
-/** Тихі іскри над вогнем: на фото й над футером. Висоту польоту змінює --ember-rise, розмір — --ember-size. Лише декор: при reduced motion приховані. */
+/** Тихі іскри над вогнем: на фото й над футером. Висоту польоту змінює --ember-rise. Лише декор: при reduced motion приховані. */
 export function Embers() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-0 overflow-hidden will-change-transform motion-reduce:hidden">
@@ -30,8 +30,8 @@ export function Embers() {
             {
               left: `${left}%`,
               bottom: `${bottom}%`,
-              width: `calc(${size}px * var(--ember-size, 1))`,
-              height: `calc(${size}px * var(--ember-size, 1))`,
+              width: size,
+              height: size,
               animationDuration: `${duration}s`,
               animationDelay: `${delay}s`,
               "--drift": `${drift}px`,
