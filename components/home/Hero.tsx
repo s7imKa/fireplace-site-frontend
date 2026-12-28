@@ -33,7 +33,7 @@ export function Hero() {
       }
     >
       {/* Перший екран трохи вищий за вікно: нижні 10svh — запас фото під «шторку» */}
-      <div className="wrap flex flex-col justify-end gap-7 pt-77.5 pb-6 sm:min-h-[110svh] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pt-32 sm:pb-[calc(10svh+28px)]">
+      <div className="wrap flex flex-col justify-end gap-7 pt-77.5 pb-16 sm:min-h-[110svh] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pt-32 sm:pb-[calc(10svh+28px)]">
         <Reveal step={0.2} className="min-w-0">
           {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
           <div className="opacity-(--hero-fade)">

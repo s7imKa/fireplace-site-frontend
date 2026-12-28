@@ -58,7 +58,7 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
         data-header-solid-after
         className="relative isolate bg-night text-white"
       >
-        <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden rounded-b-block bg-coal">
+        <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden bg-coal">
           <div className="absolute inset-0 -z-10">
             <motion.div
               initial={{ scale: 1.14, filter: "brightness(0.35)" }}

@@ -5,6 +5,7 @@ import { SectionHeading, sectionHead } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { PageHero, pageHeroTitle } from "@/components/ui/PageHero";
+import { BurntEdge } from "@/components/ui/BurntEdge";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { InViewGroup, ParallaxPhoto, RevealHeading, RevealMask, RevealText, RiseBlock } from "@/components/ui/ScrollReveal";
 import { Reveal, RevealButton, RevealButtons, RevealItem } from "@/components/home/HeroMotion";
@@ -74,7 +75,8 @@ export function MontazhPage() {
         </PageHero>
 
         {/* ЩО МОНТУЄМО: «шторка», тому має власний фон і z-index */}
-        <section aria-labelledby="mz-services" className="relative z-10 rounded-t-block bg-night pt-section">
+        <section aria-labelledby="mz-services" className="relative z-10 bg-night pt-section">
+          <BurntEdge />
           <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.16fr] lg:gap-grid">
             <div className="lg:py-2.5">
               <RevealHeading>

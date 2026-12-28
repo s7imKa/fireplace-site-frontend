@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { ArrowLink } from "@/components/ui/Button";
+import { BurntEdge } from "@/components/ui/BurntEdge";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ParallaxPhoto, RevealHeading } from "@/components/ui/ScrollReveal";
 
@@ -19,7 +20,8 @@ const benefits: { icon: IconName; title: string; text: string }[] = [
 /** «Про нас». Перша секція після Hero: наїжджає на нього «шторкою», тому має власний фон і z-index. */
 export function Intro() {
   return (
-    <section aria-labelledby="intro-title" className="relative z-10 rounded-t-block bg-night pt-section">
+    <section aria-labelledby="intro-title" className="relative z-10 bg-night pt-section">
+      <BurntEdge />
       <div className="wrap grid gap-grid lg:grid-cols-[1fr_1.3fr]">
         <div className="flex min-w-0 flex-col justify-between gap-8.5">
           <RevealHeading>

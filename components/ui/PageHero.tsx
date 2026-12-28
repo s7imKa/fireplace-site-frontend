@@ -36,7 +36,7 @@ export function PageHero({
     return (
       <HeroScene media={media}>
         {/* Як на головній: нижні 10svh — запас фото під «шторку» */}
-        <div className={cn(content, "sm:min-h-[110svh] sm:pb-[calc(10svh+28px)]", className)}>{children}</div>
+        <div className={cn(content, "max-sm:pb-16 sm:min-h-[110svh] sm:pb-[calc(10svh+28px)]", className)}>{children}</div>
       </HeroScene>
     );
 
