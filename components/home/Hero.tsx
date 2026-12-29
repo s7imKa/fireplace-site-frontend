@@ -25,7 +25,7 @@ export function Hero() {
             preload
             quality={90}
             sizes="(max-width: 640px) max(720px, 112vh), (max-aspect-ratio: 16/9) 196vh, 100vw"
-            className="object-cover object-[60%_50%] brightness-[1.18] sm:object-[62%_50%]"
+            className="object-cover object-[60%_50%] brightness-[1.04] sm:object-[62%_50%]"
           />
           <div className="absolute inset-x-0 top-0 -bottom-px bg-linear-to-b from-coal/60 via-transparent via-65% to-coal sm:hidden" />
           <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(12_8_6/0.85),rgb(12_8_6/0.55)_24%,transparent_54%,transparent_80%,rgb(12_8_6/0.45)),linear-gradient(0deg,rgb(12_8_6/0.6),transparent_40%,transparent_82%,rgb(12_8_6/0.6))] sm:block" />

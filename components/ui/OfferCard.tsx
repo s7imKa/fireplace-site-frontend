@@ -23,7 +23,7 @@ export function OfferCard({
   return (
     <RevealLink
       href={href}
-      className="group flex w-full shrink-0 items-center gap-3.5 rounded-[18px] border border-white/12 bg-[#3a2a20]/30 p-2 pr-5 text-white backdrop-blur-lg transition-colors duration-300 hover:border-white/30 sm:w-auto"
+      className="group flex w-full shrink-0 items-center gap-3.5 rounded-[18px] border border-white/12 bg-[#29231d]/30 p-2 pr-5 text-white backdrop-blur-lg transition-colors duration-300 hover:border-white/30 sm:w-auto"
     >
       {/* Заокруглення концентричне: 18px картки мінус 8px відступу */}
       <span className="relative size-15 shrink-0 overflow-hidden rounded-[10px]">

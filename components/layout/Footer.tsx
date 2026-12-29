@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="mt-section text-bright">
+    <footer className="mt-section text-snow">
       <EmberEdge />
       <div className="bg-footer pt-[clamp(20px,2.4vw,36px)] pb-8">
         <div className="wrap">
@@ -73,7 +73,7 @@ export function Footer() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-5.5 text-sm text-muted">
             <p>© {year} FireHome. Усі права захищено.</p>
             <p>Ціни на сайті вказані в гривнях.</p>
-            <a href="#" className="inline-flex min-h-11 items-center text-bright transition-colors hover:text-accent">
+            <a href="#" className="inline-flex min-h-11 items-center text-snow transition-colors hover:text-accent">
               Вгору ↑
             </a>
           </div>

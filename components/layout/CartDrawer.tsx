@@ -109,7 +109,7 @@ export function QtyControl({ value, onChange, size = "sm" }: { value: number; on
   const h = size === "lg" ? "h-[50px]" : "h-11";
   const w = size === "lg" ? "w-11" : "w-10";
   return (
-    <div className={cn("inline-flex items-center rounded-control border border-current/40", h)}>
+    <div className={cn("inline-flex items-center rounded-control", size === "lg" ? "bg-current/8" : "border border-current/40", h)}>
       <button type="button" aria-label="Зменшити кількість" onClick={() => onChange(Math.max(1, value - 1))} className={cn("grid h-full place-items-center rounded-control transition-opacity hover:opacity-65", w)}>
         <Icon name="minus" size={16} />
       </button>

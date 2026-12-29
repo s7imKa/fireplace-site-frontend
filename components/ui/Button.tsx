@@ -12,8 +12,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   light: "bg-bright text-on-bright hover:bg-bright-hover",
-  outline: "border border-bright/50 text-bright hover:border-bright hover:bg-bright/10",
-  dark: "bg-ink text-on-ink hover:bg-ink-hover",
+  outline: "border border-bright/50 text-snow hover:border-bright hover:bg-bright/10",
+  dark: "bg-bright text-on-bright hover:bg-bright-hover",
   outlineDark: "border border-ink/55 text-ink hover:border-ink hover:bg-ink/5",
 };
 

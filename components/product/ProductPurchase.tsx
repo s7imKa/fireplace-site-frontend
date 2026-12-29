@@ -39,8 +39,8 @@ export function ProductPurchase({ product }: { product: Product }) {
       {/* Опція монтажу */}
       <label
         className={cn(
-          "mt-4 flex cursor-pointer items-center gap-3.5 rounded-control border p-4.5 transition-colors",
-          install ? "border-ink" : "border-cream-line hover:border-ink/50",
+          "mt-4 flex cursor-pointer items-center gap-3.5 rounded-control p-4.5 transition-colors",
+          install ? "bg-ink/12" : "bg-ink/5 hover:bg-ink/8",
         )}
       >
         <input type="checkbox" checked={install} onChange={() => setInstall((v) => !v)} className="peer sr-only" />
@@ -60,7 +60,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         </span>
       </label>
 
-      <Button variant="outlineDark" className="mt-2.5 w-full" onClick={() => setConsult(true)}>
+      <Button variant="outlineDark" className="mt-2.5 w-full border-transparent! underline-offset-4 hover:underline" onClick={() => setConsult(true)}>
         Проконсультуватися
       </Button>
 

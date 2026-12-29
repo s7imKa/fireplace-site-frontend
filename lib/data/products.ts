@@ -42,7 +42,7 @@ const s = (power: number, eff: number, flue: string | null, weight: number): Spe
     { label: "Вага", value: `${weight} кг` },
   ];
 
-export const products: Product[] = [
+const items: Product[] = [
   {
     slug: "kaminna-topka-linea-70",
     name: "Камінна топка Linea 70",
@@ -156,6 +156,18 @@ export const products: Product[] = [
     warrantyMonths: 12,
   },
 ];
+
+// ДЕМО: додаткові фото-заглушки, щоб було видно гортання галереї. TODO: прибрати, коли будуть фото моделей.
+const scenes = (...names: string[]) => names.map((n) => `/images/scenes/${n}.jpg`);
+
+const demoPhotos: Record<CategorySlug, string[]> = {
+  topky: scenes("modern", "stone", "corner", "plaster", "loft"),
+  pechi: scenes("pechi", "stove-lounge", "lake-house", "country", "fire-hands"),
+  biokaminy: scenes("biokaminy", "plaster", "modern", "lake-house", "fire-portal"),
+  komplektuyuchi: scenes("komplektuyuchi", "installer", "fire-hands", "stone", "loft"),
+};
+
+export const products: Product[] = items.map((p) => ({ ...p, images: [...p.images, ...demoPhotos[p.category]] }));
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 

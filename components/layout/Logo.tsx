@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       aria-label="FireHome — на головну"
-      className={cn("inline-flex items-center gap-3 text-lg font-light tracking-[0.01em] text-bright sm:text-[22px]", className)}
+      className={cn("inline-flex items-center gap-3 text-lg font-light tracking-[0.01em] text-snow sm:text-[22px]", className)}
     >
       <svg viewBox="245 178 792 917" aria-hidden="true" className="h-[35px] w-[30px] shrink-0">
         <path

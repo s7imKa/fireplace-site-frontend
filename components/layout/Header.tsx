@@ -85,7 +85,7 @@ export function Header() {
         {...headerEntrance}
         // Прозорий хедер над фото лишається світлим по темному в обох темах (див. globals.css)
         data-over-hero={solid ? undefined : ''}
-        className='fixed inset-x-0 top-0 z-40 text-bright'>
+        className='fixed inset-x-0 top-0 z-40 text-snow'>
         {/* Шари фону лише плавно міняють прозорість; під суцільним хедером проступає теплий відблиск */}
         <div
           aria-hidden='true'
@@ -184,7 +184,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className='flex items-center justify-between py-3.5 text-[26px] font-light text-bright'
+                  className='flex items-center justify-between py-3.5 text-[26px] font-light text-snow'
                   style={{ transitionDelay: `${i * 30}ms` }}>
                   {item.label}
                   <Icon name='chevronRight' size={20} className='text-muted' />
@@ -210,7 +210,7 @@ export function Header() {
           <div className='mt-auto space-y-2 pt-10 text-sm text-muted'>
             <a
               href={site.phoneHref}
-              className='block text-lg font-semibold text-bright'>
+              className='block text-lg font-semibold text-snow'>
               {site.phone}
             </a>
             <p>{site.hours}</p>

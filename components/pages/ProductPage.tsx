@@ -43,10 +43,10 @@ export function ProductPage({ slug }: { slug: string }) {
         ]}
       />
 
-      <div className="mt-5.5 grid overflow-hidden rounded-block border border-line lg:grid-cols-[1.15fr_1fr]">
+      <div className="mt-5.5 grid gap-grid lg:grid-cols-2">
         <ProductGallery images={product.images} name={product.name} />
 
-        <div className="warm-panel min-w-0 p-[clamp(24px,3.2vw,50px)]">
+        <div className="warm-panel product-panel min-w-0 rounded-block p-[clamp(24px,3.2vw,50px)]">
           {product.badge && (
             <span className="mb-3 inline-block rounded-full bg-ink px-3 py-1 text-xs font-medium text-on-ink">{product.badge}</span>
           )}
@@ -58,15 +58,15 @@ export function ProductPage({ slug }: { slug: string }) {
 
           <ProductPurchase product={product} />
 
-          <dl className="mt-5.5 grid grid-cols-2 gap-x-6.5">
+          <dl className="mt-3 grid grid-cols-2 gap-x-6.5 border-t border-cream-line pt-2">
             {product.specs.slice(0, 4).map((f) => (
-              <div key={f.label} className="border-t border-cream-line py-[11px]">
+              <div key={f.label} className="py-[9px]">
                 <dt className="text-sm text-ink-soft">{f.label}</dt>
                 <dd className="text-[15px] font-semibold">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <ul className="space-y-2.5 border-t border-cream-line pt-4 text-[15px]">
+          <ul className="space-y-2.5 pt-3 text-[15px]">
             {services.map((s) => (
               <li key={s.icon} className="flex items-center gap-3">
                 <Icon name={s.icon} size={20} className="shrink-0" />
