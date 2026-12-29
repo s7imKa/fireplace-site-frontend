@@ -37,6 +37,8 @@ export const site = {
 
 export const mainNav = [
   { label: "Каталог", href: "/catalog" },
+  { label: "Інтер’єри", href: "/#interior" },
   { label: "Монтаж", href: "/montazh" },
+  { label: "Відгуки", href: "/#reviews" },
   { label: "Контакти", href: "/#contacts" },
 ];

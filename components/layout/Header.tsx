@@ -115,7 +115,7 @@ export function Header() {
           <Logo />
 
           <nav aria-label='Головна навігація' className='hidden lg:block'>
-            <ul className='flex gap-[clamp(20px,3.4vw,56px)] text-[15px]'>
+            <ul className='flex gap-[clamp(16px,1.8vw,40px)] text-[15px] whitespace-nowrap'>
               {mainNav.map(item => (
                 <li key={item.href}>
                   <Link
@@ -153,7 +153,7 @@ export function Header() {
                 </span>
               )}
             </IconBtn>
-            <div className='ml-2 hidden md:block'>
+            <div className='ml-2 hidden md:block lg:hidden xl:block'>
               <ButtonLink href='/montazh#order' size='sm'>
                 Замовити монтаж
               </ButtonLink>

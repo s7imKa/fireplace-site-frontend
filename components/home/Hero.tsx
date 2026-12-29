@@ -17,23 +17,23 @@ export function Hero() {
     <HeroScene
       media={
         // Mobile: фото лише зверху, текст під ним на темному тлі
-        <div className="absolute inset-x-0 top-0 h-100 sm:h-full">
+        <div className="absolute inset-x-0 top-0 h-[68svh] min-h-100 sm:h-full">
           <Image
             src="/images/scenes/hero-room.jpg"
             alt="Сучасний камін зі скляною топкою на кам’яному подіумі в темній вітальні"
             fill
             preload
             quality={90}
-            sizes="(max-width: 640px) 720px, (max-aspect-ratio: 16/9) 196vh, 100vw"
+            sizes="(max-width: 640px) max(720px, 112vh), (max-aspect-ratio: 16/9) 196vh, 100vw"
             className="object-cover object-[60%_50%] brightness-[1.18] sm:object-[62%_50%]"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-coal/60 via-transparent via-65% to-coal sm:hidden" />
+          <div className="absolute inset-x-0 top-0 -bottom-px bg-linear-to-b from-coal/60 via-transparent via-65% to-coal sm:hidden" />
           <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(12_8_6/0.85),rgb(12_8_6/0.55)_24%,transparent_54%,transparent_80%,rgb(12_8_6/0.45)),linear-gradient(0deg,rgb(12_8_6/0.6),transparent_40%,transparent_82%,rgb(12_8_6/0.6))] sm:block" />
         </div>
       }
     >
-      {/* Перший екран трохи вищий за вікно: нижні 10svh — запас фото під «шторку» */}
-      <div className="wrap flex flex-col justify-end gap-7 pt-77.5 pb-16 sm:min-h-[110svh] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pt-32 sm:pb-[calc(10svh+28px)]">
+      {/* Перший екран трохи вищий за вікно, щоб обвуглений край наступної секції не заходив у перший кадр. Від sm нижні 10svh — запас фото під «шторку» */}
+      <div className="wrap flex min-h-[calc(100svh+3rem)] flex-col justify-end gap-7 pt-24 pb-20 sm:min-h-[110svh] sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pt-32 sm:pb-[calc(10svh+28px)]">
         <Reveal step={0.2} className="min-w-0">
           {/* opacity-(--hero-fade): блоки гаснуть при прокрутці (див. HeroScene) */}
           <div className="opacity-(--hero-fade)">

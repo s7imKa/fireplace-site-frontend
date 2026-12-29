@@ -40,7 +40,7 @@ export function InteriorGallery({ items }: { items: InteriorSolution[] }) {
   useProgressThumb(track, scrollable);
 
   return (
-    <section aria-labelledby="interior-title" className="mt-section overflow-x-clip">
+    <section id="interior" aria-labelledby="interior-title" className="mt-section overflow-x-clip">
       <div className="wrap">
         <InViewGroup className="mb-6.5 flex items-end justify-between gap-6">
           <RevealMask>

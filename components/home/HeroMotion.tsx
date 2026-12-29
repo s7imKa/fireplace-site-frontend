@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   MotionConfig,
   motion,
@@ -12,7 +12,7 @@ import {
   type Variants,
 } from "motion/react";
 import Link from "next/link";
-import { DURATION, RISE, ease, useCurtain } from "@/components/ui/ScrollReveal";
+import { DURATION, RISE, ease } from "@/components/ui/ScrollReveal";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
@@ -21,46 +21,24 @@ const HERO_LAG = 0.6;
 
 /**
  * Сцена «займання»: фон повільно наближається з темряви.
- * При скролі — ефект «шторки»: на desktop Hero прокручується повільніше за сторінку (паралакс),
+ * При скролі — ефект «шторки», однаковий на телефоні й desktop: Hero прокручується повільніше за сторінку (паралакс),
  * наступна секція наїжджає на нього, а сам Hero на всю ширину темнішає.
- * На телефоні й планшеті замість паралакса Hero прилипає (sticky), і секція накриває його: це робить сам браузер,
- * тож рух не смикається при прокрутці пальцем.
  * Обгортка Hero + шторки має обрізати вміст (overflow-clip), щоб зсунутий Hero не виходив за її межі.
- * Reduced motion: паралакс і прилипання вимкнені, лишається лише затемнення.
+ * Reduced motion: паралакс вимкнений, лишається лише затемнення.
  */
 export function HeroScene({ media, children }: { media: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
-  // Чи активна шторка (desktop)
-  const curtain = useCurtain();
   const reduce = useReducedMotion();
-  // Reduced motion вимикає прилипання через CSS (motion-reduce:static): на сервері ця настройка невідома
-  const pinned = !curtain;
-  // Hero, вищий за екран, спершу докручується до свого низу і лише тоді прилипає — інакше низ сховався б під шторкою
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !pinned) return;
-    const observer = new ResizeObserver(() => {
-      el.style.top = `min(0px, calc(100svh - ${el.offsetHeight}px))`;
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      el.style.top = "";
-    };
-  }, [pinned]);
   // Hero стоїть на самому верху, тому 0 → верх сторінки.
-  // Зі шторкою 1 → низ секції-шторки дійшов до низу екрана (прокручено на її висоту),
-  // разом із дугою. Без шторки 1 → прокручено на висоту Hero.
+  // 1 → низ секції-шторки дійшов до низу екрана (прокручено на її висоту), разом із дугою.
   const { scrollY } = useScroll();
   // Паралакс: сцена зсувається вниз на 60% скролу, тож на екрані рухається на 40% швидкості
-  const parallaxY = useTransform(scrollY, (y) =>
-    curtain && !reduce ? Math.min(y, ref.current?.offsetHeight ?? y) * HERO_LAG : 0,
-  );
+  const parallaxY = useTransform(scrollY, (y) => (reduce ? 0 : Math.min(y, ref.current?.offsetHeight ?? y) * HERO_LAG));
   const scrollYProgress = useTransform(scrollY, (y) => {
     const el = ref.current;
     const h = el?.offsetHeight || 1;
-    const stickyRange = el?.parentElement ? el.parentElement.offsetHeight - h : 0;
-    const range = curtain && stickyRange > 0 ? stickyRange : h;
+    const curtainRange = el?.parentElement ? el.parentElement.offsetHeight - h : 0;
+    const range = curtainRange > 0 ? curtainRange : h;
     return Math.min(Math.max(y / range, 0), 1);
   });
   const dim = useTransform(scrollYProgress, [0, 1], [0, 0.65]);
@@ -73,7 +51,7 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
         ref={ref}
         aria-labelledby="hero-title"
         data-header-solid-after
-        className={`${pinned ? "sticky motion-reduce:static" : "relative"} isolate bg-night text-white`}
+        className="relative isolate bg-night text-white"
       >
         <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden bg-coal">
           <div className="absolute inset-0 -z-10">

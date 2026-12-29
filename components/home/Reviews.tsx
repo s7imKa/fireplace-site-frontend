@@ -22,7 +22,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
   const average = rated.length > 0 ? rated.reduce((sum, r) => sum + r.rating!, 0) / rated.length : null;
 
   return (
-    <section aria-labelledby="reviews-title" className="mt-section">
+    <section id="reviews" aria-labelledby="reviews-title" className="mt-section">
       {reviews.length > 0 ? (
         <>
           <InViewGroup className={sectionHead}>
