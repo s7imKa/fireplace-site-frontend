@@ -31,7 +31,7 @@ export function Categories() {
               />
               <span aria-hidden="true" className="absolute inset-x-0 top-1/2 bottom-0 bg-linear-to-t from-coal/90 from-10% to-transparent" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3 sm:p-[clamp(16px,1.6vw,24px)]">
-                <h3 className="sm:font-display sm:font-normal text-[15px] min-[400px]:text-[17px] sm:text-[length:clamp(1.25rem,1.75vw,1.6875rem)]">
+                <h3 className="text-[15px] min-[400px]:text-[17px] sm:text-[length:clamp(1.25rem,1.75vw,1.6875rem)]">
                   {c.title}
                 </h3>
                 <span className="grid size-8.5 shrink-0 place-items-center rounded-full border border-cream/40 bg-chip transition-colors duration-300 group-hover:bg-bright group-hover:text-on-bright sm:size-10">

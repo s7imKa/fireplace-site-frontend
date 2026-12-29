@@ -56,7 +56,7 @@ export function ReviewForm() {
 
   if (status === "done") {
     return (
-      <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
+      <div role="status" className="warm-panel rounded-control p-5.5">
         <p className="text-lg font-semibold">Дякуємо за відгук!</p>
         <p>Він з’явиться на сайті після перевірки.</p>
       </div>

@@ -50,7 +50,7 @@ export function PhotoGallery({ photos, layout = "grid" }: { photos: GalleryPhoto
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-coal/95 from-25% to-transparent p-3.5 pt-12.5 sm:px-5.5 sm:pt-15 sm:pb-5">
                 {p.text ? (
                   <>
-                    <span className="block text-lg leading-[1.14] font-medium tracking-[-0.01em]">{p.title}</span>
+                    <span className="block text-lg leading-[1.14] font-light tracking-[-0.02em]">{p.title}</span>
                     <span className="mt-1 block text-sm leading-[1.4] text-sand sm:text-[15px]">{p.text}</span>
                   </>
                 ) : (

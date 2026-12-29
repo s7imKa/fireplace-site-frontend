@@ -25,7 +25,7 @@ export function ProductPurchase({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-end gap-3">
-        <p className="text-[length:clamp(1.9375rem,3vw,2.75rem)] leading-none font-display tracking-[-0.015em] whitespace-nowrap">{formatPrice(product.price)}</p>
+        <p className="text-[length:clamp(1.9375rem,3vw,2.75rem)] leading-none tracking-[-0.02em] whitespace-nowrap">{formatPrice(product.price)}</p>
         {product.oldPrice && <p className="pb-1 text-ink-soft line-through">{formatPrice(product.oldPrice)}</p>}
       </div>
 
@@ -47,7 +47,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         <span
           className={cn(
             "grid size-5.5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent-deep",
-            install ? "border-ink bg-ink text-white" : "border-ink/60",
+            install ? "border-ink bg-ink text-on-ink" : "border-ink/60",
           )}
         >
           {install && <Icon name="check" size={13} strokeWidth={2.6} />}
@@ -82,7 +82,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             <Icon name="close" />
           </button>
           <p className="text-[15px] text-muted">Консультація</p>
-          <h2 className="mt-2 pr-10 text-[26px] font-normal">{product.name}</h2>
+          <h2 className="mt-2 pr-10 text-[26px]">{product.name}</h2>
           <p className="mt-3 mb-6 text-muted">Залиште ім’я та телефон — спеціаліст передзвонить і відповість на питання щодо моделі та монтажу.</p>
           {consult && <CallbackForm submitLabel="Отримати консультацію" />}
         </div>

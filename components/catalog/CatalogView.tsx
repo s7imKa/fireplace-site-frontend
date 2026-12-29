@@ -134,7 +134,7 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
 
         {list.length === 0 ? (
           <div className="rounded-card border border-line bg-panel px-6 py-[clamp(40px,7vw,90px)] text-center">
-            <h2 className="text-[26px] font-normal">За цими фільтрами нічого не знайдено</h2>
+            <h2 className="text-[26px]">За цими фільтрами нічого не знайдено</h2>
             <p className="mt-2.5 text-muted">Спробуйте змінити умови або скиньте фільтри.</p>
             <Button className="mt-6" onClick={() => setFilters(EMPTY)}>
               Скинути фільтри
@@ -178,7 +178,7 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
           )}
         >
           <div className="flex items-center justify-between px-5 pt-5 pb-2">
-            <h2 className="text-[26px] font-normal">Фільтри</h2>
+            <h2 className="text-[26px]">Фільтри</h2>
             <button onClick={() => setDrawer(false)} aria-label="Закрити" className="grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
               <Icon name="close" />
             </button>
@@ -254,13 +254,13 @@ function FilterPanel({
         </button>
       )}
 
-      <div className="rounded-control bg-cream p-5 text-ink">
+      <div className="warm-panel rounded-control p-5">
         <p className="font-semibold">Не знаєте, що обрати?</p>
         <p className="mt-1.5 mb-3.5 text-[15px] leading-normal text-ink-soft">Підкажемо модель під площу та інтер’єр.</p>
         {/* Не ButtonLink: довгий напис має переноситися у вузькій колонці */}
         <Link
           href="/#contacts"
-          className="grid min-h-11 place-items-center rounded-control bg-ink px-3.5 py-2 text-center text-[15px] leading-[1.45] font-medium text-white transition-colors hover:bg-ink-hover"
+          className="grid min-h-11 place-items-center rounded-control bg-ink px-3.5 py-2 text-center text-[15px] leading-[1.45] font-medium text-on-ink transition-colors hover:bg-ink-hover"
         >
           Отримати консультацію
         </Link>

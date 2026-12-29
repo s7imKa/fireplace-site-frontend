@@ -35,7 +35,7 @@ export function CartDrawer() {
         )}
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-3">
-          <h2 className="text-[26px] font-normal">
+          <h2 className="text-[26px]">
             Кошик {cart.count > 0 && `(${cart.count})`}
           </h2>
           <button onClick={cart.close} aria-label="Закрити" className="grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
@@ -81,7 +81,7 @@ export function CartDrawer() {
             <div className="max-h-[60%] overflow-y-auto border-t border-line px-6 py-5">
               <div className="mb-4 flex items-baseline justify-between">
                 <span className="text-muted">Разом</span>
-                <span className="font-display text-[28px] tracking-[-0.015em]">{formatPrice(cart.total)}</span>
+                <span className="text-[28px] tracking-[-0.02em] tabular-nums">{formatPrice(cart.total)}</span>
               </div>
               {/* Поки бекенд не приймає замовлення, оформлення йде через заявку на дзвінок */}
               {checkout ? (

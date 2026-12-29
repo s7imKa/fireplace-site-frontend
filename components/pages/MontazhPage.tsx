@@ -120,7 +120,7 @@ export function MontazhPage() {
             <ol className="grid gap-px overflow-hidden rounded-card border border-line bg-line-solid sm:grid-cols-2 lg:grid-cols-5">
               {stages.map((s, i) => (
                 <li key={s.title} className="bg-panel px-6 pt-6.5 pb-7.5 sm:last:col-span-2 lg:last:col-span-1">
-                  <span aria-hidden="true" className="text-[40px] leading-none font-display tracking-[-0.02em] text-accent">
+                  <span aria-hidden="true" className="text-[40px] leading-none font-extralight tracking-[-0.03em] text-accent">
                     {i + 1}
                   </span>
                   <h3 className="mt-5 mb-2 text-lg lg:mt-11">{s.title}</h3>
@@ -145,7 +145,7 @@ export function MontazhPage() {
                 />
               </ParallaxPhoto>
             </div>
-            <div className="min-w-0 bg-cream p-[clamp(26px,3.4vw,54px)] text-ink">
+            <div className="warm-panel min-w-0 p-[clamp(26px,3.4vw,54px)]">
               <SectionHeading label="Чому FireHome" id="mz-adv" title="Монтаж, якому можна довірити свій дім" className="mb-6.5" />
               <ul>
                 {advantages.map((a) => (

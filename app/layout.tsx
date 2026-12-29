@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Tenor_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,10 +7,7 @@ import { ScrollTop } from "@/components/layout/ScrollTop";
 import { DEFAULT_THEME, THEME_COLORS, themeScript } from "@/lib/theme";
 import "./globals.css";
 
-/** Текст, кнопки, форми */
-const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope", display: "swap" });
-/** Заголовки, логотип, великі ціни й цифри */
-const tenorSans = Tenor_Sans({ weight: "400", subsets: ["latin", "cyrillic"], variable: "--font-tenor-sans", display: "swap" });
+const onest = Onest({ subsets: ["latin", "cyrillic"], variable: "--font-onest", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +23,7 @@ export const viewport: Viewport = { themeColor: THEME_COLORS[DEFAULT_THEME] };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior: Next вимикає плавну прокрутку на час переходу. Без цього нова сторінка їде вниз, а не відкривається згори
-    <html lang="uk" data-scroll-behavior="smooth" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${manrope.variable} ${tenorSans.variable} h-full antialiased`}>
+    <html lang="uk" data-scroll-behavior="smooth" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${onest.variable} h-full antialiased`}>
       <body suppressHydrationWarning className="flex min-h-full flex-col bg-night text-snow">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <CartProvider>

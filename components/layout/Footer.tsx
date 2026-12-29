@@ -16,7 +16,7 @@ export function Footer() {
       <div className="bg-footer pt-[clamp(20px,2.4vw,36px)] pb-8">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-6 pb-[clamp(36px,4vw,60px)]">
-            <p className="max-w-[24em] text-[length:clamp(1.5rem,2.6vw,2.375rem)] leading-[1.2] font-display tracking-[-0.015em] text-balance">
+            <p className="max-w-[24em] text-[length:clamp(1.5rem,2.6vw,2.375rem)] leading-[1.2] font-light tracking-[-0.02em] text-balance">
               Підберемо камін і змонтуємо його під ключ
             </p>
             <ButtonLink href="/montazh#order" arrow>

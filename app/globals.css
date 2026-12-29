@@ -27,6 +27,7 @@
   --color-ink: var(--ink);
   --color-ink-hover: var(--ink-hover);
   --color-ink-soft: var(--ink-soft);
+  --color-on-ink: var(--on-ink);
   --color-selected: var(--selected);
   --color-on-selected: var(--on-selected);
   --color-accent: var(--accent);
@@ -38,9 +39,8 @@
 }
 
 @theme {
-  /* Типографіка: display — заголовки й великі цифри, sans — решта. Змінні задає next/font у app/layout.tsx */
-  --font-display: var(--font-tenor-sans), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Типографіка: змінну задає next/font у app/layout.tsx */
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --text-h2: clamp(1.6875rem, 2.8vw, 2.625rem);
   --text-h2--line-height: 1.16;
   --text-h2-lg: clamp(1.75rem, 3.2vw, 3rem);
@@ -139,12 +139,13 @@
     --on-bright: #1f1a17;
     --bright-hover: #ecdcc6;
 
-    /* Кремові панелі: текст на них темний в обох темах */
+    /* cream та ink — дрібні кремові акценти (бейдж, лічильник, аватар). Великі панелі — warm-panel нижче */
     --cream: #ecdcc6;
     --cream-line: rgb(40 28 20 / 0.18);
     --ink: #1f1a17;
     --ink-hover: #34302c;
     --ink-soft: #655a51;
+    --on-ink: #fff;
 
     /* Активна пігулка, позначений чекбокс */
     --selected: #ecdcc6;
@@ -205,28 +206,25 @@
   h1,
   h2,
   h3 {
-    line-height: 1.16;
-    text-wrap: balance;
-  }
-  h1,
-  h2 {
-    font-family: var(--font-display);
-    /* Tenor Sans має лише одне накреслення — 400 */
-    font-weight: 400;
+    font-weight: 300;
+    line-height: 1.14;
     letter-spacing: -0.02em;
-  }
-  /* Дрібні заголовки — шрифтом тексту: display призначений для великих кеглів */
-  h3 {
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
   /* Колір focus-контуру успадковується від найближчої поверхні */
   .bg-night,
   .bg-panel {
     --focus-color: var(--accent);
   }
-  .bg-cream {
-    --focus-color: var(--accent-deep);
+  /* Великі панелі темної теми: тепле темне тло замість кремового, тож текст, лінії й кнопки на них світлі */
+  html[data-theme="dark"] .warm-panel {
+    --warm: #33261d;
+    --cream-line: rgb(255 236 214 / 0.16);
+    --ink: #f6ece0;
+    --ink-hover: #ecdcc6;
+    --ink-soft: #b5a99c;
+    --on-ink: #1f1a17;
+    --accent-deep: #f0a35c;
   }
   :focus-visible {
     outline: 2px solid var(--focus-color);
@@ -273,6 +271,13 @@
   max-width: 1560px;
   margin-inline: auto;
   padding-inline: var(--spacing-side);
+}
+
+/* Виділена панель: у світлій темі кремова, у темній — тепла темно-коричнева (значення в base-шарі) */
+@utility warm-panel {
+  --focus-color: var(--accent-deep);
+  background-color: var(--warm, var(--cream));
+  color: var(--ink);
 }
 
 /* Підпис секції над заголовком */

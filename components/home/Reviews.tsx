@@ -31,7 +31,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               {average !== null && (
                 <div className="mt-5 flex items-center gap-4">
                   {/* Для зчитувачів оцінку озвучують зірки поруч */}
-                  <p aria-hidden="true" className="text-[44px] leading-none font-display tracking-[-0.02em]">
+                  <p aria-hidden="true" className="text-[44px] leading-none font-extralight tracking-[-0.03em] tabular-nums">
                     {average.toLocaleString("uk-UA", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                   </p>
                   <div>
@@ -139,7 +139,7 @@ function ReviewDialog({ open, onClose }: { open: boolean; onClose: () => void })
       <div className="p-[clamp(22px,4vw,36px)]">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 id="review-dialog-title" className="text-[26px] font-normal">
+            <h2 id="review-dialog-title" className="text-[26px]">
               Залишити відгук
             </h2>
             <p className="mt-2.5 text-muted">Розкажіть, що купували або замовляли і як усе пройшло.</p>

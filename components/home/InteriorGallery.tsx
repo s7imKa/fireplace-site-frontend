@@ -384,7 +384,7 @@ function InteriorViewer({
 
           <div className="wrap flex shrink-0 flex-col gap-5 py-5 sm:flex-row sm:items-end sm:justify-between lg:py-7">
             <div className="max-w-xl">
-              <h3 id="interior-viewer-title" className="font-display text-[26px] font-normal">
+              <h3 id="interior-viewer-title" className="text-[26px]">
                 {item.title}
               </h3>
               <p className="mt-1 text-[15px] text-muted">

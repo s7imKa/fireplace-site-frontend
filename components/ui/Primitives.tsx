@@ -29,7 +29,7 @@ export function SectionHeading({
 /** Рядок над секцією: заголовок ліворуч, дія чи пояснення праворуч */
 export const sectionHead = "mb-6.5 flex flex-col items-start gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-6";
 
-/** onCream — на кремовій панелі товару */
+/** onCream — на виділеній панелі товару (warm-panel) */
 export function StockStatus({ inStock, onCream }: { inStock?: boolean; onCream?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2 text-sm", onCream ? "text-ink" : "text-muted")}>

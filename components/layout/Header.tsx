@@ -184,7 +184,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className='flex items-center justify-between py-3.5 font-display text-[26px] text-bright'
+                  className='flex items-center justify-between py-3.5 text-[26px] font-light text-bright'
                   style={{ transitionDelay: `${i * 30}ms` }}>
                   {item.label}
                   <Icon name='chevronRight' size={20} className='text-muted' />

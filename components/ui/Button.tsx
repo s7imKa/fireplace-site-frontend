@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { Icon } from "./Icon";
 
-/** light і outline — на тлі сторінки та фото, колір залежить від теми; dark і outlineDark — на кремових панелях */
+/** light і outline — на тлі сторінки та фото, колір залежить від теми; dark і outlineDark — на виділених панелях (warm-panel) */
 type Variant = "light" | "outline" | "dark" | "outlineDark";
 type Size = "sm" | "md" | "icon";
 
@@ -13,7 +13,7 @@ const base =
 const variants: Record<Variant, string> = {
   light: "bg-bright text-on-bright hover:bg-bright-hover",
   outline: "border border-bright/50 text-bright hover:border-bright hover:bg-bright/10",
-  dark: "bg-ink text-white hover:bg-ink-hover",
+  dark: "bg-ink text-on-ink hover:bg-ink-hover",
   outlineDark: "border border-ink/55 text-ink hover:border-ink hover:bg-ink/5",
 };
 

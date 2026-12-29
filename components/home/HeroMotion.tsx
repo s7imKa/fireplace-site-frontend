@@ -33,7 +33,8 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
   // Чи активна шторка (desktop)
   const curtain = useCurtain();
   const reduce = useReducedMotion();
-  const pinned = !curtain && !reduce;
+  // Reduced motion вимикає прилипання через CSS (motion-reduce:static): на сервері ця настройка невідома
+  const pinned = !curtain;
   // Hero, вищий за екран, спершу докручується до свого низу і лише тоді прилипає — інакше низ сховався б під шторкою
   useEffect(() => {
     const el = ref.current;
@@ -72,7 +73,7 @@ export function HeroScene({ media, children }: { media: ReactNode; children: Rea
         ref={ref}
         aria-labelledby="hero-title"
         data-header-solid-after
-        className={`${pinned ? "sticky" : "relative"} isolate bg-night text-white`}
+        className={`${pinned ? "sticky motion-reduce:static" : "relative"} isolate bg-night text-white`}
       >
         <motion.div data-theme="dark" style={{ y: parallaxY }} className="relative isolate overflow-hidden bg-coal">
           <div className="absolute inset-0 -z-10">
@@ -244,11 +245,11 @@ export function HeroTitle({
     <motion.h1
       id={id}
       variants={{ hidden: {}, show: { transition: { delayChildren: stagger(0.08) } } }}
-      className="tracking-[-0.02em]"
+      className="font-extralight tracking-[-0.01em]"
     >
       <motion.span
         variants={word}
-        className="-ml-[0.06em] block text-[length:clamp(3.5rem,min(7.2vw,13vh),7.25rem)] leading-none tracking-[-0.035em]"
+        className="-ml-[0.05em] block text-[length:clamp(3.5rem,min(7.2vw,13vh),7.25rem)] leading-none tracking-[-0.045em]"
       >
         {lead}
       </motion.span>{" "}

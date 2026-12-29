@@ -25,13 +25,13 @@ export function InstallationPromo() {
           <Embers />
           {warranty && (
             <p className="absolute bottom-[calc(var(--spacing-panel)*0.8)] left-panel flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-white">
-              <span className="text-[length:clamp(2.125rem,3.8vw,3.625rem)] leading-none font-display tracking-[-0.02em]">{warranty}</span>{" "}
+              <span className="text-[length:clamp(2.125rem,3.8vw,3.625rem)] leading-none font-extralight tracking-[-0.03em]">{warranty}</span>{" "}
               гарантії на монтаж
             </p>
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col bg-cream p-panel text-ink">
+        <div className="warm-panel flex min-w-0 flex-col p-panel">
           <SectionHeading
             id="install-title"
             label={serviceArea ? `Монтаж під ключ · ${serviceArea}` : "Монтаж під ключ"}

@@ -46,9 +46,9 @@ export function ProductPage({ slug }: { slug: string }) {
       <div className="mt-5.5 grid overflow-hidden rounded-block border border-line lg:grid-cols-[1.15fr_1fr]">
         <ProductGallery images={product.images} name={product.name} />
 
-        <div className="min-w-0 bg-cream p-[clamp(24px,3.2vw,50px)] text-ink">
+        <div className="warm-panel min-w-0 p-[clamp(24px,3.2vw,50px)]">
           {product.badge && (
-            <span className="mb-3 inline-block rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">{product.badge}</span>
+            <span className="mb-3 inline-block rounded-full bg-ink px-3 py-1 text-xs font-medium text-on-ink">{product.badge}</span>
           )}
           <h1 className="mb-3.5 text-[length:clamp(1.75rem,2.9vw,2.875rem)] tracking-[-0.02em]">{product.name}</h1>
           <div className="mb-6 flex flex-wrap gap-x-5.5 gap-y-1.5 text-[15px]">

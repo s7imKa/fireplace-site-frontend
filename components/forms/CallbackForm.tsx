@@ -47,7 +47,7 @@ export function CallbackForm({
 
   if (status === "done") {
     return (
-      <div role="status" className="rounded-control bg-cream p-5.5 text-ink">
+      <div role="status" className="warm-panel rounded-control p-5.5">
         <p className="text-lg font-semibold">{successText}</p>
         <p>Менеджер зв’яжеться з вами найближчим часом.</p>
       </div>

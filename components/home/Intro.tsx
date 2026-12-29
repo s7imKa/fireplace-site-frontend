@@ -32,7 +32,7 @@ export function Intro() {
           </RevealHeading>
 
           <div className="rounded-card border border-line bg-panel p-[clamp(22px,2.3vw,36px)]">
-            <h3 className="font-display font-normal text-[length:clamp(1.3125rem,1.7vw,1.625rem)]">Від заміру до першого розпалу</h3>
+            <h3 className="text-[length:clamp(1.3125rem,1.7vw,1.625rem)]">Від заміру до першого розпалу</h3>
             <ul className="mt-6.5 mb-4.5 grid gap-5 sm:grid-cols-3">
               {benefits.map((b) => (
                 <li key={b.title} className="grid grid-cols-[28px_1fr] gap-x-3.5 sm:block">

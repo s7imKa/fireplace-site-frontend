@@ -30,8 +30,6 @@ export const site = {
     priceFrom: null as string | null,
     /** Тривалість монтажу, напр. "1–2 дні" */
     installTime: null as string | null,
-    /** Строк доставки, напр. "2–3 дні" */
-    deliveryTime: null as string | null,
     /** Як швидко передзвонюємо, напр. "15 хвилин" */
     callbackTime: null as string | null,
   },
@@ -40,6 +38,5 @@ export const site = {
 export const mainNav = [
   { label: "Каталог", href: "/catalog" },
   { label: "Монтаж", href: "/montazh" },
-  { label: "Доставка", href: "/#delivery" },
   { label: "Контакти", href: "/#contacts" },
 ];

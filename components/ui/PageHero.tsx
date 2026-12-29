@@ -48,4 +48,4 @@ export function PageHero({
   );
 }
 
-export const pageHeroTitle = "text-[length:clamp(2.375rem,5.2vw,5rem)] leading-[1.06] tracking-[-0.02em]";
+export const pageHeroTitle = "text-[length:clamp(2.375rem,5.2vw,5rem)] leading-[1.06] tracking-[-0.035em]";
