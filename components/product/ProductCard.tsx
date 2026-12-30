@@ -53,7 +53,6 @@ export function ProductCard({ product, priority, className }: { product: Product
             type="button"
             onClick={() => add(product.slug)}
             aria-label={`Купити ${product.name}`}
-            title="Купити"
             className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-line-strong text-bright transition-[background-color,color,border-color,translate] duration-200 hover:border-bright hover:bg-bright hover:text-on-bright active:translate-y-px sm:size-11.5"
           >
             <Icon name="cart" size={20} />

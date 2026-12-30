@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categories, getCategory } from "@/lib/data/categories";
-import { getProductsByCategory } from "@/lib/data/products";
+import { getProducts } from "@/lib/products";
 import { Breadcrumbs, SectionHeading, chipClass } from "@/components/ui/Primitives";
 import { PageHero, pageHeroTitle } from "@/components/ui/PageHero";
 import { Reveal, RevealItem } from "@/components/home/HeroMotion";
@@ -9,9 +9,9 @@ import { RequestPanel } from "@/components/forms/RequestPanel";
 import { Icon } from "@/components/ui/Icon";
 import { CatalogView } from "@/components/catalog/CatalogView";
 
-export function CatalogPage({ category }: { category?: string }) {
+export async function CatalogPage({ category }: { category?: string }) {
   const cat = category ? getCategory(category) : undefined;
-  const hasProducts = getProductsByCategory(cat?.slug).length > 0;
+  const hasProducts = (await getProducts()).some((p) => !cat || p.category === cat.slug);
   const title = cat?.title ?? "Каталог";
   const description =
     cat?.description ??

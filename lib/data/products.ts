@@ -13,16 +13,19 @@ export interface Spec {
 }
 
 export interface Product {
+  /** Є лише в товарів з API */
+  id?: string;
+  popular?: boolean;
   slug: string;
   name: string;
   category: CategorySlug;
   price: number;
   oldPrice?: number;
-  /** true — в наявності, false — під замовлення, undefined — невідомо */
-  inStock?: boolean;
+  /** true — в наявності, false — під замовлення */
+  inStock: boolean;
   manufacturer?: string;
   images: string[];
-  /** Перші 3 характеристики показуються у картці товару */
+  /** Перші 6 характеристик показуються на сторінці товару поруч із ціною */
   specs: Spec[];
   description: string;
   /** Комплектація. Якщо відсутня — вкладка показує підказку звернутися до менеджера */
@@ -137,7 +140,7 @@ const items: Product[] = [
     name: "Піч Cube 6",
     category: "pechi",
     price: 28000,
-    inStock: undefined,
+    inStock: false,
     images: ["/images/products/pich-cube-6.jpg"],
     specs: [...s(6, 75, "120 мм", 90)],
     powerKw: 6,
@@ -167,29 +170,37 @@ const demoPhotos: Record<CategorySlug, string[]> = {
   komplektuyuchi: scenes("komplektuyuchi", "installer", "fire-hands", "stone", "loft"),
 };
 
-export const products: Product[] = items.map((p) => ({ ...p, images: [...p.images, ...demoPhotos[p.category]] }));
+// ДЕМО: паливо й матеріал, щоб на сторінці товару було шість характеристик. TODO: замінити даними моделей.
+const demoExtra: Partial<Record<CategorySlug, [fuel: string, material: string]>> = {
+  topky: ["Дрова", "Сталь і шамот"],
+  pechi: ["Дрова, брикети", "Сталь"],
+  biokaminy: ["Біоетанол", "Нержавіюча сталь"],
+};
 
-export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+/** Запасні дані: показуються, лише коли API товарів недоступне */
+export const demoProducts: Product[] = items.map((p) => ({
+  ...p,
+  specs: demoExtra[p.category]
+    ? [...p.specs, { label: "Паливо", value: demoExtra[p.category]![0] }, { label: "Матеріал", value: demoExtra[p.category]![1] }]
+    : p.specs,
+  popular: ["kaminna-topka-linea-70", "pich-tondo-8", "kaminna-topka-prisma-60", "biokamin-terra-100"].includes(p.slug),
+  images: [...p.images, ...demoPhotos[p.category]],
+}));
 
-/** Характеристики для картки: main — «12 кВт · ККД 78%», flue — «димохід 200 мм» */
+/** Характеристики для картки: main — «12 кВт · ККД 78%», flue — «димохід 200 мм». Відсутні пропускаються */
 export const getBrief = (p: Product) => {
   const value = (label: string) => p.specs.find((x) => x.label === label)?.value;
+  const efficiency = value("ККД");
   const flue = value("Діаметр димоходу");
   return {
-    main: `${value("Потужність")} · ККД ${value("ККД")}`,
-    flue: flue ? `димохід ${flue}` : "димохід не потрібен",
+    main: [value("Потужність") ?? (p.powerKw ? `${p.powerKw} кВт` : ""), efficiency && `ККД ${efficiency}`].filter(Boolean).join(" · "),
+    flue: flue ? `димохід ${flue}` : value("Димохід") ? "димохід не потрібен" : "",
   };
 };
 
-export const getProductsByCategory = (cat?: string) =>
-  cat ? products.filter((p) => p.category === cat) : products;
+export const getPopularProducts = (products: Product[]) => products.filter((p) => p.popular).slice(0, 4);
 
-export const getPopularProducts = () =>
-  ["kaminna-topka-linea-70", "pich-tondo-8", "kaminna-topka-prisma-60", "biokamin-terra-100"]
-    .map((slug) => getProduct(slug))
-    .filter(Boolean) as Product[];
-
-export const getSimilarProducts = (product: Product, limit = 4) =>
+export const getSimilarProducts = (products: Product[], product: Product, limit = 4) =>
   products
     .filter((p) => p.slug !== product.slug)
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))

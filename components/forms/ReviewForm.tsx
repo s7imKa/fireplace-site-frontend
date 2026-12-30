@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
+import { Form } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
 
 const ratingLabels = ["Погано", "Так собі", "Нормально", "Добре", "Чудово"];
@@ -67,7 +68,7 @@ export function ReviewForm() {
   const shown = hover || rating;
 
   return (
-    <form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
+    <Form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
       <fieldset>
         <legend className="mb-1.5 text-[15px] font-medium">Оцінка</legend>
         <div className="flex items-center gap-3">
@@ -146,6 +147,6 @@ export function ReviewForm() {
         {status === "sending" ? "Надсилаємо..." : "Надіслати відгук"}
       </Button>
       <p className="text-sm leading-[1.45] text-muted">Відгук з’явиться на сайті після перевірки модератором.</p>
-    </form>
+    </Form>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/data/products";
 import { useCart } from "@/lib/cart";
@@ -13,14 +14,14 @@ export function ProductPurchase({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [install, setInstall] = useState(false);
-  const [consult, setConsult] = useState(false);
+  const [quick, setQuick] = useState(false);
 
   useEffect(() => {
-    if (!consult) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setConsult(false);
+    if (!quick) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setQuick(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [consult]);
+  }, [quick]);
 
   return (
     <div>
@@ -60,31 +61,75 @@ export function ProductPurchase({ product }: { product: Product }) {
         </span>
       </label>
 
-      <Button variant="outlineDark" className="mt-2.5 w-full border-transparent! underline-offset-4 hover:underline" onClick={() => setConsult(true)}>
-        Проконсультуватися
-      </Button>
+      <button
+        type="button"
+        onClick={() => setQuick(true)}
+        className="group mt-2.5 flex w-full items-center gap-3.5 rounded-control bg-[#c79561] p-4.5 text-left text-coal shadow-lg shadow-[#c79561]/30 transition-[filter,translate] duration-200 hover:brightness-110 active:translate-y-px"
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-coal/15">
+          <Icon name="phone" size={20} />
+        </span>
+        <span className="flex-1">
+          <span className="block text-[17px] font-semibold">Швидке замовлення</span>
+          <span className="block text-sm font-medium">+ консультація та підбір комплектуючих</span>
+        </span>
+        <Icon name="arrowRight" size={20} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+      </button>
 
-      {/* Діалог консультації */}
+      {/* Діалог швидкого замовлення */}
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Консультація щодо товару"
-        className={cn("fixed inset-0 z-50 grid place-items-end transition-[opacity,visibility] duration-200 sm:place-items-center", consult ? "visible opacity-100" : "invisible opacity-0")}
+        aria-label="Швидке замовлення"
+        className={cn("fixed inset-0 z-50 grid place-items-end transition-[opacity,visibility] duration-200 sm:place-items-center", quick ? "visible opacity-100" : "invisible opacity-0")}
       >
-        <button aria-label="Закрити" className="absolute inset-0 bg-scrim" onClick={() => setConsult(false)} />
+        <button aria-label="Закрити" className="absolute inset-0 bg-scrim" onClick={() => setQuick(false)} />
         <div
           className={cn(
             "relative max-h-[92svh] w-full overflow-y-auto rounded-t-block border border-line bg-panel p-6 text-snow transition-transform duration-300 sm:max-w-130 sm:rounded-card sm:p-9",
-            consult ? "translate-y-0" : "translate-y-8",
+            quick ? "translate-y-0" : "translate-y-8",
           )}
         >
-          <button onClick={() => setConsult(false)} aria-label="Закрити" className="absolute top-4 right-4 grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
+          <button onClick={() => setQuick(false)} aria-label="Закрити" className="absolute top-4 right-4 grid size-11 place-items-center rounded-full transition-colors hover:bg-bright/10">
             <Icon name="close" />
           </button>
-          <p className="text-[15px] text-muted">Консультація</p>
-          <h2 className="mt-2 pr-10 text-[26px]">{product.name}</h2>
-          <p className="mt-3 mb-6 text-muted">Залиште ім’я та телефон — спеціаліст передзвонить і відповість на питання щодо моделі та монтажу.</p>
-          {consult && <CallbackForm submitLabel="Отримати консультацію" />}
+          <p className="text-[15px] text-muted">Швидке замовлення</p>
+          <div className="mt-4 flex items-center gap-4">
+            <span className="relative size-20 shrink-0 overflow-hidden rounded-control border border-line">
+              <Image src={product.images[0]} alt="" fill sizes="80px" className="object-cover" />
+            </span>
+            <span className="min-w-0">
+              <h2 className="text-xl leading-snug">{product.name}</h2>
+              <p className="mt-1 text-muted tabular-nums">
+                {qty} шт. · {formatPrice(product.price * qty)}
+                {install && " · з монтажем"}
+              </p>
+            </span>
+          </div>
+          <p className="mt-6 text-[15px] text-muted">Залиште телефон — менеджер передзвонить і допоможе:</p>
+          <ul className="mt-4 mb-6 space-y-3">
+            {(
+              [
+                ["phone", "Консультація"],
+                ["box", "Підбір комплектуючих"],
+                ["check", "Оформлення замовлення"],
+              ] as const
+            ).map(([icon, title]) => (
+              <li key={icon} className="flex items-center gap-3.5 font-semibold">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
+                  <Icon name={icon} size={19} />
+                </span>
+                {title}
+              </li>
+            ))}
+          </ul>
+          {quick && (
+            <CallbackForm
+              submitLabel="Замовити"
+              successText="Дякуємо за замовлення!"
+              fixedName={`Замовлення: ${product.name}, ${qty} шт.${install ? ", з монтажем" : ""}`}
+            />
+          )}
         </div>
       </div>
     </div>

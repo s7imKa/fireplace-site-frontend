@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { getProduct, type Product } from "./data/products";
+import type { Product } from "./data/products";
+import { useProducts } from "./products-context";
 
 interface CartLine {
   slug: string;
@@ -89,10 +90,11 @@ const Ctx = createContext<CartCtx | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const raw = useSyncExternalStore(subscribe, read, () => EMPTY);
   const [isOpen, setOpen] = useState(false);
+  const products = useProducts();
 
   const value = useMemo<CartCtx>(() => {
     const withProducts = raw.flatMap((l) => {
-      const product = getProduct(l.slug);
+      const product = products.find((p) => p.slug === l.slug);
       return product ? [{ ...l, product }] : [];
     });
     return {
@@ -109,7 +111,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQty: cartActions.setQty,
       remove: cartActions.remove,
     };
-  }, [raw, isOpen]);
+  }, [raw, isOpen, products]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

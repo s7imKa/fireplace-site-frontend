@@ -135,12 +135,12 @@
     --sand: #d8d4ce;
 
     /* Найконтрастніший колір теми: головна кнопка, логотип, меню */
-    --bright: #e7d1b0;
+    --bright: #fbf8f3;
     --on-bright: #100f0d;
-    --bright-hover: #dbc199;
+    --bright-hover: #e8e4de;
 
     /* cream та ink — дрібні кремові акценти (бейдж, лічильник, аватар). Великі панелі — warm-panel нижче */
-    --cream: #e7d1b0;
+    --cream: #f1eeea;
     --cream-line: rgb(40 28 20 / 0.18);
     --ink: #100f0d;
     --ink-hover: #29231d;
@@ -148,7 +148,7 @@
     --on-ink: #fff;
 
     /* Активна пігулка, позначений чекбокс */
-    --selected: #e7d1b0;
+    --selected: #f1eeea;
     --on-selected: #100f0d;
 
     /* accent — для тексту; glow — для декору: вогник, зірки */
@@ -221,7 +221,7 @@
     --warm: #29231d;
     --cream-line: rgb(233 221 201 / 0.16);
     --ink: #f1eeea;
-    --ink-hover: #e7d1b0;
+    --ink-hover: #dcd8d2;
     --ink-soft: #aaa49d;
     --on-ink: #100f0d;
     --accent-deep: #c79561;
@@ -243,7 +243,6 @@
   [role="button"]:not([aria-disabled="true"]),
   summary,
   label[for],
-  select:not(:disabled),
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled),
   input[type="range"]:not(:disabled),
@@ -285,6 +284,22 @@
   color: var(--ink);
 }
 
+/* Адмінка: поля без «коробок» — тиха заливка, бронзовий акцент у фокусі. Поза шарами, щоб перекрити утиліту field */
+.admin .field {
+  border-color: transparent;
+  background-color: rgb(255 255 255 / 0.045);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.admin .field:hover {
+  background-color: rgb(255 255 255 / 0.07);
+}
+.admin .field:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
 /* Підпис секції над заголовком */
 @utility section-label {
   display: block;
@@ -314,4 +329,17 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Без стандартних стрілок браузера в числових полях */
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
+.field[aria-invalid="true"],
+.admin .field[aria-invalid="true"] {
+  border-color: var(--color-error);
 }

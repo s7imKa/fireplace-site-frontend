@@ -30,14 +30,14 @@ export function SectionHeading({
 export const sectionHead = "mb-6.5 flex flex-col items-start gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-6";
 
 /** onCream — на виділеній панелі товару (warm-panel) */
-export function StockStatus({ inStock, onCream }: { inStock?: boolean; onCream?: boolean }) {
+export function StockStatus({ inStock, onCream }: { inStock: boolean; onCream?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2 text-sm", onCream ? "text-ink" : "text-muted")}>
       <span
         aria-hidden="true"
         className={cn("size-[7px] shrink-0 rounded-full", inStock ? (onCream ? "bg-accent-deep" : "bg-accent") : "bg-muted")}
       />
-      {inStock === undefined ? "Наявність уточнюйте" : inStock ? "В наявності" : "Під замовлення"}
+      {inStock ? "В наявності" : "Під замовлення"}
     </span>
   );
 }

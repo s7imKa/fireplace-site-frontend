@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
+import { Form } from "@/components/ui/Form";
 
 type CallbackRequest = { id: string; name: string; phone: string; createdAt: string };
 
@@ -13,9 +14,12 @@ type CallbackRequest = { id: string; name: string; phone: string; createdAt: str
 export function CallbackForm({
   submitLabel = "Передзвоніть мені",
   successText = "Дякуємо! Ми вам передзвонимо.",
+  fixedName,
 }: {
   submitLabel?: string;
   successText?: string;
+  /** Якщо задано, поле «Ім’я» не показується, а це значення надсилається замість нього */
+  fixedName?: string;
 }) {
   const id = useId();
   const [name, setName] = useState("");
@@ -33,7 +37,7 @@ export function CallbackForm({
     try {
       await apiFetch<CallbackRequest>("/callback-requests", {
         method: "POST",
-        body: JSON.stringify({ name: name.trim(), phone: phone.trim() }),
+        body: JSON.stringify({ name: (fixedName ?? name).trim().slice(0, 100), phone: phone.trim() }),
       });
       setStatus("done");
     } catch (err) {
@@ -57,7 +61,8 @@ export function CallbackForm({
   const label = "grid gap-[7px] text-[15px] font-medium";
 
   return (
-    <form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
+    <Form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
+      {fixedName === undefined && (
         <label className={label} htmlFor={`${id}-name`}>
           Ім’я
           <input
@@ -71,6 +76,7 @@ export function CallbackForm({
             maxLength={100}
           />
         </label>
+      )}
         <label className={label} htmlFor={`${id}-phone`}>
           Телефон
           <input
@@ -84,7 +90,7 @@ export function CallbackForm({
             onChange={(e) => setPhone(e.target.value)}
             required
             pattern="\+380\d{9}"
-            title="Формат: +380XXXXXXXXX"
+            data-error="Формат: +380XXXXXXXXX"
           />
         </label>
       {errors.length > 0 && (
@@ -97,9 +103,6 @@ export function CallbackForm({
       <Button type="submit" loading={status === "sending"}>
         {status === "sending" ? "Надсилаємо..." : submitLabel}
       </Button>
-      <p className="text-sm leading-[1.45] text-muted">
-        Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.
-      </p>
-    </form>
+    </Form>
   );
 }

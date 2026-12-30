@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { CategorySlug } from "@/lib/data/categories";
-import { getProductsByCategory, type Product } from "@/lib/data/products";
+import type { Product } from "@/lib/data/products";
+import { useProducts } from "@/lib/products-context";
 import { cn, plural } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
 import { InViewCard } from "@/components/ui/ScrollReveal";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -35,7 +37,8 @@ interface Filters {
 const EMPTY: Filters = { priceFrom: "", priceTo: "", inStock: false, power: [] };
 
 export function CatalogView({ category }: { category?: CategorySlug }) {
-  const base = useMemo(() => getProductsByCategory(category), [category]);
+  const products = useProducts();
+  const base = useMemo(() => (category ? products.filter((p) => p.category === category) : products), [products, category]);
   const [filters, setFiltersRaw] = useState<Filters>(EMPTY);
   const [sort, setSortRaw] = useState<Sort>("popular");
   const [visible, setVisible] = useState(PAGE);
@@ -114,21 +117,14 @@ export function CatalogView({ category }: { category?: CategorySlug }) {
                 <span className="grid size-5 place-items-center rounded-full bg-cream text-xs font-semibold text-ink">{activeCount}</span>
               )}
             </button>
-            <label className="relative min-w-0 flex-1 sm:flex-none">
-              <span className="sr-only">Сортування</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as Sort)}
-                className="field appearance-none bg-panel pr-10 sm:w-55"
-              >
-                {SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-              <Icon name="chevronDown" size={16} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" />
-            </label>
+            <Select
+              label="Сортування"
+              options={SORTS}
+              value={sort}
+              onChange={setSort}
+              className="flex-1 sm:w-60 sm:flex-none"
+              buttonClassName="bg-panel"
+            />
           </div>
         </div>
 

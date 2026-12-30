@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { products } from "@/lib/data/products";
+import { useProducts } from "@/lib/products-context";
 import { categories } from "@/lib/data/categories";
 import { formatPrice, cn } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
@@ -11,6 +11,7 @@ import { chipClass } from "@/components/ui/Primitives";
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
+  const products = useProducts();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     const term = q.trim().toLowerCase();
     if (!term) return [];
     return products.filter((p) => p.name.toLowerCase().includes(term)).slice(0, 6);
-  }, [q]);
+  }, [q, products]);
 
   return (
     <div

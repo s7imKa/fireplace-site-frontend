@@ -137,7 +137,6 @@ export function Header() {
             <a
               href={site.phoneHref}
               aria-label={`Зателефонувати: ${site.phone}`}
-              title={`${site.phone} · ${site.hours}`}
               className={cn(toolClass, 'max-[374px]:hidden')}>
               <Icon name='phone' size={20} />
             </a>

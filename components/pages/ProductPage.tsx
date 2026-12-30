@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getCategory } from "@/lib/data/categories";
-import { getProduct, getSimilarProducts } from "@/lib/data/products";
+import { getSimilarProducts } from "@/lib/data/products";
+import { getProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
 import { Breadcrumbs, SectionHeading, StockStatus, sectionHead } from "@/components/ui/Primitives";
@@ -20,8 +21,9 @@ import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { ProductCard } from "@/components/product/ProductCard";
 
-export function ProductPage({ slug }: { slug: string }) {
-  const product = getProduct(slug);
+export async function ProductPage({ slug }: { slug: string }) {
+  const products = await getProducts();
+  const product = products.find((p) => p.slug === slug);
   if (!product) return <NotFoundBlock />;
   const cat = getCategory(product.category)!;
 
@@ -58,18 +60,22 @@ export function ProductPage({ slug }: { slug: string }) {
 
           <ProductPurchase product={product} />
 
-          <dl className="mt-3 grid grid-cols-2 gap-x-6.5 border-t border-cream-line pt-2">
-            {product.specs.slice(0, 4).map((f) => (
-              <div key={f.label} className="py-[9px]">
-                <dt className="text-sm text-ink-soft">{f.label}</dt>
-                <dd className="text-[15px] font-semibold">{f.value}</dd>
+          <dl className="mt-5">
+            {product.specs.slice(0, 6).map((f) => (
+              <div key={f.label} className="flex items-baseline gap-3 py-2 text-[15px]">
+                <dt className="text-ink-soft">{f.label}</dt>
+                {/* Крапкова лінія веде око від назви до значення */}
+                <span aria-hidden="true" className="min-w-6 flex-1 border-b border-dotted border-ink/30" />
+                <dd className="text-right font-semibold">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <ul className="space-y-2.5 pt-3 text-[15px]">
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {services.map((s) => (
-              <li key={s.icon} className="flex items-center gap-3">
-                <Icon name={s.icon} size={20} className="shrink-0" />
+              <li key={s.icon} className="flex items-center gap-3 rounded-control border border-cream-line p-3 text-sm leading-snug">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink/8 text-accent">
+                  <Icon name={s.icon} size={20} />
+                </span>
                 {s.text}
               </li>
             ))}
@@ -117,7 +123,7 @@ export function ProductPage({ slug }: { slug: string }) {
           </RevealText>
         </InViewGroup>
         <RiseList className="grid grid-cols-2 gap-grid lg:grid-cols-4">
-          {getSimilarProducts(product).map((p, i) => (
+          {getSimilarProducts(products, product).map((p, i) => (
             <RiseCard key={p.slug} index={i}>
               <ProductCard product={p} className="h-full" />
             </RiseCard>

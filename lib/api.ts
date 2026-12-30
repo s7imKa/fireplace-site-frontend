@@ -17,7 +17,11 @@ export class ApiError extends Error {
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     ...init,
-    headers: { "Content-Type": "application/json", ...init?.headers },
+    // Для FormData заголовок ставить сам fetch — разом із boundary
+    headers: {
+      ...(!(init?.body instanceof FormData) && { "Content-Type": "application/json" }),
+      ...init?.headers,
+    },
   });
   if (!res.ok) {
     const body = await res.json().catch(() => null);

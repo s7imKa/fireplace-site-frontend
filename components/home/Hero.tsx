@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categories, getCategory } from "@/lib/data/categories";
-import { getProduct } from "@/lib/data/products";
+import { getPopularProducts } from "@/lib/data/products";
+import { getProducts } from "@/lib/products";
 import { formatPrice } from "@/lib/format";
 import { OfferCard } from "@/components/ui/OfferCard";
 import { HeroScene, HeroTitle, Reveal, RevealButton, RevealButtons, RevealItem } from "./HeroMotion";
 
 const subtitle = "які створюють затишок у вашому домі".split(" ");
 
-// Товар у картці праворуч
-const featured = getProduct("kaminna-topka-linea-70");
-const featuredType = featured && getCategory(featured.category)?.short;
+export async function Hero() {
+  // Товар у картці праворуч — перший із популярних
+  const featured = getPopularProducts(await getProducts())[0];
+  const featuredType = featured && getCategory(featured.category)?.short;
 
-export function Hero() {
   return (
     <HeroScene
       media={
